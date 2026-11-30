@@ -53,10 +53,10 @@ export function Navbar() {
   const closeAll = () => setOpen(-1);
   const isMobileOpen = open === -2;
 
-  // Logo SVG, ukuran lebih besar dari mockup
+  // Logo SVG, ukuran diperkecil agar seimbang dengan tombol demo
   const BrandLogo = (
     <Link href="/" onClick={closeAll} className="flex items-center group shrink-0">
-      <MyErpLogo className="h-6 sm:h-7 lg:h-8 w-auto transition-transform group-hover:scale-[1.02]" />
+      <MyErpLogo className="h-5 sm:h-6 w-auto transition-transform group-hover:scale-[1.02]" />
     </Link>
   );
 
