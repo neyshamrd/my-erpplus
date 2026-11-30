@@ -5,7 +5,7 @@ export const clientProfiles = {
   ctaTitle: "Ingin Menerapkan Alur Serupa di Perusahaan Anda?",
   ctaText:
     "Diskusikan kebutuhan modul dan proses bisnis Anda bersama tim PT You profit Indonesia.",
-  ctaButton: "Jadwalkan Live Demo",
+  ctaButton: "Jadwalkan Demo",
 
   //BARU: konten dummy perbandingan Sebelum vs Sesudah (default semua klien)
   defaultBeforeAfter: {

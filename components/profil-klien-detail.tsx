@@ -599,13 +599,6 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
               >
                 {profileConfig.ctaButton}
               </button>
-
-              <Link
-                href="/"
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-white/25 bg-white/5 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-white/15"
-              >
-                Kembali ke Beranda
-              </Link>
             </div>
           </div>
         </section>
