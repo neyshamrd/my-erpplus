@@ -661,7 +661,7 @@ export const siteConfig = {
     workflowTitle: "Alur Kerja & Siklus Dokumen",
     ctaTitle: "Diskusikan Kebutuhan Modul",
     ctaText: "Jadwalkan sesi demonstrasi langsung bersama tim konsultan PT You profit Indonesia.",
-    demoButton: "Jadwalkan Demo Modul",
+    demoButton: "Jadwalkan Demo",
     backButton: "Kembali ke Beranda",
     items: {
       finansial: {
@@ -1101,8 +1101,7 @@ export const siteConfig = {
     ctaTitleSuffix: "Perusahaan Anda",
     ctaText:
       "Dapatkan pemetaan proses bisnis langsung bersama Solution Architect PT You profit Indonesia.",
-    demoButton: "Jadwalkan Live Demo",
-    backButton: "Kembali ke Beranda",
+    demoButton: "Jadwalkan Demo",
     items: {
       manufaktur: {
         eyebrow: "01 • Pabrikasi & Proses Produksi Terpadu",
