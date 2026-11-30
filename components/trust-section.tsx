@@ -7,6 +7,8 @@ import Link from "next/link";
 import { ArrowRight, FileCheck2, MapPin, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
 
+type ClientRow = "top" | "bottom";
+
 type Client = {
   id: string;
   slug: string;
@@ -15,16 +17,64 @@ type Client = {
   logoSrc?: string;
   location?: string;
   description?: string;
+  /** Opsional: paksa klien tampil di baris tertentu. Jika kosong, dibagi otomatis. */
+  row?: ClientRow;
 };
 
 type ActivePopupState = {
   client: Client;
+  /** Kunci unik kartu yang sedang aktif (karena kartu diulang untuk efek loop) */
+  cardKey: string;
   rect: DOMRect;
   pinnedByClick: boolean;
 };
 
 const { title: trustTitle, notes: trustNotes } = siteConfig.trust;
 const clients: Client[] = siteConfig.trust.clients as Client[];
+
+// Jumlah kartu minimal dalam satu set agar marquee tidak punya celah di layar lebar
+const MIN_CARDS_PER_SET = 8;
+// Durasi animasi per kartu (detik), supaya kecepatan jalan tetap konstan
+const SECONDS_PER_CARD = 5;
+
+/**
+ * Membagi klien ke baris atas dan bawah.
+ * - Klien dengan `row` eksplisit ditempatkan sesuai pilihan.
+ * - Sisanya masuk ke baris yang jumlahnya lebih sedikit (seri: baris atas).
+ * Diproses sesuai urutan array, sehingga menambah klien di akhir array
+ * tidak memindahkan klien yang sudah ada.
+ * Satu klien hanya masuk ke satu baris.
+ */
+function splitClients(list: Client[]): { top: Client[]; bottom: Client[] } {
+  const top: Client[] = [];
+  const bottom: Client[] = [];
+
+  list.forEach((client) => {
+    if (client.row === "top") {
+      top.push(client);
+    } else if (client.row === "bottom") {
+      bottom.push(client);
+    } else if (top.length <= bottom.length) {
+      top.push(client);
+    } else {
+      bottom.push(client);
+    }
+  });
+
+  return { top, bottom };
+}
+
+/** Mengulang daftar dalam satu baris sampai minimal MIN_CARDS_PER_SET kartu */
+function buildSet(list: Client[]): Client[] {
+  if (list.length === 0) return [];
+  const result: Client[] = [];
+  while (result.length < MIN_CARDS_PER_SET) {
+    result.push(...list);
+  }
+  return result;
+}
+
+const { top: topClients, bottom: bottomClients } = splitClients(clients);
 
 function ClientMark({ id }: { id: string }) {
   switch (id) {
@@ -348,6 +398,67 @@ function ClientCard({
   );
 }
 
+/** Satu baris marquee (dipakai untuk baris atas dan bawah) */
+function MarqueeRow({
+  rowName,
+  items,
+  reverse,
+  paused,
+  activeKey,
+  onEnter,
+  onLeave,
+  onClick,
+}: {
+  rowName: ClientRow;
+  items: Client[];
+  reverse: boolean;
+  paused: boolean;
+  activeKey: string | null;
+  onEnter: (client: Client, el: HTMLDivElement, cardKey: string) => void;
+  onLeave: () => void;
+  onClick: (client: Client, el: HTMLDivElement, cardKey: string) => void;
+}) {
+  const setItems = buildSet(items);
+
+  if (setItems.length === 0) return null;
+
+  return (
+    <div className="myerp-marquee-wrap relative w-full overflow-hidden">
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-16" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-16" />
+
+      <div
+        className={`myerp-marquee-track flex w-max py-1 ${
+          paused ? "is-paused" : ""
+        } ${reverse ? "is-reverse" : ""}`}
+        style={{ animationDuration: `${setItems.length * SECONDS_PER_CARD}s` }}
+      >
+        {[0, 1, 2].map((setIndex) => (
+          <div
+            key={`${rowName}-set-${setIndex}`}
+            className="flex shrink-0 items-center gap-4 pr-4"
+            aria-hidden={setIndex > 0 ? true : undefined}
+          >
+            {setItems.map((client, itemIndex) => {
+              const cardKey = `${rowName}-${setIndex}-${itemIndex}-${client.id}`;
+              return (
+                <ClientCard
+                  key={cardKey}
+                  client={client}
+                  isActive={activeKey === cardKey}
+                  onTriggerEnter={(el) => onEnter(client, el, cardKey)}
+                  onTriggerLeave={onLeave}
+                  onTriggerClick={(el) => onClick(client, el, cardKey)}
+                />
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function TrustSection() {
   const [mounted, setMounted] = useState(false);
   const [activePopup, setActivePopup] = useState<ActivePopupState | null>(null);
@@ -390,28 +501,29 @@ export function TrustSection() {
     }, 160);
   };
 
-  const handleCardEnter = (client: Client, el: HTMLDivElement) => {
+  const handleCardEnter = (client: Client, el: HTMLDivElement, cardKey: string) => {
     cancelClose();
     const rect = el.getBoundingClientRect();
     setActivePopup((prev) =>
       prev?.pinnedByClick && prev.client.id !== client.id
         ? prev
-        : { client, rect, pinnedByClick: prev?.pinnedByClick ?? false }
+        : { client, cardKey, rect, pinnedByClick: prev?.pinnedByClick ?? false }
     );
   };
 
-  const handleCardClick = (client: Client, el: HTMLDivElement) => {
+  const handleCardClick = (client: Client, el: HTMLDivElement, cardKey: string) => {
     cancelClose();
     const rect = el.getBoundingClientRect();
     setActivePopup((prev) => {
       if (prev && prev.client.id === client.id && prev.pinnedByClick) {
         return null;
       }
-      return { client, rect, pinnedByClick: true };
+      return { client, cardKey, rect, pinnedByClick: true };
     });
   };
 
   const isMarqueePaused = Boolean(activePopup);
+  const activeKey = activePopup?.cardKey ?? null;
 
   return (
     <section
@@ -437,6 +549,9 @@ export function TrustSection() {
           animation: myerp-marquee 40s linear infinite;
           will-change: transform;
         }
+        .myerp-marquee-track.is-reverse {
+          animation-direction: reverse;
+        }
         .myerp-marquee-wrap:hover .myerp-marquee-track,
         .myerp-marquee-track.is-paused {
           animation-play-state: paused;
@@ -456,34 +571,30 @@ export function TrustSection() {
           {trustTitle}
         </h2>
 
-        <div className="myerp-marquee-wrap relative w-full overflow-hidden">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-16" />
+        <div className="space-y-4">
+          {/* Baris atas: berjalan ke kiri */}
+          <MarqueeRow
+            rowName="top"
+            items={topClients}
+            reverse={false}
+            paused={isMarqueePaused}
+            activeKey={activeKey}
+            onEnter={handleCardEnter}
+            onLeave={scheduleClose}
+            onClick={handleCardClick}
+          />
 
-          <div
-            className={`myerp-marquee-track flex w-max py-1 ${
-              isMarqueePaused ? "is-paused" : ""
-            }`}
-          >
-            {[0, 1, 2].map((setIndex) => (
-              <div
-                key={`set-${setIndex}`}
-                className="flex shrink-0 items-center gap-4 pr-4"
-                aria-hidden={setIndex > 0 ? true : undefined}
-              >
-                {clients.map((client) => (
-                  <ClientCard
-                    key={`${client.id}-${setIndex}`}
-                    client={client}
-                    isActive={activePopup?.client.id === client.id}
-                    onTriggerEnter={(el) => handleCardEnter(client, el)}
-                    onTriggerLeave={scheduleClose}
-                    onTriggerClick={(el) => handleCardClick(client, el)}
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
+          {/* Baris bawah: berjalan ke kanan (arah berlawanan) */}
+          <MarqueeRow
+            rowName="bottom"
+            items={bottomClients}
+            reverse={true}
+            paused={isMarqueePaused}
+            activeKey={activeKey}
+            onEnter={handleCardEnter}
+            onLeave={scheduleClose}
+            onClick={handleCardClick}
+          />
         </div>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:gap-10">
