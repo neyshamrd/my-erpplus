@@ -54,10 +54,155 @@ const monoFont =
 // Lebar konten utama
 const containerClass = "mx-auto w-full max-w-[1090px] px-4 sm:px-6 lg:px-8";
 
+// Marquee hanya dipakai jika jumlah klien di sektor >= nilai ini.
+// Di bawah itu, kartu tampil statis agar perusahaan yang sama tidak terlihat berulang.
+// Ubah ke 1 jika ingin selalu memakai marquee.
+const MARQUEE_MIN_CLIENTS = 4;
+// Jumlah kartu minimal dalam satu set agar marquee tidak punya celah di layar lebar
+const MIN_CARDS_PER_SET = 8;
+// Durasi animasi per kartu (detik), supaya kecepatan jalan tetap konstan
+const SECONDS_PER_CARD = 5;
+
 // Hanya mengambil klien yang eksplisit terdaftar pada caseStudySlugs studi kasus ini
 function getMatchingClients(slug: string): TrustClientItem[] {
   return trustClients.filter((client) =>
     client.caseStudySlugs?.includes(slug)
+  );
+}
+
+/** Mengulang daftar sampai minimal MIN_CARDS_PER_SET kartu */
+function buildSet(list: TrustClientItem[]): TrustClientItem[] {
+  if (list.length === 0) return [];
+  const result: TrustClientItem[] = [];
+  while (result.length < MIN_CARDS_PER_SET) {
+    result.push(...list);
+  }
+  return result;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Kartu perusahaan (klik langsung ke halaman profil pelanggan)              */
+/* -------------------------------------------------------------------------- */
+
+function SectorClientCard({
+  client,
+  focusable,
+}: {
+  client: TrustClientItem;
+  focusable: boolean;
+}) {
+  return (
+    <Link
+      href={`/pelanggan/${client.slug}`}
+      tabIndex={focusable ? undefined : -1}
+      className="group relative flex h-[116px] w-[208px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3 shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+    >
+      <ArrowUpRight className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-slate-300 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600" />
+
+      <div className="flex h-9 items-center justify-center">
+        {client.logoSrc ? (
+          <Image
+            src={client.logoSrc}
+            alt={client.name}
+            width={120}
+            height={36}
+            className="h-9 w-auto object-contain"
+          />
+        ) : (
+          <span className="text-xs font-extrabold text-slate-800">
+            {client.name.slice(0, 3)}
+          </span>
+        )}
+      </div>
+
+      <span className="w-full truncate text-center text-[11px] font-semibold text-slate-800 group-hover:text-blue-700">
+        {client.name}
+      </span>
+
+      <span className="inline-flex max-w-full items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium text-slate-600 transition-colors group-hover:bg-blue-50 group-hover:text-blue-700">
+        <span className="truncate">{client.industry}</span>
+      </span>
+    </Link>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Section: Pengguna di sektor ini (marquee berjalan)                        */
+/* -------------------------------------------------------------------------- */
+
+function SectorClientMarquee({
+  sectorName,
+  clients,
+}: {
+  sectorName: string;
+  clients: TrustClientItem[];
+}) {
+  if (clients.length === 0) return null;
+
+  const useMarquee = clients.length >= MARQUEE_MIN_CLIENTS;
+  const setItems = buildSet(clients);
+
+  return (
+    <section className="rounded-2xl border border-slate-100 bg-white p-4 sm:p-5">
+      <style>{`
+        @keyframes myerp-sector-marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-33.3333%); }
+        }
+        .myerp-sector-track {
+          animation: myerp-sector-marquee 40s linear infinite;
+          will-change: transform;
+        }
+        .myerp-sector-wrap:hover .myerp-sector-track {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .myerp-sector-track { animation: none; }
+          .myerp-sector-wrap { overflow-x: auto; }
+        }
+      `}</style>
+
+      <div className="flex items-center gap-2">
+        <Building2 className="h-4 w-4 text-blue-600" />
+        <h2 className="text-sm font-extrabold tracking-tight text-slate-900">
+          Pengguna {sectorName}
+        </h2>
+      </div>
+
+      {useMarquee ? (
+        <div className="myerp-sector-wrap relative mt-4 w-full overflow-hidden">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-16" />
+
+          <div
+            className="myerp-sector-track flex w-max py-1"
+            style={{ animationDuration: `${setItems.length * SECONDS_PER_CARD}s` }}
+          >
+            {[0, 1, 2].map((setIndex) => (
+              <div
+                key={`sector-set-${setIndex}`}
+                className="flex shrink-0 items-center gap-4 pr-4"
+                aria-hidden={setIndex > 0 ? true : undefined}
+              >
+                {setItems.map((client, itemIndex) => (
+                  <SectorClientCard
+                    key={`${setIndex}-${itemIndex}-${client.id}`}
+                    client={client}
+                    focusable={setIndex === 0}
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-4 flex flex-wrap justify-center gap-4">
+          {clients.map((client) => (
+            <SectorClientCard key={client.id} client={client} focusable />
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -255,58 +400,12 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
           </button>
         </section>
 
-        {/* Pengguna di sektor ini (ukuran standar, sedikit lebih kecil, border tipis) */}
-        {matchingClients.length > 0 && (
-          <section className="rounded-2xl border border-slate-100 bg-white p-4 sm:p-5">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-blue-600" />
-                <h2 className="text-sm font-extrabold tracking-tight text-slate-900">
-                  Pengguna {detail.sectorName}
-                </h2>
-              </div>
-            </div>
-
-            <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {matchingClients.map((client) => (
-                <Link
-                  key={client.id}
-                  href={`/pelanggan/${client.slug}`}
-                  className="group flex cursor-pointer flex-col justify-between rounded-xl border border-slate-100 bg-slate-50/60 p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-sm"
-                >
-                  <div className="flex h-12 items-center justify-center rounded-lg bg-white px-3">
-                    {client.logoSrc ? (
-                      <Image
-                        src={client.logoSrc}
-                        alt={client.name}
-                        width={120}
-                        height={40}
-                        className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-                      />
-                    ) : (
-                      <span className="text-xs font-extrabold text-slate-800">
-                        {client.name}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="mt-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-xs font-extrabold text-slate-900 group-hover:text-blue-700">
-                        {client.name}
-                      </h3>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600" />
-                    </div>
-
-                    <span className="mt-1.5 inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700">
-                      {client.industry}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
+        {/* Pengguna di sektor ini (marquee berjalan, klik menuju profil pelanggan) */}
+        <SectorClientMarquee
+          key={slug}
+          sectorName={detail.sectorName}
+          clients={matchingClients}
+        />
       </div>
     </main>
   );
