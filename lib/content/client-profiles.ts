@@ -403,5 +403,227 @@ export const clientProfiles = {
         },
       ],
     },
+    "klinik-beauty-medika": {
+      slug: "klinik-beauty-medika",
+      companyName: "Klinik Beauty Medika",
+      shortName: "Beauty Medika",
+      industry: "Klinik Kesehatan & Kecantikan",
+      location:
+        "Ruko Grand Soekarno Hatta No. 9, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur.",
+      logoSrc: "/logos/beauty_medika.jpg",
+      headline:
+        "Klinik Beauty Medika Menyatukan Stok Obat, Layanan Klinik & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil klinik dan pemanfaatan modul MyERP Plus untuk mendukung pengelolaan persediaan produk perawatan, transaksi layanan cabang, serta pelaporan keuangan terpusat.",
+      highlights: [
+        { value: "Terpusat", label: "Stok Produk & Multi-Cabang" },
+        { value: "Real-Time", label: "Transaksi Layanan & Jurnal" },
+      ],
+      aboutCompany: [
+        "Klinik Beauty Medika merupakan klinik kesehatan kulit dan perawatan estetika yang telah beroperasi sejak 2009 dengan layanan perawatan wajah serta produk perawatan kulit resmi BPOM di berbagai cabang.",
+        "Melalui MyERP Plus, pengelolaan persediaan produk dan bahan habis pakai klinik, pencatatan transaksi layanan, hingga pelaporan keuangan antar cabang dapat dipantau secara teratur dalam satu sistem terintegrasi.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau stok produk skincare, bahan habis pakai klinik, serta mutasi barang antar cabang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mendukung pencatatan transaksi layanan, penjualan produk perawatan, dan penagihan.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengatur alur pengadaan produk, penerimaan barang, dan kontrol hutang pemasok.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-berliando-mitra-abadi": {
+      slug: "pt-berliando-mitra-abadi",
+      companyName: "PT Berliando Mitra Abadi",
+      shortName: "Berliando Mitra Abadi",
+      industry: "Alat Kesehatan",
+      location: "Denpasar, Bali.",
+      logoSrc: "/logos/berliando_mitra.png",
+      headline:
+        "PT Berliando Mitra Abadi Menyatukan Operasional & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional bisnis dan pelaporan keuangan di Denpasar, Bali.",
+      highlights: [
+        { value: "Terintegrasi", label: "Operasional & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Transaksi & Stok" },
+      ],
+      aboutCompany: [
+        "PT Berliando Mitra Abadi beroperasi di wilayah Denpasar, Bali, dengan kebutuhan pencatatan transaksi operasional serta pengelolaan administrasi dan keuangan yang terstruktur.",
+        "Melalui MyERP Plus, proses pencatatan transaksi dan pelaporan keuangan dikelola secara terpusat agar lebih rapi dan mudah dipantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok dan mutasi barang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur transaksi penjualan, pengiriman, penagihan, dan piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-bumi-perkasa-lancar": {
+      slug: "pt-bumi-perkasa-lancar",
+      companyName: "PT Bumi Perkasa Lancar",
+      shortName: "Bumi Perkasa Lancar",
+      industry: "Manufaktur Sepeda",
+      location:
+        "Jl. Terboyo Industri III No. 2, Kawasan Industri Terboyo Megah, Terboyo Wetan, Kec. Genuk, Kota Semarang, Jawa Tengah.",
+      logoSrc: "/logos/bumi_perkasa_lancar.png",
+      headline:
+        "PT Bumi Perkasa Lancar Menyatukan Perakitan, Stok & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional perakitan sepeda, pengendalian stok komponen, serta pencatatan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Akuntansi" },
+        { value: "Real-Time", label: "Monitoring Komponen & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Bumi Perkasa Lancar merupakan perusahaan manufaktur di kawasan industri Terboyo, Semarang, yang bergerak di bidang perakitan sepeda dengan kebutuhan pengelolaan komponen, jadwal perakitan, serta pembukuan yang tertib.",
+        "Melalui MyERP Plus, alur pencatatan mutasi material, proses perakitan, serta pelaporan keuangan dikelola secara terpusat untuk mendukung ketepatan operasional dan pelaporan.",
+      ],
+      usedModules: [
+        {
+          title: "Manufaktur & Produksi",
+          description:
+            "Mendukung pengelolaan BOM, jadwal perakitan, pemakaian komponen, serta pencatatan hasil produksi.",
+          href: "/modul/manufaktur",
+        },
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok komponen, suku cadang, dan unit produk jadi secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengatur alur pengadaan komponen, penerimaan barang, dan pencatatan hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, pajak/pembukuan, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-cahaya-mitra-perkasa": {
+      slug: "pt-cahaya-mitra-perkasa",
+      companyName: "PT Cahaya Mitra Perkasa",
+      shortName: "Cahaya Mitra Perkasa",
+      industry: "Distributor Sparepart dan Bengkel Otomotif",
+      location:
+        "Jl. Kodeco, RT 003, Desa Gunung Antasari, Kab. Tanah Bumbu (Batulicin), Kalimantan Selatan.",
+      logoSrc: "/logos/cahaya_mitra_perkasa.jpg",
+      headline:
+        "PT Cahaya Mitra Perkasa Menyatukan Proyek, Stok Material & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional konstruksi, pengendalian material proyek, serta pencatatan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Material, Proyek & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Stok & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Cahaya Mitra Perkasa beroperasi di bidang jasa konstruksi dan kontraktor dengan basis operasional di Kabupaten Tanah Bumbu (kawasan Batulicin), Kalimantan Selatan, menangani pekerjaan bangunan gedung maupun infrastruktur sipil.",
+        "Melalui MyERP Plus, alur pengadaan material, pemakaian stok proyek, serta pencatatan administrasi dan laporan keuangan dapat dikelola secara terpusat dan terstruktur.",
+      ],
+      usedModules: [
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengatur alur permintaan, order pembelian material/peralatan, penerimaan barang, serta kontrol hutang pemasok.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok material, suku cadang, serta mutasi barang antar gudang dan lokasi proyek secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-enshu-indonesia": {
+      slug: "pt-enshu-indonesia",
+      companyName: "PT. Enshu Indonesia",
+      shortName: "Enshu Indonesia",
+      industry: "Manufaktur Mesin Produksi",
+      location:
+        "Ruko Festive Garden Grand Wisata Blok AA16 No.1, Lambangsari, Tambun Selatan, Bekasi, Jawa Barat 17510.",
+      logoSrc: "/logos/enshu_indonesia.png",
+      headline:
+        "PT. Enshu Indonesia Menyatukan Stok Suku Cadang, Penjualan & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung penjualan dan layanan mesin serta suku cadang industri, pengendalian stok, dan pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Stok, Penjualan & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Suku Cadang & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. Enshu Indonesia beroperasi sejak 2009 di bidang penjualan dan layanan mesin serta suku cadang—termasuk peralatan mesin perkakas dan komponen pendukung—dengan kantor di kawasan Grand Wisata, Tambun Selatan, Bekasi.",
+        "Melalui MyERP Plus, pengelolaan persediaan suku cadang, transaksi penjualan dan layanan, hingga pencatatan keuangan dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok mesin, suku cadang, serta mutasi barang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan, pengiriman, penagihan, dan piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan unit dan suku cadang, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
   },
 };

@@ -87,4 +87,59 @@ export const trustClients = [
     description:
       "Perusahaan ekspedisi dan logistik di Jakarta Timur dengan kebutuhan pencatatan penagihan, biaya operasional, dan pengelolaan aset yang teratur.",
   },
+  {
+    id: "beauty",
+    slug: "klink-beauty-medika",
+    name: "Klinik Beauty Medika",
+    industry: "Klink Kecantikan",
+    caseStudySlugs: ["alkes"],
+    logoSrc: "/logos/beauty_medika.jpg",
+    location: "Lowokwaru, Jawa Timur.",
+    description: 
+      "Klinik Beauty Medika adalah klinik kecantikan dan kesehatan kulit wajah serta tubuh dengan kebutuhan pencatatan penagihan, biaya operasional, dan pengelolaan aset yang teratur.",
+  },
+  {
+    id: "berliando",
+    slug: "pt-berliando-mitra-abadi",
+    name: "PT Berliando Mitra Abadi",
+    industry: "Alat Kesehatan",
+    caseStudySlugs: ["alkes"],
+    logoSrc: "/logos/berliando_mitra.png",
+    location: "Kota Denpasar, Bali.",
+    description: 
+    "Perusahaan distribusi dan perdagangan yang berpusat di Denpasar, Bali, dengan fokus utama pada penyediaan alat kesehatan,",
+  },
+    {
+    id: "bpl",
+    slug: "pt-bumi-perkasa-lancar",
+    name: "PT Bumi Perkasa Lancar",
+    industry: "Manufaktur",
+    caseStudySlugs: ["mesin"],
+    logoSrc: "/logos/bumi_perkasa_lancar.png",
+    location: "Kota Semarang, Jawa Tengah",
+    description: 
+    "Perusahaan manufaktur dan perakitan sepeda yang berbasis di Semarang, Jawa Tengah, yang dikenal dengan merek sepeda TREX",
+  },
+    {
+    id: "cmp",
+    slug: "pt-cahaya-mitra-perkasa",
+    name: "PT Cahaya Mitra Perkasa",
+    industry: "Distributor",
+    caseStudySlugs: ["general-dist", "jasa"],
+    logoSrc: "/logos/cahaya_mitra_perkasa.jpg",
+    location: "Kabupatem Tanah Bambu, Kalimantan Selatan",
+    description: 
+    "Perusahaan kontraktor dan jasa konstruksi dengan kebutuhan ketertelusuran barang, ketepatan pengiriman, dan pelaporan administrasi yang rapi.",
+  },
+    {
+    id: "enshu",
+    slug: "pt-enshu-indonesia",
+    name: "PT Enshu Indonesia",
+    industry: "Manufaktur",
+    caseStudySlugs: ["mesin"],
+    logoSrc: "/logos/enshu_indonesia.png",
+    location: "Kabupaten Bekasi, Jawa Barat",
+    description: 
+    "Perusahaan yang bergerak di bidang penjualan dan layanan purna jual (sales & service) mesin perkakas industri serta suku cadangnya dengan kebutuhan ketertelusuran barang, ketepatan pengiriman, dan pelaporan administrasi yang rapi.",
+  },
 ];
