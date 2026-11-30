@@ -1,13 +1,25 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Repeat } from "lucide-react";
+import { ChevronLeft, ChevronRight, Repeat } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
 import { useDemoModal } from "./demo-modal";
 
 type IntegrationPart = { text: string; highlight?: boolean };
+
+type ModulPreview = {
+  src: string;
+  alt?: string;
+  caption?: string;
+};
+
+type ModulVideo = {
+  /** ID video YouTube, contoh: "M7lc1UVf-VE" dari youtube.com/watch?v=M7lc1UVf-VE */
+  youtubeId: string;
+  title?: string;
+};
 
 type ModulDetailData = {
   number: number;
@@ -20,6 +32,10 @@ type ModulDetailData = {
   integration: IntegrationPart[];
   features: { title: string; description: string }[];
   workflow: string[];
+  /** Opsional: daftar gambar preview interface (slider) */
+  previews?: ModulPreview[];
+  /** Opsional: video presentasi/tutorial */
+  video?: ModulVideo;
 };
 
 // Data detail semua modul, dicari berdasarkan slug
@@ -28,6 +44,97 @@ const detailItems: Record<string, ModulDetailData | undefined> =
 
 // Lebar sama dengan navbar agar tepi kiri-kanan sejajar
 const containerClass = "mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8";
+
+/* -------------------------------------------------------------------------- */
+/*  Slider preview interface                                                  */
+/* -------------------------------------------------------------------------- */
+
+function PreviewCarousel({ items }: { items: ModulPreview[] }) {
+  const [index, setIndex] = useState<number>(0);
+  const total = items.length;
+
+  if (total === 0) return null;
+
+  const safeIndex = Math.min(index, total - 1);
+  const current = items[safeIndex];
+
+  const goTo = (next: number) => {
+    setIndex(((next % total) + total) % total);
+  };
+
+  return (
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <div className="relative aspect-[16/9] w-full bg-slate-100">
+        <Image
+          key={current.src}
+          src={current.src}
+          alt={current.alt ?? current.caption ?? "Contoh tampilan modul"}
+          fill
+          sizes="(min-width: 1024px) 960px, 100vw"
+          className="object-contain"
+        />
+
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => goTo(safeIndex - 1)}
+              aria-label="Gambar sebelumnya"
+              className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(safeIndex + 1)}
+              aria-label="Gambar berikutnya"
+              className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {(current.caption || total > 1) && (
+        <div className="flex flex-col items-center gap-3 px-4 py-4">
+          {current.caption && (
+            <p className="text-center text-xs leading-relaxed text-slate-500">
+              {current.caption}
+            </p>
+          )}
+
+          {total > 1 && (
+            <div
+              className="flex items-center gap-2"
+              role="tablist"
+              aria-label="Pilih gambar"
+            >
+              {items.map((item, dotIndex) => {
+                const isActive = dotIndex === safeIndex;
+                return (
+                  <button
+                    key={`${item.src}-${dotIndex}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Tampilkan gambar ${dotIndex + 1}`}
+                    onClick={() => goTo(dotIndex)}
+                    className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
+                      isActive
+                        ? "w-5 bg-blue-600"
+                        : "w-2 bg-slate-300 hover:bg-slate-400"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function ModulDetail({ slug }: { slug: string }) {
   const { openDemo } = useDemoModal();
@@ -38,6 +145,8 @@ export function ModulDetail({ slug }: { slug: string }) {
   if (!detail) return null;
 
   const fullTitle = `${detail.number}. ${detail.title}`;
+  const previews = detail.previews ?? [];
+  const video = detail.video;
 
   return (
     <main className="relative isolate w-full overflow-hidden bg-white">
@@ -215,6 +324,38 @@ export function ModulDetail({ slug }: { slug: string }) {
           </div>
         </section>
 
+        {/* BARU: Contoh tampilan (preview interface) */}
+        {previews.length > 0 && (
+          <section>
+            <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
+              Contoh Tampilan
+            </h2>
+            <div className="mt-5">
+              <PreviewCarousel key={slug} items={previews} />
+            </div>
+          </section>
+        )}
+
+        {/* BARU: Video presentasi / tutorial */}
+        {video && video.youtubeId && (
+          <section>
+            <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
+              Video Presentasi
+            </h2>
+            <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
+                title={video.title ?? `Video presentasi ${detail.title}`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
+          </section>
+        )}
+
         {/* Ajakan diskusi */}
         <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
           <div>
@@ -227,7 +368,7 @@ export function ModulDetail({ slug }: { slug: string }) {
             <button
               type="button"
               onClick={openDemo}
-              className="inline-flex items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700"
+              className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700"
             >
               {labels.demoButton}
             </button>

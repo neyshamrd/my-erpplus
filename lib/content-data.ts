@@ -419,7 +419,7 @@ export const siteConfig = {
         tab: "1. Purchasing",
         title: "1. Purchasing (Enterprise Version)",
         subtitle: "Alur Pengadaan Barang, Perbandingan Penawaran, QC Penerimaan hingga Pembayaran Hutang",
-        image: "/flowcharts/purchasing.png",
+        image: "/flowcharts/purchasing.jpg",
         width: 960,
         height: 520,
         alt: "Diagram alur Purchasing MyERP Plus Enterprise",
@@ -654,7 +654,7 @@ export const siteConfig = {
       "WhatsApp sudah terbuka dengan pesan yang terisi otomatis. Tekan tombol kirim di WhatsApp untuk menyelesaikan permintaan jadwal demo Anda.",
     closeText: "Tutup",
   },
-  modulDetail: {
+    modulDetail: {
     subNavLabel: "Modul ERP:",
     featuresTitle: "Ruang Lingkup & Fitur Utama",
     featuresSubtitle: "Fungsionalitas standar yang tersedia di dalam modul",
@@ -721,8 +721,24 @@ export const siteConfig = {
           "Posting Jurnal Buku Besar Real-Time",
           "Laporan Keuangan & Pajak Siap Audit",
         ],
+        previews: [
+          {
+            src: "/modul/preview/finansial-1.jpg",
+            alt: "Dashboard modul finansial dan akuntansi",
+            caption: "Dashboard keuangan: ringkasan kas, hutang, dan piutang",
+          },
+          {
+            src: "/modul/preview/finansial-2.jpg",
+            alt: "Laporan laba rugi",
+            caption: "Laporan Laba Rugi dan Neraca secara real-time",
+          },
+        ],
+        video: {
+          youtubeId: "fD_Q1zazW_E",
+          title: "Video Presentasi Modul Finansial & Akuntansi",
+        },
       },
-            manufaktur: {
+      manufaktur: {
         number: 2,
         eyebrow: "02 • Produksi & Manufaktur",
         title: "Manufaktur & Produksi",
@@ -776,6 +792,22 @@ export const siteConfig = {
           "Pencatatan WIP & Hasil Produksi (FG)",
           "HPP Aktual & Jurnal Biaya Otomatis",
         ],
+        previews: [
+          {
+            src: "/modul/preview/manufaktur-1.jpg",
+            alt: "Dashboard produksi",
+            caption: "Dashboard Lembar Kerja Produksi dan status work order",
+          },
+          {
+            src: "/modul/preview/manufaktur-2.jpg",
+            alt: "Struktur BOM bertingkat",
+            caption: "Struktur Multi-Level BOM dan kalkulasi HPP",
+          },
+        ],
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          title: "Video Presentasi Modul Manufaktur & Produksi",
+        },
       },
       pembelian: {
         number: 3,
@@ -831,6 +863,22 @@ export const siteConfig = {
           "Goods Receipt Note (GRN)",
           "Purchase Invoice (PI) & Hutang",
         ],
+        previews: [
+          {
+            src: "/modul/preview/pembelian-1.jpg",
+            alt: "Daftar purchase order",
+            caption: "Daftar Purchase Order dan status persetujuannya",
+          },
+          {
+            src: "/modul/preview/pembelian-2.jpg",
+            alt: "Penerimaan barang GRN",
+            caption: "Penerimaan barang (GRN) yang terhubung ke stok gudang",
+          },
+        ],
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          title: "Video Presentasi Modul Pembelian & Rantai Pasok",
+        },
       },
       penjualan: {
         number: 4,
@@ -886,6 +934,22 @@ export const siteConfig = {
           "Delivery Order (DO) & Surat Jalan",
           "Sales Invoice (SI) & Piutang",
         ],
+        previews: [
+          {
+            src: "/modul/preview/penjualan-1.jpg",
+            alt: "Daftar sales order",
+            caption: "Daftar Sales Order dan reservasi stok otomatis",
+          },
+          {
+            src: "/modul/preview/penjualan-2.jpg",
+            alt: "Aging piutang pelanggan",
+            caption: "Pemantauan umur piutang (Aging AR) per pelanggan",
+          },
+        ],
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          title: "Video Presentasi Modul Penjualan & Distribusi",
+        },
       },
       inventaris: {
         number: 5,
@@ -942,6 +1006,22 @@ export const siteConfig = {
           "Mutasi Antar Gudang & Pengeluaran (DO)",
           "Stock Opname & Sinkronisasi Saldo",
         ],
+        previews: [
+          {
+            src: "/modul/preview/inventaris-1.jpg",
+            alt: "Saldo stok per gudang",
+            caption: "Saldo stok real-time per gudang dan cabang",
+          },
+          {
+            src: "/modul/preview/inventaris-2.jpg",
+            alt: "Kartu stok",
+            caption: "Kartu stok dan riwayat mutasi barang",
+          },
+        ],
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          title: "Video Presentasi Modul Inventaris & Gudang",
+        },
       },
       aset: {
         number: 6,
@@ -997,6 +1077,22 @@ export const siteConfig = {
           "Jurnal Penyusutan Otomatis Bulanan",
           "Pemeliharaan & Valuasi Aset",
         ],
+        previews: [
+          {
+            src: "/modul/preview/aset-1.jpg",
+            alt: "Daftar register aset",
+            caption: "Register aset tetap beserta nilai buku terkini",
+          },
+          {
+            src: "/modul/preview/aset-2.jpg",
+            alt: "Jadwal depresiasi",
+            caption: "Jadwal depresiasi otomatis per periode",
+          },
+        ],
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          title: "Video Presentasi Modul Manajemen Aset Tetap",
+        },
       },
     },
   },
