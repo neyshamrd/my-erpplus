@@ -262,12 +262,9 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
               <div className="flex items-center gap-2">
                 <Building2 className="h-4 w-4 text-blue-600" />
                 <h2 className="text-sm font-extrabold tracking-tight text-slate-900">
-                  Pengguna di Sektor {detail.sectorName}
+                  Pengguna {detail.sectorName}
                 </h2>
               </div>
-              <p className="text-[11px] text-slate-400">
-                Klik kartu perusahaan untuk melihat profil lengkap
-              </p>
             </div>
 
             <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

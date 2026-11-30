@@ -735,7 +735,6 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "fD_Q1zazW_E",
-          title: "Video Presentasi Modul Finansial & Akuntansi",
         },
       },
       manufaktur: {
@@ -806,7 +805,6 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
-          title: "Video Presentasi Modul Manufaktur & Produksi",
         },
       },
       pembelian: {
@@ -877,7 +875,6 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
-          title: "Video Presentasi Modul Pembelian & Rantai Pasok",
         },
       },
       penjualan: {
@@ -948,7 +945,6 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
-          title: "Video Presentasi Modul Penjualan & Distribusi",
         },
       },
       inventaris: {
@@ -1020,7 +1016,6 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
-          title: "Video Presentasi Modul Inventaris & Gudang",
         },
       },
       aset: {
@@ -1091,7 +1086,6 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
-          title: "Video Presentasi Modul Manajemen Aset Tetap",
         },
       },
     },

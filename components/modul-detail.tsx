@@ -1,9 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Repeat } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Play,
+  Repeat,
+  X,
+} from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
 import { useDemoModal } from "./demo-modal";
 
@@ -16,8 +24,9 @@ type ModulPreview = {
 };
 
 type ModulVideo = {
-  /** ID video YouTube, contoh: "M7lc1UVf-VE" dari youtube.com/watch?v=M7lc1UVf-VE */
+  /** ID video YouTube, contoh: "fD_Q1zazW_E" dari youtu.be/fD_Q1zazW_E */
   youtubeId: string;
+  /** Opsional: hanya dipakai untuk aksesibilitas (tidak ditampilkan di layar) */
   title?: string;
 };
 
@@ -45,61 +54,199 @@ const detailItems: Record<string, ModulDetailData | undefined> =
 // Lebar sama dengan navbar agar tepi kiri-kanan sejajar
 const containerClass = "mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8";
 
+// Jarak geser minimal (px) agar dianggap berpindah gambar di popup
+const SWIPE_THRESHOLD = 60;
+
 /* -------------------------------------------------------------------------- */
-/*  Slider preview interface                                                  */
+/*  Overlay dasar untuk popup (portal ke document.body)                       */
 /* -------------------------------------------------------------------------- */
 
-function PreviewCarousel({ items }: { items: ModulPreview[] }) {
-  const [index, setIndex] = useState<number>(0);
+function Overlay({
+  onClose,
+  label,
+  children,
+}: {
+  onClose: () => void;
+  label: string;
+  children: React.ReactNode;
+}) {
+  // Kunci scroll halaman selama popup terbuka
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
+
+  // Tutup dengan tombol Escape
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm sm:p-8"
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Tutup"
+        className="absolute right-4 top-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30 sm:right-6 sm:top-6"
+      >
+        <X className="h-5 w-5" />
+      </button>
+      {children}
+    </div>,
+    document.body
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Popup preview interaktif (bisa digeser)                                   */
+/* -------------------------------------------------------------------------- */
+
+function PreviewLightbox({
+  items,
+  index,
+  onChangeIndex,
+  onClose,
+}: {
+  items: ModulPreview[];
+  index: number;
+  onChangeIndex: (next: number) => void;
+  onClose: () => void;
+}) {
   const total = items.length;
-
-  if (total === 0) return null;
-
-  const safeIndex = Math.min(index, total - 1);
-  const current = items[safeIndex];
+  const [dragX, setDragX] = useState<number>(0);
+  const [dragging, setDragging] = useState<boolean>(false);
+  const startXRef = useRef<number | null>(null);
 
   const goTo = (next: number) => {
-    setIndex(((next % total) + total) % total);
+    onChangeIndex(((next % total) + total) % total);
   };
 
+  // Navigasi dengan panah keyboard
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        onChangeIndex((((index - 1) % total) + total) % total);
+      } else if (e.key === "ArrowRight") {
+        onChangeIndex((((index + 1) % total) + total) % total);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [index, total, onChangeIndex]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    startXRef.current = e.clientX;
+    setDragging(true);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // abaikan jika pointer capture tidak didukung
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (startXRef.current === null) return;
+    setDragX(e.clientX - startXRef.current);
+  };
+
+  const finishDrag = () => {
+    if (startXRef.current === null) return;
+    const delta = dragX;
+    startXRef.current = null;
+    setDragging(false);
+    setDragX(0);
+    if (total > 1) {
+      if (delta <= -SWIPE_THRESHOLD) goTo(index + 1);
+      else if (delta >= SWIPE_THRESHOLD) goTo(index - 1);
+    }
+  };
+
+  const current = items[Math.min(index, total - 1)];
+
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-      <div className="relative aspect-[16/9] w-full bg-slate-100">
-        <Image
-          key={current.src}
-          src={current.src}
-          alt={current.alt ?? current.caption ?? "Contoh tampilan modul"}
-          fill
-          sizes="(min-width: 1024px) 960px, 100vw"
-          className="object-contain"
-        />
-
-        {total > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => goTo(safeIndex - 1)}
-              aria-label="Gambar sebelumnya"
-              className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
+    <Overlay onClose={onClose} label="Contoh tampilan modul">
+      <div className="flex w-full max-w-5xl flex-col items-center">
+        <div className="relative w-full">
+          {/* Area geser */}
+          <div
+            className="relative aspect-[16/9] max-h-[78vh] w-full touch-pan-y select-none overflow-hidden rounded-xl bg-slate-900/60"
+            style={{ cursor: dragging ? "grabbing" : "grab" }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={finishDrag}
+          >
+            <div
+              className="flex h-full w-full"
+              style={{
+                transform: `translate3d(calc(${-index * 100}% + ${dragX}px), 0, 0)`,
+                transition: dragging ? "none" : "transform 300ms ease",
+              }}
             >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(safeIndex + 1)}
-              aria-label="Gambar berikutnya"
-              className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </>
-        )}
-      </div>
+              {items.map((item, itemIndex) => (
+                <div
+                  key={`${item.src}-${itemIndex}`}
+                  className="relative h-full w-full shrink-0 basis-full"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt ?? item.caption ?? "Contoh tampilan modul"}
+                    fill
+                    sizes="(min-width: 1024px) 1024px, 100vw"
+                    draggable={false}
+                    className="object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
 
-      {(current.caption || total > 1) && (
-        <div className="flex flex-col items-center gap-3 px-4 py-4">
-          {current.caption && (
-            <p className="text-center text-xs leading-relaxed text-slate-500">
+          {total > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => goTo(index - 1)}
+                aria-label="Gambar sebelumnya"
+                className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition-colors hover:bg-white hover:text-blue-600"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(index + 1)}
+                aria-label="Gambar berikutnya"
+                className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition-colors hover:bg-white hover:text-blue-600"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+
+              <span className="absolute left-3 top-3 z-10 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white">
+                {index + 1} / {total}
+              </span>
+            </>
+          )}
+        </div>
+
+        {/* Keterangan dan titik navigasi */}
+        <div className="mt-4 flex flex-col items-center gap-3">
+          {current?.caption && (
+            <p className="max-w-2xl text-center text-xs leading-relaxed text-slate-200 sm:text-sm">
               {current.caption}
             </p>
           )}
@@ -111,10 +258,10 @@ function PreviewCarousel({ items }: { items: ModulPreview[] }) {
               aria-label="Pilih gambar"
             >
               {items.map((item, dotIndex) => {
-                const isActive = dotIndex === safeIndex;
+                const isActive = dotIndex === index;
                 return (
                   <button
-                    key={`${item.src}-${dotIndex}`}
+                    key={`${item.src}-dot-${dotIndex}`}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
@@ -122,8 +269,8 @@ function PreviewCarousel({ items }: { items: ModulPreview[] }) {
                     onClick={() => goTo(dotIndex)}
                     className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
                       isActive
-                        ? "w-5 bg-blue-600"
-                        : "w-2 bg-slate-300 hover:bg-slate-400"
+                        ? "w-5 bg-white"
+                        : "w-2 bg-white/40 hover:bg-white/70"
                     }`}
                   />
                 );
@@ -131,10 +278,230 @@ function PreviewCarousel({ items }: { items: ModulPreview[] }) {
             </div>
           )}
         </div>
-      )}
-    </div>
+      </div>
+    </Overlay>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Popup video                                                               */
+/* -------------------------------------------------------------------------- */
+
+function VideoModal({
+  video,
+  fallbackTitle,
+  onClose,
+}: {
+  video: ModulVideo;
+  fallbackTitle: string;
+  onClose: () => void;
+}) {
+  const title = video.title ?? fallbackTitle;
+
+  return (
+    <Overlay onClose={onClose} label={title}>
+      <div className="w-full max-w-5xl">
+        <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black shadow-2xl">
+          <iframe
+            src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full border-0"
+          />
+        </div>
+      </div>
+    </Overlay>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Section media: preview (kiri) + video (kanan)                             */
+/* -------------------------------------------------------------------------- */
+
+function ModulMedia({
+  previews,
+  video,
+  moduleTitle,
+}: {
+  previews: ModulPreview[];
+  video?: ModulVideo;
+  moduleTitle: string;
+}) {
+  const [index, setIndex] = useState<number>(0);
+  const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
+  const [videoOpen, setVideoOpen] = useState<boolean>(false);
+
+  const total = previews.length;
+  const hasPreview = total > 0;
+  const hasVideo = Boolean(video && video.youtubeId);
+  const safeIndex = hasPreview ? Math.min(index, total - 1) : 0;
+  const current = hasPreview ? previews[safeIndex] : null;
+
+  if (!hasPreview && !hasVideo) return null;
+
+  const goTo = (next: number) => {
+    if (total === 0) return;
+    setIndex(((next % total) + total) % total);
+  };
+
+  const gridClass =
+    hasPreview && hasVideo
+      ? "grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2"
+      : "grid max-w-3xl grid-cols-1 gap-6";
+
+  return (
+    <section className={gridClass}>
+      {/* Kolom kiri: Contoh tampilan */}
+      {hasPreview && current && (
+        <div className="flex flex-col">
+          <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
+            Contoh Tampilan
+          </h2>
+
+          <div className="mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div className="relative aspect-video w-full bg-slate-100">
+              <Image
+                key={current.src}
+                src={current.src}
+                alt={current.alt ?? current.caption ?? "Contoh tampilan modul"}
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-contain"
+              />
+
+              {/* Klik gambar untuk membuka popup */}
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(true)}
+                aria-label="Perbesar gambar"
+                className="group absolute inset-0 cursor-zoom-in"
+              >
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">
+                  <Maximize2 className="h-3 w-3" />
+                  Perbesar
+                </span>
+              </button>
+
+              {total > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => goTo(safeIndex - 1)}
+                    aria-label="Gambar sebelumnya"
+                    className="absolute left-2.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goTo(safeIndex + 1)}
+                    aria-label="Gambar berikutnya"
+                    className="absolute right-2.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-1 flex-col items-center justify-center gap-2.5 px-4 py-3">
+              {current.caption && (
+                <p className="text-center text-xs leading-relaxed text-slate-500">
+                  {current.caption}
+                </p>
+              )}
+
+              {total > 1 && (
+                <div
+                  className="flex items-center gap-1.5"
+                  role="tablist"
+                  aria-label="Pilih gambar"
+                >
+                  {previews.map((item, dotIndex) => {
+                    const isActive = dotIndex === safeIndex;
+                    return (
+                      <button
+                        key={`${item.src}-${dotIndex}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`Tampilkan gambar ${dotIndex + 1}`}
+                        onClick={() => goTo(dotIndex)}
+                        className={`h-1.5 cursor-pointer rounded-full transition-all duration-200 ${
+                          isActive
+                            ? "w-4 bg-blue-600"
+                            : "w-1.5 bg-slate-300 hover:bg-slate-400"
+                        }`}
+                      />
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Kolom kanan: Video presentasi */}
+      {hasVideo && video && (
+        <div className="flex flex-col">
+          <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
+            Video Presentasi
+          </h2>
+
+          <div className="mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <button
+              type="button"
+              onClick={() => setVideoOpen(true)}
+              aria-label={`Putar ${video.title ?? `video presentasi ${moduleTitle}`}`}
+              className="group relative aspect-video w-full cursor-pointer bg-slate-900"
+              style={{
+                backgroundImage: `url(https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg)`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            >
+              <span className="absolute inset-0 bg-slate-950/30 transition-colors group-hover:bg-slate-950/15" />
+              <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-blue-600 text-white shadow-xl transition-transform duration-200 group-hover:scale-110">
+                <Play className="ml-0.5 h-6 w-6 fill-current" />
+              </span>
+            </button>
+
+            <div className="flex flex-1 items-center justify-center px-4 py-3">
+              <p className="text-center text-[11px] text-slate-400">
+                Klik untuk memutar video
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Popup */}
+      {lightboxOpen && hasPreview && (
+        <PreviewLightbox
+          items={previews}
+          index={safeIndex}
+          onChangeIndex={setIndex}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
+
+      {videoOpen && hasVideo && video && (
+        <VideoModal
+          video={video}
+          fallbackTitle={`Video presentasi ${moduleTitle}`}
+          onClose={() => setVideoOpen(false)}
+        />
+      )}
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Halaman detail modul                                                      */
+/* -------------------------------------------------------------------------- */
 
 export function ModulDetail({ slug }: { slug: string }) {
   const { openDemo } = useDemoModal();
@@ -178,7 +545,10 @@ export function ModulDetail({ slug }: { slug: string }) {
       `}</style>
 
       {/* Lapisan latar (di belakang konten) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#f6f9ff] via-white to-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#f6f9ff] via-white to-white"
+      >
         <div
           className="absolute inset-0"
           style={{
@@ -324,37 +694,13 @@ export function ModulDetail({ slug }: { slug: string }) {
           </div>
         </section>
 
-        {/* BARU: Contoh tampilan (preview interface) */}
-        {previews.length > 0 && (
-          <section>
-            <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
-              Contoh Tampilan
-            </h2>
-            <div className="mt-5">
-              <PreviewCarousel key={slug} items={previews} />
-            </div>
-          </section>
-        )}
-
-        {/* BARU: Video presentasi / tutorial */}
-        {video && video.youtubeId && (
-          <section>
-            <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
-              Video Presentasi
-            </h2>
-            <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
-                title={video.title ?? `Video presentasi ${detail.title}`}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-0"
-              />
-            </div>
-          </section>
-        )}
+        {/* Contoh tampilan + video presentasi (bersebelahan, dengan popup) */}
+        <ModulMedia
+          key={slug}
+          previews={previews}
+          video={video}
+          moduleTitle={detail.title}
+        />
 
         {/* Ajakan diskusi */}
         <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
