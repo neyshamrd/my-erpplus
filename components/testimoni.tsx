@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/lib/content-data";
 
 // Class ditulis lengkap agar tidak dihapus Tailwind saat build
@@ -14,14 +16,60 @@ const accentMap: Record<string, string> = {
 const monoFont =
   "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
+// Jeda antar kartu saat muncul (ms)
+const STAGGER_MS = 80;
+
 export function TestimoniSection() {
   const data = siteConfig.impact;
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState<boolean>(false);
+
+  // Mulai animasi masuk saat deretan kartu terlihat di layar
+  useEffect(() => {
+    const node = gridRef.current;
+    if (!node) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
       id="testimoni"
       className="w-full overflow-x-clip bg-gradient-to-br from-[#0B132B] via-[#0B132B] to-[#10265c] py-14 sm:py-16 lg:py-20"
     >
+      <style>{`
+        @keyframes myerp-impact-in {
+          from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); }
+          to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+        .myerp-impact-card { opacity: 0; }
+        .myerp-impact-grid.is-in .myerp-impact-card {
+          opacity: 1;
+          animation: myerp-impact-in 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+          animation-delay: var(--myerp-delay, 0ms);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .myerp-impact-card { opacity: 1; }
+          .myerp-impact-grid.is-in .myerp-impact-card { animation: none; }
+        }
+      `}</style>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
@@ -33,18 +81,28 @@ export function TestimoniSection() {
           </h2>
         </div>
 
-        {/* Kartu metrik (statis, tanpa link dan tanpa hover) */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-          {data.items.map((item) => {
+        {/* Kartu metrik: muncul bergantian saat terlihat, terangkat sedikit saat di-hover */}
+        <div
+          ref={gridRef}
+          className={`myerp-impact-grid grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 ${
+            inView ? "is-in" : ""
+          }`}
+        >
+          {data.items.map((item, index) => {
             const valueColor = accentMap[item.accent] ?? accentMap.blue;
 
             return (
               <div
                 key={item.id}
-                className="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 px-4 py-6 text-center last:col-span-2 lg:last:col-span-1"
+                style={
+                  {
+                    "--myerp-delay": `${index * STAGGER_MS}ms`,
+                  } as React.CSSProperties
+                }
+                className="myerp-impact-card group flex cursor-default flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 px-4 py-6 text-center transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out last:col-span-2 hover:-translate-y-1 hover:border-blue-400/40 hover:bg-white/10 hover:shadow-[0_14px_34px_rgba(37,99,235,0.2)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:last:col-span-1"
               >
                 <p
-                  className={`text-3xl font-bold tracking-tight sm:text-4xl ${valueColor}`}
+                  className={`text-3xl font-bold tracking-tight transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:text-4xl ${valueColor}`}
                   style={{ fontFamily: monoFont }}
                 >
                   {item.value}
