@@ -189,7 +189,7 @@ export const siteConfig = {
     },
   },
   trust: {
-    title: "Dipercaya oleh 250 Perusahaan Di Indonesia",
+    title: "Dipercaya oleh 44+ Perusahaan Di Indonesia",
     clients: trustClients,
     notes: [
       {
