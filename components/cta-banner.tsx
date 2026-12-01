@@ -28,38 +28,50 @@ export function CtaBanner({ onOpenFlowchart }: CtaBannerProps) {
       className="w-full bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
     >
       <div className="mx-auto max-w-[1480px]">
-        <div className="flex flex-col gap-8 rounded-3xl bg-gradient-to-r from-[#2563eb] via-[#1e3a8a] to-[#0B132B] px-6 py-8 shadow-[0_24px_50px_-12px_rgba(15,23,42,0.35)] sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12">
-          {/* Kiri: teks */}
-          <div className="max-w-xl">
-            <span className="mb-3 inline-flex items-center rounded-full bg-white/20 px-3 py-1 text-[11px] font-bold text-white">
-              {data.badge}
-            </span>
-            <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[34px]">
-              {data.title}
-            </h2>
-            <p className="mt-3 max-w-lg text-xs leading-relaxed text-blue-100 sm:text-sm">
-              {data.description}
-            </p>
-          </div>
+        <div className="relative isolate overflow-hidden rounded-3xl border border-white/5 bg-[#03040f] shadow-[0_24px_50px_-12px_rgba(15,23,42,0.45)]">
+          {/* Cahaya dekoratif: biru di kanan atas, ungu di kiri bawah */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-28 -z-10 h-[360px] w-[360px] rounded-full bg-[#0a3a7a]/50 blur-3xl sm:h-[460px] sm:w-[460px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-[340px] w-[340px] rounded-full bg-[#3b1f8f]/40 blur-3xl sm:h-[420px] sm:w-[420px]"
+          />
 
-          {/* Kanan: dua tombol */}
-          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
-            <button
-              type="button"
-              onClick={openDemo}
-              className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-slate-900 shadow-lg shadow-slate-900/10 transition-colors hover:bg-slate-100"
-            >
-              {data.demoText}
-            </button>
+          <div className="flex flex-col gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12">
+            {/* Kiri: teks */}
+            <div className="max-w-xl">
+              <span className="mb-3 inline-flex items-center rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[11px] font-bold text-white">
+                {data.badge}
+              </span>
+              <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[34px]">
+                {data.title}
+              </h2>
+              <p className="mt-3 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm">
+                {data.description}
+              </p>
+            </div>
 
-            <button
-              type="button"
-              onClick={handleOpenFlowchart}
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/20 bg-[#0B132B]/50 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#0B132B]/80"
-            >
-              <Download className="h-4 w-4" />
-              <span>{data.flowchartText}</span>
-            </button>
+            {/* Kanan: dua tombol */}
+            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+              <button
+                type="button"
+                onClick={openDemo}
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#0660bd] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(6,96,189,0.7)] transition-all duration-200 hover:bg-[#0a72dc] hover:shadow-[0_12px_32px_-6px_rgba(10,114,220,0.75)]"
+              >
+                {data.demoText}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleOpenFlowchart}
+                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-colors duration-200 hover:border-white/25 hover:bg-white/10"
+              >
+                <Download className="h-4 w-4" />
+                <span>{data.flowchartText}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
