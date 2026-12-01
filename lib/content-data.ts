@@ -11,7 +11,6 @@ export const siteConfig = {
     mainNav: [     
       {
         title: "Modul ERP",
-        // Klik menu utama: gulir ke section modul.tsx (id="modul")
         href: "/#modul",
         items: [
           {
@@ -169,7 +168,7 @@ export const siteConfig = {
       },
     ],
     ctaButton: {
-      text: "Minta Live Demo",
+      text: "Coba Gratis",
       href: "/demo",
     },
   },
@@ -397,8 +396,8 @@ export const siteConfig = {
     badge: "Konsultasi & Assessment Gratis",
     title: "Siap Mengintegrasikan Operasional Perusahaan Anda?",
     description:
-      "Jadwalkan sesi demo langsung selama 45 menit bersama Solution Architect PT You profit Indonesia untuk memetakan alur kerja bisnis Anda.",
-    demoText: "Jadwalkan Live Demo",
+    "Mulai satukan produksi, gudang, dan keuangan dalam satu sistem, kurangi input berulang, dan percepat pengambilan keputusan bisnis Anda bersama MyERP Plus.",
+    demoText: "Coba Gratis 14 Hari",
     flowchartText: "Download Flowchart ERP",
   },
   flowchart: {
@@ -407,7 +406,6 @@ export const siteConfig = {
     title: "Flowchart Enterprise — MyERP Plus (5 Modul Terintegrasi)",
     subtitle: "Purchasing • Production • Sales & Distribution • Inventory & Warehouse • Finance & Accounting",
     downloadLabel: "Download Dokumen Lengkap",
-    // Dokumen lengkap (HTML) dibuka di tab baru; file ada di public/
     downloadHref: "/flowchart-enterprise-myerp-plus.pdf",
     moduleBadge: "MYERP Enterprise Version",
     tablistLabel: "Pilih modul flowchart",
@@ -661,7 +659,7 @@ export const siteConfig = {
     workflowTitle: "Alur Kerja & Siklus Dokumen",
     ctaTitle: "Diskusikan Kebutuhan Modul",
     ctaText: "Jadwalkan sesi demonstrasi langsung bersama tim konsultan PT You profit Indonesia.",
-    demoButton: "Jadwalkan Demo",
+    demoButton: "Jadwalkan Demo Sekarang",
     backButton: "Kembali ke Beranda",
     items: {
       finansial: {
@@ -1101,7 +1099,7 @@ export const siteConfig = {
     ctaTitleSuffix: "Perusahaan Anda",
     ctaText:
       "Dapatkan pemetaan proses bisnis langsung bersama Solution Architect PT You profit Indonesia.",
-    demoButton: "Jadwalkan Demo",
+    demoButton: "Jadwalkan Demo Sekarang",
     items: {
       manufaktur: {
         eyebrow: "01 • Pabrikasi & Proses Produksi Terpadu",

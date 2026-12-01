@@ -250,15 +250,15 @@ export function Navbar() {
               closeAll();
               openDemo();
             }}
-            className="cursor-pointer inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold whitespace-nowrap px-3.5 sm:px-4 py-2.5 rounded-xl shadow-md shadow-blue-500/20 hover:shadow-blue-500/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            className="cursor-pointer inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold whitespace-nowrap px-3 sm:px-3.5 py-2.5 rounded-lg shadow-md shadow-blue-500/20 hover:shadow-blue-500/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
           >
             <span>{siteConfig.nav.ctaButton.text}</span>
-            <Lucide.ArrowRight className="h-4 w-4 stroke-[2.5]" />
+            <Lucide.ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
           </button>
 
           <button
             type="button"
-            className="lg:hidden flex items-center justify-center h-10 w-10 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition"
+            className="cursor-pointer lg:hidden flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition"
             onClick={() => setOpen(isMobileOpen ? -1 : -2)}
             aria-label="Toggle menu"
             aria-expanded={isMobileOpen}

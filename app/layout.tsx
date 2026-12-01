@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { DemoModalProvider } from "@/components/demo-modal";
 import { VideoModalProvider } from "@/components/video-modal";
 
-const inter = Inter({
-  variable: "--font-inter",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
-      className={`${inter.variable} font-sans h-full antialiased`}
+      className={`${jakarta.variable} font-sans h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <DemoModalProvider>
