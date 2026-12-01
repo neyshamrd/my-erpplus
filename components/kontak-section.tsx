@@ -41,14 +41,14 @@ export function KontakSection() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Bagian Atas */}
         <div className="text-center">
-          <span className="inline-flex items-center rounded-full border border-blue-200/70 bg-blue-50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-600">
+          <span data-reveal className="inline-flex items-center rounded-full border border-blue-200/70 bg-blue-50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-600">
             {data.badge}
           </span>
-          <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl lg:text-[40px]">
+          <h1 data-reveal data-reveal-delay="1" className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl lg:text-[40px]">
             {data.titleLine1} <br className="hidden sm:inline" />
             {data.titleLine2}
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-base">
+          <p data-reveal data-reveal-delay="2" className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-500 sm:text-base">
             {data.subtitle}
           </p>
         </div>
@@ -56,7 +56,7 @@ export function KontakSection() {
         {/* Grid 2 Kolom Konten */}
         <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:mt-12 lg:grid-cols-12">
           {/* Kolom Kiri: Informasi Kantor Pusat Operasional */}
-          <div className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
+          <div data-reveal className="flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
             <div>
               {/* Badge Kantor Pusat */}
               <span className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-200/70 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
@@ -152,7 +152,7 @@ export function KontakSection() {
           </div>
 
           {/* Kolom Kanan: Peta Lokasi + Form Pertanyaan Teknis */}
-          <div className="flex flex-col gap-4 lg:col-span-7">
+          <div data-reveal data-reveal-delay="1" className="flex flex-col gap-4 lg:col-span-7">
             {/* Card Peta Lokasi */}
             <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between pb-3">

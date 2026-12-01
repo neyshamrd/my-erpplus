@@ -46,15 +46,15 @@ export function IndustrySolutions() {
         {/* Header */}
         <div className="mb-8 grid grid-cols-1 gap-4 lg:mb-10 lg:grid-cols-2 lg:items-end lg:gap-12">
           <div>
-            <span className="mb-3 inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
+            <span data-reveal className="mb-3 inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
               {data.badge}
             </span>
-            <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-[34px]">
+            <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-[34px]">
               {data.title}
             </h2>
           </div>
 
-          <p className="text-sm leading-relaxed text-slate-500 lg:max-w-md lg:justify-self-end">
+          <p data-reveal data-reveal-delay="2" className="text-sm leading-relaxed text-slate-500 lg:max-w-md lg:justify-self-end">
             {data.introBefore}{" "}
             <span className="font-semibold text-slate-700">{data.introBrand}</span>{" "}
             {data.introAfter}
@@ -62,7 +62,7 @@ export function IndustrySolutions() {
         </div>
 
         {/* Galeri akordeon: horizontal di desktop, vertikal di mobile */}
-        <div className="flex flex-col gap-3 lg:flex-row lg:gap-4">
+        <div data-reveal data-reveal-delay="3" className="flex flex-col gap-3 lg:flex-row lg:gap-4">
           {data.items.map((item) => {
             const isActive = item.id === activeId;
             const Icon = iconMap[item.id] ?? Factory;

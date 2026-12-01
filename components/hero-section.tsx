@@ -67,7 +67,7 @@ export function HeroSection() {
           {/* Kolom kiri */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm mb-5">
+            <div data-reveal className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm mb-5">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
               <span className="text-[11px] sm:text-xs font-semibold text-slate-800">
                 {hero.badge}
@@ -75,7 +75,7 @@ export function HeroSection() {
             </div>
 
             {/* Judul */}
-            <h1 className="text-3xl sm:text-4xl xl:text-[50px] font-extrabold text-[#0B132B] tracking-tight leading-[1.1] mb-5">
+            <h1 data-reveal data-reveal-delay="1" className="text-3xl sm:text-4xl xl:text-[50px] font-extrabold text-[#0B132B] tracking-tight leading-[1.1] mb-5">
               <span className="block">{hero.titleLine1}</span>
               <span className="block">{hero.tittleLine2}</span>
               <span className="block text-blue-600">{hero.titleHighlight}</span>
@@ -83,12 +83,12 @@ export function HeroSection() {
             </h1>
 
             {/* Deskripsi */}
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mb-6">
+            <p data-reveal data-reveal-delay="2" className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mb-6">
               {hero.description}
             </p>
 
             {/* Kotak form */}
-            <div className="w-full max-w-[580px] bg-white border border-slate-200 rounded-xl p-4 shadow-[0_4px_16px_rgba(15,23,42,0.05)]">
+            <div data-reveal data-reveal-delay="3" className="w-full max-w-[580px] bg-white border border-slate-200 rounded-xl p-4 shadow-[0_4px_16px_rgba(15,23,42,0.05)]">
               <p className="text-xs font-bold text-slate-900 mb-3">
                 {hero.form.title}
               </p>

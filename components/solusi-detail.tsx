@@ -203,8 +203,9 @@ function Reveal({
   delay?: number;
   children: React.ReactNode;
 }) {
+  const step = delay > 0 ? Math.min(Math.ceil(delay / 60), 5) : undefined;
   return (
-    <div className="myerp-modul-reveal" style={{ animationDelay: `${delay}ms` }}>
+    <div data-reveal data-reveal-delay={step}>
       {children}
     </div>
   );

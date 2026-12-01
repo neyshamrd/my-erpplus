@@ -573,7 +573,7 @@ export function TrustSection() {
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="mb-7 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:text-xs">
+        <h2 data-reveal className="mb-7 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:text-xs">
           {trustTitle}
         </h2>
 
@@ -604,7 +604,7 @@ export function TrustSection() {
         </div>
 
         {/* Tautan ke halaman daftar lengkap pelanggan (menggantikan catatan keamanan) */}
-        <div className="mt-8 flex justify-center">
+        <div data-reveal data-reveal-delay="1" className="mt-8 flex justify-center">
           <Link
             href={ALL_CLIENTS_HREF}
             className="group inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-900 transition-colors duration-200 hover:border-blue-300 hover:text-blue-600"

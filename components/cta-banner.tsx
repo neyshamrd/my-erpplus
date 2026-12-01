@@ -42,19 +42,19 @@ export function CtaBanner({ onOpenFlowchart }: CtaBannerProps) {
           <div className="flex flex-col gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12">
             {/* Kiri: teks */}
             <div className="max-w-xl">
-              <span className="mb-3 inline-flex items-center rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[11px] font-bold text-white">
+              <span data-reveal className="mb-3 inline-flex items-center rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[11px] font-bold text-white">
                 {data.badge}
               </span>
-              <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[34px]">
+              <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[34px]">
                 {data.title}
               </h2>
-              <p className="mt-3 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm">
+              <p data-reveal data-reveal-delay="2" className="mt-3 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm">
                 {data.description}
               </p>
             </div>
 
             {/* Kanan: dua tombol */}
-            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+            <div data-reveal data-reveal-delay="3" className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
               <button
                 type="button"
                 onClick={openDemo}

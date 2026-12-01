@@ -30,26 +30,28 @@ export function WorkflowIntegritas() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-          <span className="mb-4 inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
+          <span data-reveal className="mb-4 inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
             {data.badge}
           </span>
-          <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-4xl">
+          <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-4xl">
             {data.title}
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p data-reveal data-reveal-delay="2" className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
             {data.subtitle}
           </p>
         </div>
 
         {/* Grid 4 pilar (statis, tanpa hover) */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {data.items.map((item) => {
+          {data.items.map((item, index) => {
             const Icon = iconMap[item.id] ?? ShieldCheck;
             const iconBg = accentMap[item.accent] ?? accentMap.blue;
 
             return (
               <div
                 key={item.id}
+                data-reveal
+                data-reveal-delay={index > 0 ? Math.min(index, 5) : undefined}
                 className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6"
               >
                 <span

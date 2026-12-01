@@ -73,10 +73,10 @@ export function TestimoniSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-          <span className="mb-4 inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-400 sm:text-[11px]">
+          <span data-reveal className="mb-4 inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-400 sm:text-[11px]">
             {data.badge}
           </span>
-          <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
+          <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
             {data.title}
           </h2>
         </div>

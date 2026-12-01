@@ -245,13 +245,13 @@ export function HargaKalkulator() {
         <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-28">
           {/* Judul */}
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
+            <span data-reveal className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
               {data.badge}
             </span>
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl lg:text-[44px]">
+            <h1 data-reveal data-reveal-delay="1" className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl lg:text-[44px]">
               {data.title}
             </h1>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+            <p data-reveal data-reveal-delay="2" className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
               {data.subtitle}
             </p>
           </div>
@@ -760,21 +760,23 @@ export function HargaKalkulator() {
       >
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center">
-            <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-4xl">
+            <h2 data-reveal className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-4xl">
               {data.compareTitle}
             </h2>
-            <p className="mt-3 text-sm text-slate-600 sm:text-base">
+            <p data-reveal data-reveal-delay="1" className="mt-3 text-sm text-slate-600 sm:text-base">
               {data.compareSubtitle}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {plans.map((p) => {
+            {plans.map((p, index) => {
               const selected = p.id === plan.id;
               const dark = p.popular;
               return (
                 <div
                   key={p.id}
+                  data-reveal
+                  data-reveal-delay={index > 0 ? Math.min(index, 5) : undefined}
                   className={`flex flex-col rounded-3xl border p-6 ${
                     dark
                       ? "border-blue-500 bg-[#0B132B] text-white shadow-2xl shadow-blue-900/20"
@@ -946,18 +948,20 @@ export function HargaKalkulator() {
       >
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
+            <span data-reveal className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
               {faq.badge}
             </span>
-            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-[#0B132B] sm:text-3xl">
+            <h2 data-reveal data-reveal-delay="1" className="mt-4 text-2xl font-extrabold tracking-tight text-[#0B132B] sm:text-3xl">
               {faq.title}
             </h2>
           </div>
 
           <div className="mt-8 space-y-3">
-            {faq.items.map((item) => (
+            {faq.items.map((item, index) => (
               <details
                 key={item.question}
+                data-reveal
+                data-reveal-delay={index > 0 ? Math.min(index, 5) : undefined}
                 className="group rounded-2xl border border-slate-200 bg-white px-5 py-4"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-900 [&::-webkit-details-marker]:hidden">

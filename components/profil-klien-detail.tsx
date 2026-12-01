@@ -384,7 +384,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
     <main className="min-h-screen overflow-x-clip bg-white pb-16 pt-20 sm:pt-24 lg:pt-28">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bagian atas: Judul & ringkasan di kiri; kartu logo di kanan */}
-        <section className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-10">
+        <section data-reveal className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-10">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full bg-blue-50/90 px-3 py-1 text-[11px] font-bold text-blue-700">
@@ -449,7 +449,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
         <section className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start">
           {/* Kolom kiri: Metadata perusahaan + Modul yang digunakan di bawahnya */}
           <div className="space-y-6 lg:col-span-4">
-            <aside className="space-y-5 rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
+            <aside data-reveal className="space-y-5 rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Perusahaan
@@ -484,7 +484,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
             </aside>
 
             {/* Section Modul yang digunakan diletakkan di bawah informasi perusahaan */}
-            <article className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
+            <article data-reveal data-reveal-delay="1" className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-blue-600" />
                 <h2 className="text-sm font-extrabold tracking-tight text-slate-900">
@@ -516,7 +516,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
 
           {/* Kolom kanan: Konten profil & narasi dinamis + card perbandingan Before/After */}
           <div className="space-y-6 lg:col-span-8">
-            <article className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-8">
+            <article data-reveal data-reveal-delay="1" className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-8">
               <div className="space-y-8">
                 {narrativeSections.map((section, sectionIdx) => (
                   <div key={`${section.title}-${sectionIdx}`} className="space-y-3.5">
@@ -557,7 +557,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
 
             {/* Card perbandingan Sebelum vs Sesudah memakai MyERP Plus */}
             {defaultBeforeAfter && beforeAfterRows.length > 0 && (
-              <article className="rounded-3xl bg-white p-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-6">
+              <article data-reveal data-reveal-delay="2" className="rounded-3xl bg-white p-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-6">
                 <h2 className="text-base font-extrabold tracking-tight text-slate-900">
                   {defaultBeforeAfter.sectionTitle}
                 </h2>
@@ -580,7 +580,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
         <RelatedClients currentSlug={slug} profiles={allProfiles} />
 
         {/* Card Banner CTA tersendiri di paling bawah */}
-        <section className="mt-10 rounded-3xl bg-[#0B132B] p-6 text-white shadow-[0_8px_30px_rgba(11,19,43,0.12)] sm:p-8">
+        <section data-reveal className="mt-10 rounded-3xl bg-[#0B132B] p-6 text-white shadow-[0_8px_30px_rgba(11,19,43,0.12)] sm:p-8">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div className="max-w-2xl">
               <h2 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">

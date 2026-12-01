@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { DemoModalProvider } from "@/components/demo-modal";
 import { VideoModalProvider } from "@/components/video-modal";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakarta.variable} font-sans h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <ScrollReveal />
         <DemoModalProvider>
           <VideoModalProvider>{children}</VideoModalProvider>
         </DemoModalProvider>
