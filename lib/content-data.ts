@@ -159,6 +159,40 @@ export const siteConfig = {
         ],
       },
       {
+        title: "Resource",
+        href: "/resource",
+        items: [
+          {
+            title: "Profil Pelanggan",
+            href: "/resource/profil-pelanggan",
+            iconName: "Users",
+            color: "blue",
+            description: "Kenali perusahaan yang sudah memakai MyERP Plus.",
+          },
+          {
+            title: "Download Aset",
+            href: "/resource/download",
+            iconName: "Download",
+            color: "emerald",
+            description: "Brosur, flowchart ERP, dan materi presentasi.",
+          },
+          {
+            title: "Informasi & Artikel",
+            href: "/resource/informasi",
+            iconName: "BookOpen",
+            color: "amber",
+            description: "Panduan, tips, dan kabar terbaru seputar ERP.",
+          },
+          {
+            title: "Video Tutorial",
+            href: "/resource/video",
+            iconName: "Video",
+            color: "purple",
+            description: "Tonton demo dan tutorial penggunaan modul.",
+            },
+        ],
+      },
+      {
         title: "Harga",
         href: "/harga",
       },
