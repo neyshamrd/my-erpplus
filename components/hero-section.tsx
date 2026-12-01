@@ -61,7 +61,8 @@ export function HeroSection() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16">
+      {/* Jarak atas ditambah agar konten lebih jauh dari navbar; jarak bawah ikut dinaikkan agar proporsional */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-14 sm:pt-36 sm:pb-16 lg:pt-44 lg:pb-24 xl:pt-48 xl:pb-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center">
           {/* Kolom kiri */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
