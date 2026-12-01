@@ -3,18 +3,29 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-// Elemen yang sudah dianimasikan disimpan di memori, bukan di DOM
+// Elemen yang sudah ditangani disimpan di memori, bukan di DOM (aman untuk hydration)
 const revealed = new WeakSet<Element>();
 
-const STEP_MS = 80;
-const DURATION_MS = 700;
+const STEP_MS = 60;
+const MAX_STEP = 4;
+const DURATION_MS = 520;
+const DISTANCE_PX = 16;
 const EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-function reveal(el: HTMLElement) {
+function show(el: HTMLElement, animated: boolean) {
   if (revealed.has(el)) return;
   revealed.add(el);
 
-  const step = Math.min(Math.max(Number(el.dataset.revealDelay) || 0, 0), 5);
+  // Tanpa animasi: langsung tampil (elemen terlewat saat scroll cepat, atau elemen bersarang)
+  if (!animated) {
+    el.animate([{ opacity: 1 }], { duration: 0, fill: "forwards" });
+    return;
+  }
+
+  const step = Math.min(
+    Math.max(Number(el.dataset.revealDelay) || 0, 0),
+    MAX_STEP
+  );
   const timing = {
     duration: DURATION_MS,
     delay: step * STEP_MS,
@@ -27,7 +38,7 @@ function reveal(el: HTMLElement) {
   // Gerakan naik dilepas setelah selesai agar tidak menimpa hover/transform yang sudah ada
   el.animate(
     [
-      { transform: "translate3d(0, 24px, 0)" },
+      { transform: `translate3d(0, ${DISTANCE_PX}px, 0)` },
       { transform: "translate3d(0, 0, 0)" },
     ],
     { ...timing, fill: "backwards" }
@@ -60,15 +71,26 @@ export function ScrollReveal() {
       return;
     }
 
+    // rootMargin bawah POSITIF: animasi dimulai sedikit SEBELUM elemen masuk layar,
+    // sehingga saat terlihat animasinya sudah berjalan (tidak ada jeda kosong)
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          reveal(entry.target as HTMLElement);
-          observer.unobserve(entry.target);
+          const el = entry.target as HTMLElement;
+          const rootTop = entry.rootBounds ? entry.rootBounds.top : 0;
+          // Elemen yang sudah terlewat di atas layar (scroll cepat / lompat ke anchor)
+          const passed = entry.boundingClientRect.bottom <= rootTop;
+
+          if (!entry.isIntersecting && !passed) return; // masih di bawah, tunggu
+
+          // Elemen di dalam elemen data-reveal lain: tampil langsung agar tidak fade ganda
+          const nested = Boolean(el.parentElement?.closest("[data-reveal]"));
+
+          show(el, entry.isIntersecting && !passed && !nested);
+          observer.unobserve(el);
         });
       },
-      { threshold: 0, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0, rootMargin: "0px 0px 12% 0px" }
     );
 
     const scan = () => {

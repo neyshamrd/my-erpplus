@@ -217,6 +217,6 @@
 }
 
 /* Scroll reveal: sembunyikan awal, animasi dijalankan dari components/scroll-reveal.tsx */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   [data-reveal] { opacity: 0; }
 }
