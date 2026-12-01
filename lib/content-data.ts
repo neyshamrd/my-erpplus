@@ -397,7 +397,7 @@ export const siteConfig = {
     title: "Siap Mengintegrasikan Operasional Perusahaan Anda?",
     description:
     "Mulai satukan produksi, gudang, dan keuangan dalam satu sistem, kurangi input berulang, dan percepat pengambilan keputusan bisnis Anda bersama MyERP Plus.",
-    demoText: "Coba Gratis 14 Hari",
+    demoText: "Coba Gratis 30 Hari",
     flowchartText: "Download Flowchart ERP",
   },
   flowchart: {
@@ -659,7 +659,7 @@ export const siteConfig = {
     workflowTitle: "Alur Kerja & Siklus Dokumen",
     ctaTitle: "Diskusikan Kebutuhan Modul",
     ctaText: "Jadwalkan sesi demonstrasi langsung bersama tim konsultan PT You profit Indonesia.",
-    demoButton: "Jadwalkan Demo Sekarang",
+    demoButton: "Coba Gratis 30 Hari",
     backButton: "Kembali ke Beranda",
     items: {
       finansial: {
@@ -1099,7 +1099,7 @@ export const siteConfig = {
     ctaTitleSuffix: "Perusahaan Anda",
     ctaText:
       "Dapatkan pemetaan proses bisnis langsung bersama Solution Architect PT You profit Indonesia.",
-    demoButton: "Jadwalkan Demo Sekarang",
+    demoButton: "Coba Gratis 30 Hari",
     items: {
       manufaktur: {
         eyebrow: "01 • Pabrikasi & Proses Produksi Terpadu",
