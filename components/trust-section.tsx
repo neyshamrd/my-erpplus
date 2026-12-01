@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, FileCheck2, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
 
 type ClientRow = "top" | "bottom";
@@ -29,13 +29,19 @@ type ActivePopupState = {
   pinnedByClick: boolean;
 };
 
-const { title: trustTitle, notes: trustNotes } = siteConfig.trust;
+const { title: trustTitle } = siteConfig.trust;
 const clients: Client[] = siteConfig.trust.clients as Client[];
+
+// Tujuan tombol "Lihat selengkapnya" (halaman daftar semua pelanggan).
+// Halaman ini belum dibuat, jadi sementara akan menampilkan 404.
+const ALL_CLIENTS_HREF = "/pelanggan";
+const ALL_CLIENTS_LABEL = "Lihat selengkapnya";
 
 // Jumlah kartu minimal dalam satu set agar marquee tidak punya celah di layar lebar
 const MIN_CARDS_PER_SET = 8;
 // Durasi animasi per kartu (detik), supaya kecepatan jalan tetap konstan
-const SECONDS_PER_CARD = 5;
+// (disesuaikan dengan ukuran kartu yang lebih kecil)
+const SECONDS_PER_CARD = 4.3;
 
 /**
  * Membagi klien ke baris atas dan bawah.
@@ -366,20 +372,20 @@ function ClientCard({
           onTriggerClick(cardRef.current);
         }
       }}
-      className={`group flex h-[116px] w-[208px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white px-3 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
+      className={`group flex h-[100px] w-[176px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border bg-white px-3 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
         isActive
           ? "-translate-y-0.5 border-blue-300 shadow-md"
           : "border-slate-200 shadow-[0_1px_4px_rgba(15,23,42,0.04)] hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
       }`}
     >
-      <div className="flex h-9 items-center justify-center">
+      <div className="flex h-8 items-center justify-center [&_svg]:max-h-8">
         {client.logoSrc ? (
           <Image
             src={client.logoSrc}
             alt={client.name}
-            width={120}
-            height={36}
-            className="h-9 w-auto object-contain"
+            width={110}
+            height={32}
+            className="h-8 w-auto object-contain"
           />
         ) : (
           <ClientMark id={client.id} />
@@ -597,23 +603,15 @@ export function TrustSection() {
           />
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:gap-10">
-          {trustNotes.map((note) => (
-            <div
-              key={note.id}
-              className="flex items-center gap-2 text-center sm:text-left"
-            >
-              {note.id === "security" ? (
-                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
-              ) : (
-                <FileCheck2 className="h-4 w-4 shrink-0 text-indigo-600" />
-              )}
-              <p className="text-[11px] text-slate-500 sm:text-xs">
-                <span className="font-bold text-slate-800">{note.label}</span>{" "}
-                {note.text}
-              </p>
-            </div>
-          ))}
+        {/* Tautan ke halaman daftar lengkap pelanggan (menggantikan catatan keamanan) */}
+        <div className="mt-8 flex justify-center">
+          <Link
+            href={ALL_CLIENTS_HREF}
+            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-900 transition-colors duration-200 hover:border-blue-300 hover:text-blue-600"
+          >
+            <span>{ALL_CLIENTS_LABEL}</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </div>
 

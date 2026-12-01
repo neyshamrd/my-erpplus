@@ -190,18 +190,6 @@ export const siteConfig = {
   trust: {
     title: "Dipercaya oleh 44+ Perusahaan Di Indonesia",
     clients: trustClients,
-    notes: [
-      {
-        id: "security",
-        label: "Keamanan Terproteksi:",
-        text: "Hak Akses Bertingkat & Enkripsi Data",
-      },
-      {
-        id: "regulation",
-        label: "Sesuai Regulasi:",
-        text: "e-Faktur Pajak, e-Bupot & TER PPh 21 2026",
-      },
-    ],
   },
   clientProfiles,
   industry: {
