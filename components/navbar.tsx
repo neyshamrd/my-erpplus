@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MyErpLogo } from "./myerp-logo";
 import { siteConfig } from "@/lib/content-data";
@@ -48,46 +48,63 @@ const Icon = ({ name, className }: { name: string; className?: string }) => {
 export function Navbar() {
   // -1 = semua tertutup, >=0 = dropdown desktop terbuka, -2 = menu mobile terbuka
   const [open, setOpen] = useState<number>(-1);
+  const [scrolled, setScrolled] = useState<boolean>(false);
   const { openDemo } = useDemoModal();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const closeAll = () => setOpen(-1);
   const isMobileOpen = open === -2;
 
-  // Logo SVG, ukuran diperkecil agar seimbang dengan tombol demo
+  // Logo SVG minimalis
   const BrandLogo = (
-    <Link href="/" onClick={closeAll} className="flex items-center group shrink-0">
-      <MyErpLogo className="h-5 sm:h-6 w-auto transition-transform group-hover:scale-[1.02]" />
+    <Link
+      href="/"
+      onClick={closeAll}
+      className="flex items-center py-1 group shrink-0"
+    >
+      <MyErpLogo className="h-4.5 sm:h-5 w-auto transition-transform duration-150 group-hover:scale-[1.02]" />
     </Link>
   );
 
-  // Navigasi desktop (tampil mulai lg)
+  // Navigasi desktop (tampil mulai md/lg)
   const desktopNav = (
-    <ul className="hidden lg:flex items-center gap-1 xl:gap-2">
+    <nav
+      aria-label="Main navigation"
+      className="hidden h-full items-center gap-5 xl:gap-6 text-[13px] font-semibold text-slate-600 lg:flex"
+    >
       {siteConfig.nav.mainNav.map((item, idx) => {
         const hasDropdown = Array.isArray(item.items) && item.items.length > 0;
         const isOpen = open === idx;
 
         return (
-          <li
+          <div
             key={item.title}
-            className="relative"
+            className="relative flex h-full items-center"
             onMouseEnter={() => hasDropdown && setOpen(idx)}
             onMouseLeave={() => hasDropdown && setOpen(-1)}
           >
             {hasDropdown ? (
-              // Klik menu utama: gulir ke section tujuan. Dropdown tetap terbuka lewat hover
               <Link
                 href={item.href || "#"}
                 onClick={closeAll}
-                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-150 ${
+                className={`flex items-center gap-1 py-1.5 rounded-lg whitespace-nowrap transition-colors duration-150 ${
                   isOpen
-                    ? "bg-slate-100/80 text-slate-900"
-                    : "text-slate-700 hover:text-slate-900 hover:bg-slate-50"
+                    ? "text-slate-900"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <span>{item.title}</span>
                 <Lucide.ChevronDown
-                  className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
+                  className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-200 ${
                     isOpen ? "rotate-180 text-slate-700" : ""
                   }`}
                 />
@@ -95,7 +112,7 @@ export function Navbar() {
             ) : (
               <Link
                 href={item.href || "#"}
-                className="block px-3 py-2 rounded-xl text-sm font-semibold whitespace-nowrap text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-all duration-150"
+                className="flex items-center py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:text-slate-900 transition-colors duration-150"
               >
                 {item.title}
               </Link>
@@ -103,32 +120,32 @@ export function Navbar() {
 
             {hasDropdown && (
               <div
-                className={`absolute left-0 top-full pt-2 z-35 transition-all duration-200 origin-top-left ${
+                className={`absolute left-0 top-full pt-1 z-35 transition-all duration-200 origin-top-left ${
                   isOpen
                     ? "opacity-100 scale-100 pointer-events-auto translate-y-0"
-                    : "opacity-0 scale-95 pointer-events-none -translate-y-2"
+                    : "opacity-0 scale-95 pointer-events-none -translate-y-1.5"
                 }`}
               >
                 {/* Ukuran kotak dropdown */}
                 <div
-                  className={`bg-white shadow-2xl shadow-slate-900/10 rounded-3xl border border-slate-100 p-4 ${
+                  className={`bg-white/95 backdrop-blur-xl shadow-xl shadow-slate-900/10 rounded-2xl border border-slate-200/80 p-3 ${
                     item.sectionTitle
-                      ? "w-[660px]"
+                      ? "w-[620px]"
                       : item.items!.length > 3
-                      ? "w-[640px]"
-                      : "w-[480px]"
+                      ? "w-[600px]"
+                      : "w-[440px]"
                   }`}
                   role="menu"
                   aria-label={item.title}
                 >
                   {item.sectionTitle && (
-                    <div className="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-2.5 px-3">
+                    <div className="text-[10.5px] font-semibold tracking-wider text-slate-400 uppercase mb-2 px-2.5">
                       {item.sectionTitle}
                     </div>
                   )}
 
                   <div
-                    className={`grid gap-0 ${
+                    className={`grid gap-0.5 ${
                       item.sectionTitle
                         ? "grid-flow-col grid-rows-6 grid-cols-2"
                         : item.items!.length > 3
@@ -144,24 +161,24 @@ export function Navbar() {
                           key={sub.title}
                           href={sub.href}
                           onClick={closeAll}
-                          className={`group flex items-center gap-3.5 rounded-xl hover:bg-slate-50 transition-all duration-150 ${
-                            "description" in sub && sub.description ? "p-3" : "p-2"
+                          className={`group flex items-center gap-3 rounded-xl hover:bg-slate-50/90 transition-colors duration-150 ${
+                            "description" in sub && sub.description ? "p-2.5" : "px-2.5 py-2"
                           }`}
                         >
-                          {/* Kotak ikon */}
+                          {/* Kotak ikon minimalis */}
                           <div
-                            className={`flex items-center justify-center shrink-0 h-9 w-9 rounded-lg ${colors.bg} ${colors.text} transition-transform duration-150 group-hover:scale-105`}
+                            className={`flex items-center justify-center shrink-0 h-8 w-8 rounded-lg ${colors.bg} ${colors.text} transition-transform duration-150 group-hover:scale-105`}
                           >
-                            <Icon name={sub.iconName} className="h-[18px] w-[18px] stroke-[2.2]" />
+                            <Icon name={sub.iconName} className="h-4 w-4 stroke-[2]" />
                           </div>
 
-                          {/* Judul dan deskripsi (deskripsi tampil penuh, boleh dua baris) */}
+                          {/* Judul dan deskripsi */}
                           <div className="flex flex-col min-w-0 flex-1">
-                            <span className="text-[13px] font-semibold leading-snug text-slate-800 group-hover:text-blue-600 transition-colors">
+                            <span className="text-[12.5px] font-semibold leading-snug text-slate-800 group-hover:text-blue-600 transition-colors">
                               {sub.title}
                             </span>
                             {"description" in sub && sub.description && (
-                              <span className="mt-0.5 text-[11.5px] leading-snug text-slate-500">
+                              <span className="mt-0.5 text-[11px] leading-snug text-slate-500">
                                 {sub.description}
                               </span>
                             )}
@@ -173,32 +190,32 @@ export function Navbar() {
                 </div>
               </div>
             )}
-          </li>
+          </div>
         );
       })}
-    </ul>
+    </nav>
   );
 
-  // Menu mobile: panel dropdown di bawah navbar, semua section langsung terlihat
+  // Menu mobile: panel dropdown di bawah navbar
   const mobileMenu = (
     <div
-      className={`lg:hidden absolute left-0 right-0 top-full bg-white border-b border-slate-200 shadow-xl overflow-y-auto transition-all duration-200 ${
+      className={`lg:hidden absolute left-0 right-0 top-full bg-[#faf8ff]/95 backdrop-blur-xl border-b border-slate-200/80 shadow-lg overflow-y-auto transition-all duration-200 ${
         isMobileOpen
-          ? "opacity-100 visible max-h-[calc(100dvh-5rem)]"
+          ? "opacity-100 visible max-h-[calc(100dvh-3.5rem)]"
           : "opacity-0 invisible max-h-0"
       }`}
     >
-      <div className="max-w-[1480px] mx-auto px-5 sm:px-6 py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
         {siteConfig.nav.mainNav.map((item) => {
           const hasDropdown = Array.isArray(item.items) && item.items.length > 0;
 
           if (!hasDropdown) {
             return (
-              <div key={item.title} className="py-3">
+              <div key={item.title} className="py-2.5 border-b border-slate-100/80">
                 <Link
                   href={item.href || "#"}
                   onClick={closeAll}
-                  className="block text-base font-semibold text-slate-800 hover:text-blue-600 transition-colors"
+                  className="block text-sm font-medium text-slate-800 hover:text-blue-600 transition-colors"
                 >
                   {item.title}
                 </Link>
@@ -207,12 +224,11 @@ export function Navbar() {
           }
 
           return (
-            <div key={item.title} className="py-3 border-b border-slate-100">
-              {/* Judul section bisa diklik: gulir ke section tujuan */}
+            <div key={item.title} className="py-2.5 border-b border-slate-100/80 last:border-b-0">
               <Link
                 href={item.href || "#"}
                 onClick={closeAll}
-                className="block text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-2 hover:text-blue-600 transition-colors"
+                className="block text-[10.5px] font-semibold tracking-wider text-slate-400 uppercase mb-1.5 hover:text-blue-600 transition-colors"
               >
                 {item.sectionTitle || item.title}
               </Link>
@@ -222,7 +238,7 @@ export function Navbar() {
                     <Link
                       href={sub.href}
                       onClick={closeAll}
-                      className="block py-2 pl-2 text-sm text-slate-700 hover:text-blue-600 transition-colors"
+                      className="block py-1.5 pl-2 text-[13px] text-slate-700 hover:text-blue-600 transition-colors"
                     >
                       {sub.title}
                     </Link>
@@ -237,30 +253,36 @@ export function Navbar() {
   );
 
   return (
-    <nav className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100">
-      <div className="max-w-[1480px] mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-3">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 h-14 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-slate-200/80 bg-[#faf8ff]/90 backdrop-blur-md shadow-xs"
+          : "border-b border-transparent bg-transparent backdrop-blur-[2px]"
+      }`}
+    >
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         {BrandLogo}
 
         {desktopNav}
 
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => {
               closeAll();
               openDemo();
             }}
-            className="cursor-pointer inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold whitespace-nowrap px-3 sm:px-3.5 py-2.5 rounded-lg shadow-md shadow-blue-500/20 hover:shadow-blue-500/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            className="cursor-pointer inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold whitespace-nowrap px-3.5 py-2 rounded-lg shadow-xs transition-colors duration-150"
           >
             <span>{siteConfig.nav.ctaButton.text}</span>
-            <Lucide.ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
+            <Lucide.ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" />
           </button>
 
           <button
             type="button"
-            className="cursor-pointer lg:hidden flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition"
+            className="cursor-pointer lg:hidden flex h-10 w-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition-colors"
             onClick={() => setOpen(isMobileOpen ? -1 : -2)}
-            aria-label="Toggle menu"
+            aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isMobileOpen}
           >
             {isMobileOpen ? <Lucide.X className="h-5 w-5" /> : <Lucide.Menu className="h-5 w-5" />}
@@ -269,6 +291,6 @@ export function Navbar() {
       </div>
 
       {mobileMenu}
-    </nav>
+    </header>
   );
 }

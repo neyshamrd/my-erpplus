@@ -37,8 +37,8 @@ export function KontakSection() {
   };
 
   return (
-    <section className="w-full bg-[#f8fafc] py-14 sm:py-20">
-      <div className="mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8">
+    <section className="w-full overflow-x-clip bg-[#f8fafc] pb-14 pt-20 sm:pb-20 sm:pt-24 lg:pt-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header Bagian Atas */}
         <div className="text-center">
           <span className="inline-flex items-center rounded-full border border-blue-200/70 bg-blue-50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-600">

@@ -1,6 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
@@ -52,10 +57,14 @@ const detailItems: Record<string, ModulDetailData | undefined> =
   siteConfig.modulDetail.items;
 
 // Lebar sama dengan navbar agar tepi kiri-kanan sejajar
-const containerClass = "mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8";
+const containerClass = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 
 // Jarak geser minimal (px) agar dianggap berpindah gambar di popup
 const SWIPE_THRESHOLD = 60;
+
+// Menyimpan modul yang terakhir aktif, supaya indikator menu bisa
+// meluncur dari posisi lama ke posisi baru saat berpindah halaman
+let lastActiveSlug: string | null = null;
 
 /* -------------------------------------------------------------------------- */
 /*  Overlay dasar untuk popup (portal ke document.body)                       */
@@ -500,6 +509,171 @@ function ModulMedia({
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Navigasi antar modul (indikator meluncur + auto-center)                   */
+/* -------------------------------------------------------------------------- */
+
+type SubNavModule = { id: string; title: string; href: string };
+
+type IndicatorBox = { left: number; width: number };
+
+function ModulSubNav({
+  modules,
+  activeId,
+  label,
+}: {
+  modules: SubNavModule[];
+  activeId: string;
+  label: string;
+}) {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicator, setIndicator] = useState<IndicatorBox | null>(null);
+  const [animate, setAnimate] = useState<boolean>(false);
+
+  const measure = useCallback((id: string): IndicatorBox | null => {
+    const el = tabRefs.current[id];
+    if (!el) return null;
+    return { left: el.offsetLeft, width: el.offsetWidth };
+  }, []);
+
+  // Geser daftar menu agar tab aktif berada di tengah
+  const centerTab = useCallback((id: string, smooth: boolean) => {
+    const box = scrollRef.current;
+    const el = tabRefs.current[id];
+    if (!box || !el) return;
+    const target = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+    box.scrollTo({
+      left: Math.max(0, target),
+      behavior: smooth ? "smooth" : "auto",
+    });
+  }, []);
+
+  // Saat modul aktif berubah: luncurkan indikator dari posisi lama ke baru
+  useEffect(() => {
+    const previousId = lastActiveSlug;
+    const to = measure(activeId);
+    if (!to) return;
+
+    let raf1 = 0;
+    let raf2 = 0;
+    const from =
+      previousId && previousId !== activeId ? measure(previousId) : null;
+
+    if (previousId && from) {
+      setAnimate(false);
+      setIndicator(from);
+      centerTab(previousId, false);
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => {
+          setAnimate(true);
+          setIndicator(to);
+          centerTab(activeId, true);
+        });
+      });
+    } else {
+      setAnimate(false);
+      setIndicator(to);
+      centerTab(activeId, false);
+    }
+
+    lastActiveSlug = activeId;
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [activeId, measure, centerTab]);
+
+  // Hitung ulang posisi indikator saat ukuran layar berubah
+  useEffect(() => {
+    const handleResize = () => {
+      const box = measure(activeId);
+      if (!box) return;
+      setAnimate(false);
+      setIndicator(box);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [activeId, measure]);
+
+  const fadeMask =
+    "linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%)";
+
+  return (
+    <nav aria-label={label} className={`${containerClass} pt-5`}>
+      <div className="flex items-center gap-3">
+        <span className="hidden shrink-0 text-xs font-bold text-slate-900 sm:block">
+          {label}
+        </span>
+
+        <div
+          ref={scrollRef}
+          className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
+        >
+          <div className="relative flex w-max items-center gap-1 px-5 py-1">
+            {/* Indikator aktif yang meluncur antar tab */}
+            {indicator && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-1 left-0 rounded-lg bg-blue-600 shadow-sm shadow-blue-600/25"
+                style={{
+                  width: indicator.width,
+                  transform: `translateX(${indicator.left}px)`,
+                  transition: animate
+                    ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1), width 450ms cubic-bezier(0.22, 1, 0.36, 1)"
+                    : "none",
+                }}
+              />
+            )}
+
+            {modules.map((mod, index) => {
+              const isActive = mod.id === activeId;
+              return (
+                <Link
+                  key={mod.id}
+                  ref={(el) => {
+                    tabRefs.current[mod.id] = el;
+                  }}
+                  href={mod.href}
+                  prefetch
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative z-10 shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[11px] font-semibold transition-colors duration-300 ${
+                    isActive
+                      ? `text-white ${indicator ? "" : "bg-blue-600"}`
+                      : "text-slate-600 hover:bg-blue-600/[0.07] hover:text-blue-700"
+                  }`}
+                >
+                  {index + 1}. {mod.title}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Pembungkus animasi masuk (hanya saat halaman/modul berganti)              */
+/* -------------------------------------------------------------------------- */
+
+function Reveal({
+  delay = 0,
+  children,
+}: {
+  delay?: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="myerp-modul-reveal" style={{ animationDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Halaman detail modul                                                      */
 /* -------------------------------------------------------------------------- */
 
@@ -514,212 +688,176 @@ export function ModulDetail({ slug }: { slug: string }) {
   const fullTitle = `${detail.number}. ${detail.title}`;
   const previews = detail.previews ?? [];
   const video = detail.video;
+  const hasMedia = previews.length > 0 || Boolean(video && video.youtubeId);
 
   return (
-    <main className="relative isolate w-full overflow-hidden bg-white">
-      {/* Animasi latar: cahaya biru tipis bergerak pelan */}
+    <main className="relative isolate w-full overflow-x-clip bg-[#f8fbff] pt-16 sm:pt-20">
       <style>{`
-        @keyframes myerp-modul-blob-1 {
-          0% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(60px, 40px, 0) scale(1.12); }
-          100% { transform: translate3d(20px, 80px, 0) scale(0.95); }
+        /* Animasi masuk lembut saat berpindah modul */
+        @keyframes myerp-modul-reveal {
+          from { opacity: 0; transform: translate3d(0, 10px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        @keyframes myerp-modul-blob-2 {
-          0% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(-70px, 50px, 0) scale(1.1); }
-          100% { transform: translate3d(-20px, -20px, 0) scale(0.96); }
+        .myerp-modul-reveal {
+          animation: myerp-modul-reveal 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
         }
-        @keyframes myerp-modul-blob-3 {
-          0% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(80px, -40px, 0) scale(1.15); }
-          100% { transform: translate3d(-60px, -10px, 0) scale(1); }
-        }
-        .myerp-modul-blob-1 { animation: myerp-modul-blob-1 18s ease-in-out infinite alternate; will-change: transform; }
-        .myerp-modul-blob-2 { animation: myerp-modul-blob-2 22s ease-in-out infinite alternate; will-change: transform; }
-        .myerp-modul-blob-3 { animation: myerp-modul-blob-3 26s ease-in-out infinite alternate; will-change: transform; }
         @media (prefers-reduced-motion: reduce) {
-          .myerp-modul-blob-1, .myerp-modul-blob-2, .myerp-modul-blob-3 {
-            animation: none;
-          }
+          .myerp-modul-reveal { animation: none; }
         }
       `}</style>
 
-      {/* Lapisan latar (di belakang konten) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#f6f9ff] via-white to-white"
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(148,163,184,0.2) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="myerp-modul-blob-1 absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full bg-blue-500/15 blur-3xl sm:h-[520px] sm:w-[520px]" />
-        <div className="myerp-modul-blob-2 absolute -right-28 -top-16 h-[380px] w-[380px] rounded-full bg-sky-400/15 blur-3xl sm:h-[480px] sm:w-[480px]" />
-        <div className="myerp-modul-blob-3 absolute left-1/3 top-[30%] h-[360px] w-[360px] rounded-full bg-indigo-400/10 blur-3xl sm:h-[460px] sm:w-[460px]" />
-      </div>
-
       {/* Navigasi antar modul */}
-      <div className="w-full border-b border-slate-200 bg-white/80 backdrop-blur-sm">
-        <div className={`${containerClass} flex items-center gap-3 py-3`}>
-          <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            {labels.subNavLabel}
-          </span>
-          <div className="flex gap-2 overflow-x-auto">
-            {modules.map((mod, index) => {
-              const isActive = mod.id === slug;
-              return (
-                <Link
-                  key={mod.id}
-                  href={mod.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-[11px] font-semibold ${
-                    isActive
-                      ? "bg-blue-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                  }`}
-                >
-                  {index + 1}. {mod.title}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <ModulSubNav
+        modules={modules}
+        activeId={slug}
+        label={labels.subNavLabel}
+      />
 
-      <div className={`${containerClass} space-y-10 pb-16 pt-8 sm:space-y-12`}>
+      {/* key={slug} memastikan animasi masuk berjalan ulang di tiap modul */}
+      <div
+        key={slug}
+        className={`${containerClass} space-y-10 pb-16 pt-5 sm:space-y-12 sm:pt-6`}
+      >
         {/* Hero modul */}
-        <section className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-[58fr_42fr]">
-          <div className="flex flex-col justify-center p-6 sm:p-8">
-            <p className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-              {detail.eyebrow}
-            </p>
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl">
-              {fullTitle}
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              {detail.description}
-            </p>
+        <Reveal>
+          <section className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-[58fr_42fr]">
+            <div className="flex flex-col justify-center p-6 sm:p-8">
+              <p className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                {detail.eyebrow}
+              </p>
+              <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl">
+                {fullTitle}
+              </h1>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                {detail.description}
+              </p>
 
-            <div className="mt-6 flex items-start gap-2.5 border-t border-slate-100 pt-5 text-xs">
-              <Repeat className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
-              <p className="leading-relaxed text-slate-500">
-                <span className="font-bold text-slate-900">
-                  {detail.integrationLabel}
-                </span>{" "}
-                {detail.integration.map((part, index) => (
-                  <span
-                    key={index}
-                    className={part.highlight ? "text-blue-600" : undefined}
-                  >
-                    {part.text}
-                  </span>
-                ))}
+              <div className="mt-6 flex items-start gap-2.5 border-t border-slate-100 pt-5 text-xs">
+                <Repeat className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                <p className="leading-relaxed text-slate-500">
+                  <span className="font-bold text-slate-900">
+                    {detail.integrationLabel}
+                  </span>{" "}
+                  {detail.integration.map((part, index) => (
+                    <span
+                      key={index}
+                      className={part.highlight ? "text-blue-600" : undefined}
+                    >
+                      {part.text}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </div>
+
+            {/* Foto dengan keterangan di bawah */}
+            <div className="relative min-h-[220px] bg-slate-100">
+              <Image
+                src={detail.image}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-cover"
+              />
+              <p className="absolute inset-x-3 bottom-3 rounded-lg bg-white/90 px-3 py-2 text-[11px] leading-snug text-slate-700 backdrop-blur-sm">
+                {detail.imageCaption}
               </p>
             </div>
-          </div>
-
-          {/* Foto dengan keterangan di bawah */}
-          <div className="relative min-h-[220px] bg-gradient-to-br from-slate-200 to-slate-300">
-            <Image
-              src={detail.image}
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 1024px) 42vw, 100vw"
-              className="object-cover"
-            />
-            <p className="absolute inset-x-3 bottom-3 rounded-lg bg-white/90 px-3 py-2 text-[11px] leading-snug text-slate-700 backdrop-blur-sm">
-              {detail.imageCaption}
-            </p>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
         {/* Ruang lingkup dan fitur utama */}
-        <section>
-          <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
-            {labels.featuresTitle}
-          </h2>
-          <p className="mt-1 text-xs text-slate-500">
-            {labels.featuresSubtitle} {fullTitle}.
-          </p>
+        <Reveal delay={60}>
+          <section>
+            <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
+              {labels.featuresTitle}
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              {labels.featuresSubtitle} {fullTitle}.
+            </p>
 
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {detail.features.map((feature, index) => (
-              <div
-                key={feature.title}
-                className="rounded-xl border border-slate-200 bg-white p-5"
-              >
-                <div className="flex gap-3">
-                  <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-slate-400">
-                    {String(index + 1).padStart(2, "0")}.
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-                      {feature.description}
-                    </p>
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {detail.features.map((feature, index) => (
+                <div
+                  key={feature.title}
+                  className="rounded-xl border border-slate-200 bg-white p-5"
+                >
+                  <div className="flex gap-3">
+                    <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-slate-400">
+                      {String(index + 1).padStart(2, "0")}.
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                        {feature.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        </Reveal>
 
         {/* Alur kerja dan siklus dokumen */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
-          <h2 className="text-base font-extrabold tracking-tight text-[#0B132B] sm:text-lg">
-            {labels.workflowTitle}
-          </h2>
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {detail.workflow.map((step, index) => (
-              <div
-                key={step}
-                className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5"
-              >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white font-mono text-[11px] font-bold text-slate-600">
-                  {index + 1}
-                </span>
-                <span className="text-xs font-semibold leading-snug text-slate-800">
-                  {step}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
+        <Reveal delay={120}>
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+            <h2 className="text-base font-extrabold tracking-tight text-[#0B132B] sm:text-lg">
+              {labels.workflowTitle}
+            </h2>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {detail.workflow.map((step, index) => (
+                <div
+                  key={step}
+                  className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white font-mono text-[11px] font-bold text-slate-600">
+                    {index + 1}
+                  </span>
+                  <span className="text-xs font-semibold leading-snug text-slate-800">
+                    {step}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        </Reveal>
 
         {/* Contoh tampilan + video presentasi (bersebelahan, dengan popup) */}
-        <ModulMedia
-          key={slug}
-          previews={previews}
-          video={video}
-          moduleTitle={detail.title}
-        />
+        {hasMedia && (
+          <Reveal delay={180}>
+            <ModulMedia
+              previews={previews}
+              video={video}
+              moduleTitle={detail.title}
+            />
+          </Reveal>
+        )}
 
         {/* Ajakan diskusi */}
-        <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-base font-extrabold tracking-tight text-[#0B132B] sm:text-lg">
-              {labels.ctaTitle} {fullTitle}
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">{labels.ctaText}</p>
-          </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={openDemo}
-              className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700"
-            >
-              {labels.demoButton}
-            </button>
-          </div>
-        </section>
+        <Reveal delay={260}>
+          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 className="text-base font-extrabold tracking-tight text-[#0B132B] sm:text-lg">
+                {labels.ctaTitle} {fullTitle}
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">{labels.ctaText}</p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={openDemo}
+                className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
+              >
+                {labels.demoButton}
+              </button>
+            </div>
+          </section>
+        </Reveal>
       </div>
     </main>
   );

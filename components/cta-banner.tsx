@@ -25,9 +25,9 @@ export function CtaBanner({ onOpenFlowchart }: CtaBannerProps) {
   return (
     <section
       id="demo"
-      className="w-full bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
+      className="w-full overflow-x-clip bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
     >
-      <div className="mx-auto max-w-[1480px]">
+      <div className="mx-auto max-w-7xl">
         <div className="relative isolate overflow-hidden rounded-3xl border border-white/5 bg-[#03040f] shadow-[0_24px_50px_-12px_rgba(15,23,42,0.45)]">
           {/* Cahaya dekoratif: biru di kanan atas, ungu di kiri bawah */}
           <div

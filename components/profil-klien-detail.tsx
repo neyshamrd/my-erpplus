@@ -381,8 +381,8 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
       : defaultBeforeAfter?.rows ?? [];
 
   return (
-    <main className="min-h-screen bg-white pb-16 pt-8">
-      <div className="mx-auto w-full max-w-[1140px] px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen overflow-x-clip bg-white pb-16 pt-20 sm:pt-24 lg:pt-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bagian atas: Judul & ringkasan di kiri; kartu logo di kanan */}
         <section className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-10">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">

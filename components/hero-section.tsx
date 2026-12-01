@@ -52,16 +52,6 @@ export function HeroSection() {
 
       {/* Lapisan latar (di belakang konten) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        {/* Titik-titik halus */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(148,163,184,0.2) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-
         {/* Cahaya biru bergerak (versi tipis) */}
         <div className="myerp-hero-blob-1 absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full bg-blue-500/15 blur-3xl sm:h-[520px] sm:w-[520px]" />
         <div className="myerp-hero-blob-2 absolute -right-28 -top-16 h-[380px] w-[380px] rounded-full bg-sky-400/15 blur-3xl sm:h-[480px] sm:w-[480px]" />
@@ -71,7 +61,7 @@ export function HeroSection() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
       </div>
 
-      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 sm:pt-16 sm:pb-14 lg:pt-20 lg:pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center">
           {/* Kolom kiri */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">

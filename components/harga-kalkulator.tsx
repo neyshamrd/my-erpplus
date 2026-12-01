@@ -241,8 +241,8 @@ export function HargaKalkulator() {
   return (
     <>
       {/* Kalkulator */}
-      <section className="w-full bg-[#f8fafc]">
-        <div className="mx-auto w-full max-w-[1090px] px-4 pb-16 pt-12 sm:px-6 sm:pt-14 lg:px-8">
+      <section className="w-full overflow-x-clip bg-[#f8fafc]">
+        <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-28">
           {/* Judul */}
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
@@ -758,7 +758,7 @@ export function HargaKalkulator() {
         id="perbandingan"
         className="w-full border-t border-slate-100 bg-white py-14 sm:py-16"
       >
-        <div className="mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-4xl">
               {data.compareTitle}

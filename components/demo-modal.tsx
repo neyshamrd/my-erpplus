@@ -107,7 +107,7 @@ function DemoModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm myerp-demo-overlay"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-sm myerp-demo-overlay"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -43,16 +43,21 @@ const detailItems: Record<string, StudiKasusData | undefined> =
 // Daftar klien dari siteConfig
 const trustClients = (siteConfig.trust.clients ?? []) as TrustClientItem[];
 
-// Daftar 11 sektor untuk topbar "Pilih Sektor", diambil dari dropdown navbar
+// Daftar 11 sektor untuk topbar, diambil dari dropdown navbar
 const studiNav = siteConfig.nav.mainNav.find((item) => item.title === "Studi Kasus");
 const sectors: { title: string; href: string }[] = studiNav?.items ?? [];
+const subNavSectors = sectors.map((sector) => ({
+  id: sector.href.replace("/studi-kasus/", ""),
+  title: sector.title,
+  href: sector.href,
+}));
 
 // Font monospace untuk angka (sama dengan testimoni.tsx)
 const monoFont =
   "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
 // Lebar konten utama
-const containerClass = "mx-auto w-full max-w-[1090px] px-4 sm:px-6 lg:px-8";
+const containerClass = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 
 // Marquee hanya dipakai jika jumlah klien di sektor >= nilai ini.
 // Di bawah itu, kartu tampil statis agar perusahaan yang sama tidak terlihat berulang.
@@ -62,6 +67,10 @@ const MARQUEE_MIN_CLIENTS = 4;
 const MIN_CARDS_PER_SET = 8;
 // Durasi animasi per kartu (detik), supaya kecepatan jalan tetap konstan
 const SECONDS_PER_CARD = 5;
+
+// Menyimpan studi kasus yang terakhir aktif, supaya indikator menu bisa
+// meluncur dari posisi lama ke posisi baru saat berpindah halaman
+let lastActiveSlug: string | null = null;
 
 // Hanya mengambil klien yang eksplisit terdaftar pada caseStudySlugs studi kasus ini
 function getMatchingClients(slug: string): TrustClientItem[] {
@@ -81,6 +90,186 @@ function buildSet(list: TrustClientItem[]): TrustClientItem[] {
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Navigasi antar studi kasus (indikator meluncur + auto-center)             */
+/* -------------------------------------------------------------------------- */
+
+type SubNavSector = { id: string; title: string; href: string };
+
+type IndicatorBox = { left: number; top: number; width: number; height: number };
+
+function StudiKasusSubNav({
+  items,
+  activeId,
+  label,
+}: {
+  items: SubNavSector[];
+  activeId: string;
+  label: string;
+}) {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const tabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicator, setIndicator] = useState<IndicatorBox | null>(null);
+  const [animate, setAnimate] = useState<boolean>(false);
+
+  const measure = useCallback((id: string): IndicatorBox | null => {
+    const el = tabRefs.current[id];
+    if (!el) return null;
+    return {
+      left: el.offsetLeft,
+      top: el.offsetTop,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+    };
+  }, []);
+
+  // Geser daftar menu agar tab aktif berada di tengah
+  const centerTab = useCallback((id: string, smooth: boolean) => {
+    const box = scrollRef.current;
+    const el = tabRefs.current[id];
+    if (!box || !el) return;
+    const target = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+    box.scrollTo({
+      left: Math.max(0, target),
+      behavior: smooth ? "smooth" : "auto",
+    });
+  }, []);
+
+  // Saat sektor aktif berubah: luncurkan indikator dari posisi lama ke baru
+  useEffect(() => {
+    const previousId = lastActiveSlug;
+    const to = measure(activeId);
+    if (!to) return;
+
+    let raf1 = 0;
+    let raf2 = 0;
+    const from =
+      previousId && previousId !== activeId ? measure(previousId) : null;
+
+    if (previousId && from) {
+      centerTab(previousId, false);
+      raf1 = requestAnimationFrame(() => {
+        setAnimate(false);
+        setIndicator(from);
+        raf2 = requestAnimationFrame(() => {
+          setAnimate(true);
+          setIndicator(to);
+          centerTab(activeId, true);
+        });
+      });
+    } else {
+      centerTab(activeId, false);
+      raf1 = requestAnimationFrame(() => {
+        setAnimate(false);
+        setIndicator(to);
+      });
+    }
+
+    lastActiveSlug = activeId;
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [activeId, measure, centerTab]);
+
+  // Hitung ulang posisi indikator saat ukuran layar berubah
+  useEffect(() => {
+    const handleResize = () => {
+      const box = measure(activeId);
+      if (!box) return;
+      setAnimate(false);
+      setIndicator(box);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [activeId, measure]);
+
+  const fadeMask =
+    "linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%)";
+
+  const splitIndex = Math.ceil(items.length / 2);
+  const rows = [items.slice(0, splitIndex), items.slice(splitIndex)];
+
+  return (
+    <nav aria-label={label} className={`${containerClass} pt-5`}>
+      <div className="flex items-center gap-3">
+        <span className="hidden shrink-0 text-xs font-bold text-slate-900 sm:block">
+          {label}
+        </span>
+
+        <div
+          ref={scrollRef}
+          className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
+        >
+          <div className="relative flex w-max flex-col gap-1 px-5 py-1">
+            {/* Indikator aktif yang meluncur antar tab */}
+            {indicator && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 rounded-lg bg-blue-600 shadow-sm shadow-blue-600/25"
+                style={{
+                  width: indicator.width,
+                  height: indicator.height,
+                  transform: `translate3d(${indicator.left}px, ${indicator.top}px, 0)`,
+                  transition: animate
+                    ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1), width 450ms cubic-bezier(0.22, 1, 0.36, 1), height 450ms cubic-bezier(0.22, 1, 0.36, 1)"
+                    : "none",
+                }}
+              />
+            )}
+
+            {rows.map((row, rowIndex) => (
+              <div key={rowIndex} className="flex items-center gap-1">
+                {row.map((sector) => {
+                  const isActive = sector.id === activeId;
+                  return (
+                    <Link
+                      key={sector.id}
+                      ref={(el) => {
+                        tabRefs.current[sector.id] = el;
+                      }}
+                      href={sector.href}
+                      prefetch
+                      aria-current={isActive ? "page" : undefined}
+                      className={`relative z-10 shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[11px] font-semibold transition-colors duration-300 ${
+                        isActive
+                          ? `text-white ${indicator ? "" : "bg-blue-600"}`
+                          : "text-slate-600 hover:bg-blue-600/[0.07] hover:text-blue-700"
+                      }`}
+                    >
+                      {sector.title}
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Pembungkus animasi masuk (hanya saat halaman/sektor berganti)             */
+/* -------------------------------------------------------------------------- */
+
+function Reveal({
+  delay = 0,
+  children,
+}: {
+  delay?: number;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="myerp-modul-reveal" style={{ animationDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Kartu perusahaan (klik langsung ke halaman profil pelanggan)              */
 /* -------------------------------------------------------------------------- */
 
@@ -95,7 +284,7 @@ function SectorClientCard({
     <Link
       href={`/pelanggan/${client.slug}`}
       tabIndex={focusable ? undefined : -1}
-      className="group relative flex h-[116px] w-[208px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3 shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+      className="group relative flex h-[116px] w-[208px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
     >
       <ArrowUpRight className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-slate-300 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600" />
 
@@ -143,7 +332,7 @@ function SectorClientMarquee({
   const setItems = buildSet(clients);
 
   return (
-    <section className="rounded-2xl border border-slate-100 bg-white p-4 sm:p-5">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
       <style>{`
         @keyframes myerp-sector-marquee {
           from { transform: translateX(0); }
@@ -164,7 +353,7 @@ function SectorClientMarquee({
 
       <div className="flex items-center gap-2">
         <Building2 className="h-4 w-4 text-blue-600" />
-        <h2 className="text-sm font-extrabold tracking-tight text-slate-900">
+        <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
           Pengguna {sectorName}
         </h2>
       </div>
@@ -206,6 +395,10 @@ function SectorClientMarquee({
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Halaman detail studi kasus                                                */
+/* -------------------------------------------------------------------------- */
+
 export function StudiKasusDetail({ slug }: { slug: string }) {
   const { openDemo } = useDemoModal();
   const labels = siteConfig.studiKasusDetail;
@@ -214,6 +407,7 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
   if (!detail) return null;
 
   const matchingClients = getMatchingClients(slug);
+  const hasClients = matchingClients.length > 0;
 
   // 4 kartu: 4 kolom di desktop; 3 kartu: 3 kolom
   const statCols =
@@ -222,190 +416,151 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
     detail.stats.length >= 4 ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl";
 
   return (
-    <main className="relative isolate w-full overflow-x-clip bg-white">
-      {/* Animasi latar: cahaya biru tipis bergerak pelan */}
+    <main className="relative isolate w-full overflow-x-clip bg-[#f8fbff] pt-16 sm:pt-20">
       <style>{`
-        @keyframes myerp-modul-blob-1 {
-          0% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(60px, 40px, 0) scale(1.12); }
-          100% { transform: translate3d(20px, 80px, 0) scale(0.95); }
+        /* Animasi masuk lembut saat berpindah studi kasus */
+        @keyframes myerp-modul-reveal {
+          from { opacity: 0; transform: translate3d(0, 10px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        @keyframes myerp-modul-blob-2 {
-          0% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(-70px, 50px, 0) scale(1.1); }
-          100% { transform: translate3d(-20px, -20px, 0) scale(0.96); }
+        .myerp-modul-reveal {
+          animation: myerp-modul-reveal 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
         }
-        @keyframes myerp-modul-blob-3 {
-          0% { transform: translate3d(0, 0, 0) scale(1); }
-          50% { transform: translate3d(80px, -40px, 0) scale(1.15); }
-          100% { transform: translate3d(-60px, -10px, 0) scale(1); }
-        }
-        .myerp-modul-blob-1 { animation: myerp-modul-blob-1 18s ease-in-out infinite alternate; will-change: transform; }
-        .myerp-modul-blob-2 { animation: myerp-modul-blob-2 22s ease-in-out infinite alternate; will-change: transform; }
-        .myerp-modul-blob-3 { animation: myerp-modul-blob-3 26s ease-in-out infinite alternate; will-change: transform; }
         @media (prefers-reduced-motion: reduce) {
-          .myerp-modul-blob-1, .myerp-modul-blob-2, .myerp-modul-blob-3 {
-            animation: none;
-          }
+          .myerp-modul-reveal { animation: none; }
         }
       `}</style>
 
-      {/* Lapisan latar (di belakang konten) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#f6f9ff] via-white to-white"
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(148,163,184,0.2) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="myerp-modul-blob-1 absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full bg-blue-500/15 blur-3xl sm:h-[520px] sm:w-[520px]" />
-        <div className="myerp-modul-blob-2 absolute -right-28 -top-16 h-[380px] w-[380px] rounded-full bg-sky-400/15 blur-3xl sm:h-[480px] sm:w-[480px]" />
-        <div className="myerp-modul-blob-3 absolute left-1/3 top-[30%] h-[360px] w-[360px] rounded-full bg-indigo-400/10 blur-3xl sm:h-[460px] sm:w-[460px]" />
-      </div>
-
       {/* Topbar Pilih Sektor */}
-      <div className="w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-        <div
-          className={`${containerClass} flex flex-col gap-2 py-3 sm:flex-row sm:items-start sm:gap-3`}
-        >
-          <span className="shrink-0 pt-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            {labels.sectorBarLabel}
-          </span>
-          <nav aria-label={labels.sectorBarLabel} className="flex flex-wrap gap-2">
-            {sectors.map((sector) => {
-              const isActive = sector.href === `/studi-kasus/${slug}`;
-              return (
-                <Link
-                  key={sector.href}
-                  href={sector.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`cursor-pointer rounded-md px-3 py-1.5 text-[11px] font-semibold transition-colors ${
-                    isActive
-                      ? "bg-blue-600 text-white shadow-sm"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
-                  }`}
-                >
-                  {sector.title}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
+      <StudiKasusSubNav
+        items={subNavSectors}
+        activeId={slug}
+        label={labels.sectorBarLabel}
+      />
 
-      <div className={`${containerClass} space-y-5 pb-16 pt-8`}>
+      {/* key={slug} memastikan animasi masuk berjalan ulang di tiap studi kasus */}
+      <div
+        key={slug}
+        className={`${containerClass} space-y-10 pb-16 pt-5 sm:space-y-12 sm:pt-6`}
+      >
         {/* Hero gelap */}
-        <section className="rounded-3xl bg-[#0B132B] p-6 sm:p-10">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-[11px] font-semibold text-blue-200">
-            <Factory className="h-3 w-3" />
-            {detail.badge}
-          </span>
+        <Reveal>
+          <section className="rounded-2xl bg-[#0B132B] p-6 sm:p-10">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-[11px] font-semibold text-blue-200">
+              <Factory className="h-3 w-3" />
+              {detail.badge}
+            </span>
 
-          <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[42px]">
-            {detail.title}
-          </h1>
+            <h1 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[42px]">
+              {detail.title}
+            </h1>
 
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200">
-            {detail.description}
-          </p>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200">
+              {detail.description}
+            </p>
 
-          <p className="mt-6 flex items-center gap-2 text-xs text-slate-300">
-            <Activity className="h-3.5 w-3.5 shrink-0 text-slate-300" />
-            {detail.capacityText}
-          </p>
-        </section>
+            <p className="mt-6 flex items-center gap-2 text-xs text-slate-300">
+              <Activity className="h-3.5 w-3.5 shrink-0 text-slate-300" />
+              {detail.capacityText}
+            </p>
+          </section>
+        </Reveal>
 
         {/* Metrik: font monospace seperti testimoni.tsx */}
-        <section className={`grid grid-cols-1 gap-4 ${statCols}`}>
-          {detail.stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white px-4 py-6 text-center"
-            >
-              <p
-                className={`font-bold tracking-tight text-blue-600 ${statSize}`}
-                style={{ fontFamily: monoFont }}
+        <Reveal delay={60}>
+          <section className={`grid grid-cols-1 gap-4 ${statCols}`}>
+            {detail.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-6 text-center"
               >
-                {stat.value}
-              </p>
-              <p className="mt-2 text-[11px] font-semibold text-slate-800">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </section>
+                <p
+                  className={`font-bold tracking-tight text-blue-600 ${statSize}`}
+                  style={{ fontFamily: monoFont }}
+                >
+                  {stat.value}
+                </p>
+                <p className="mt-2 text-[11px] font-semibold text-slate-800">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </section>
+        </Reveal>
 
         {/* Bottleneck dan solusi */}
-        <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-6">
-            <h2 className="flex items-center gap-2 text-sm font-extrabold tracking-tight text-rose-900">
-              <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
-              {labels.challengesTitle}
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {detail.challenges.map((item, index) => (
-                <li key={index} className="flex gap-3">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-                  <p className="text-xs leading-relaxed text-rose-900">{item}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
-            <h2 className="flex items-center gap-2 text-sm font-extrabold tracking-tight text-emerald-900">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-              {labels.solutionsTitle}
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {detail.solutions.map((item, index) => (
-                <li key={index} className="flex gap-3">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                  <p className="text-xs leading-relaxed text-emerald-900">{item}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Modul inti dan ajakan diskusi */}
-        <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              {labels.modulesLabel}
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {detail.modules.map((mod) => (
-                <span
-                  key={mod}
-                  className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-700"
-                >
-                  {mod}
-                </span>
-              ))}
+        <Reveal delay={120}>
+          <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-6 sm:p-7">
+              <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-rose-900 sm:text-2xl">
+                <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+                {labels.challengesTitle}
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {detail.challenges.map((item, index) => (
+                  <li key={index} className="flex gap-3">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
+                    <p className="text-xs leading-relaxed text-rose-900">{item}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
 
-          <button
-            type="button"
-            onClick={openDemo}
-            className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
-          >
-            {labels.ctaButton}
-          </button>
-        </section>
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 sm:p-7">
+              <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-emerald-900 sm:text-2xl">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                {labels.solutionsTitle}
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {detail.solutions.map((item, index) => (
+                  <li key={index} className="flex gap-3">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                    <p className="text-xs leading-relaxed text-emerald-900">{item}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </Reveal>
 
         {/* Pengguna di sektor ini (marquee berjalan, klik menuju profil pelanggan) */}
-        <SectorClientMarquee
-          key={slug}
-          sectorName={detail.sectorName}
-          clients={matchingClients}
-        />
+        {hasClients && (
+          <Reveal delay={180}>
+            <SectorClientMarquee
+              sectorName={detail.sectorName}
+              clients={matchingClients}
+            />
+          </Reveal>
+        )}
+
+        {/* Modul inti dan ajakan diskusi */}
+        <Reveal delay={hasClients ? 240 : 180}>
+          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                {labels.modulesLabel}
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {detail.modules.map((mod) => (
+                  <span
+                    key={mod}
+                    className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-700"
+                  >
+                    {mod}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={openDemo}
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
+            >
+              {labels.ctaButton}
+            </button>
+          </section>
+        </Reveal>
       </div>
     </main>
   );
