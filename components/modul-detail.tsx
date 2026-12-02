@@ -3,6 +3,7 @@
 import React, {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -65,6 +66,9 @@ const SWIPE_THRESHOLD = 60;
 // Menyimpan modul yang terakhir aktif, supaya indikator menu bisa
 // meluncur dari posisi lama ke posisi baru saat berpindah halaman
 let lastActiveSlug: string | null = null;
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /* -------------------------------------------------------------------------- */
 /*  Overlay dasar untuk popup (portal ke document.body)                       */
@@ -548,40 +552,35 @@ function ModulSubNav({
     });
   }, []);
 
-  // Saat modul aktif berubah: luncurkan indikator dari posisi lama ke baru
-  useEffect(() => {
+  // Luncurkan indikator secara mulus sebelum browser melukis frame berikutnya
+  useIsomorphicLayoutEffect(() => {
     const previousId = lastActiveSlug;
     const to = measure(activeId);
     if (!to) return;
 
-    let raf1 = 0;
-    let raf2 = 0;
     const from =
       previousId && previousId !== activeId ? measure(previousId) : null;
 
     if (previousId && from) {
+      centerTab(previousId, false);
       setAnimate(false);
       setIndicator(from);
-      centerTab(previousId, false);
-      raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => {
-          setAnimate(true);
-          setIndicator(to);
-          centerTab(activeId, true);
-        });
+
+      let rafId = 0;
+      rafId = requestAnimationFrame(() => {
+        setAnimate(true);
+        setIndicator(to);
+        centerTab(activeId, true);
       });
-    } else {
-      setAnimate(false);
-      setIndicator(to);
-      centerTab(activeId, false);
+
+      lastActiveSlug = activeId;
+      return () => cancelAnimationFrame(rafId);
     }
 
+    setAnimate(false);
+    setIndicator(to);
+    centerTab(activeId, false);
     lastActiveSlug = activeId;
-
-    return () => {
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
-    };
   }, [activeId, measure, centerTab]);
 
   // Hitung ulang posisi indikator saat ukuran layar berubah
@@ -612,16 +611,16 @@ function ModulSubNav({
           style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
         >
           <div className="relative flex w-max items-center gap-1 px-5 py-1">
-            {/* Indikator aktif yang meluncur antar tab */}
+            {/* Indikator aktif yang meluncur mulus antar tab */}
             {indicator && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-1 left-0 rounded-lg bg-blue-600 shadow-sm shadow-blue-600/25"
+                className="pointer-events-none absolute inset-y-1 left-0 rounded-lg bg-blue-600 shadow-sm shadow-blue-600/25 will-change-transform"
                 style={{
                   width: indicator.width,
-                  transform: `translateX(${indicator.left}px)`,
+                  transform: `translate3d(${indicator.left}px, 0, 0)`,
                   transition: animate
-                    ? "transform 450ms cubic-bezier(0.22, 1, 0.36, 1), width 450ms cubic-bezier(0.22, 1, 0.36, 1)"
+                    ? "transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), width 360ms cubic-bezier(0.2, 0.8, 0.2, 1)"
                     : "none",
                 }}
               />
@@ -638,7 +637,7 @@ function ModulSubNav({
                   href={mod.href}
                   prefetch
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative z-10 shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[11px] font-semibold transition-colors duration-300 ${
+                  className={`relative z-10 shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[11px] font-semibold transition-colors duration-200 ${
                     isActive
                       ? `text-white ${indicator ? "" : "bg-blue-600"}`
                       : "text-slate-600 hover:bg-blue-600/[0.07] hover:text-blue-700"
@@ -850,13 +849,13 @@ export function ModulDetail({ slug }: { slug: string }) {
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <a
-              href={siteConfig.trial.formUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
-            >
-              {labels.demoButton}
-            </a>
+                href={siteConfig.trial.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
+              >
+                {labels.demoButton}
+              </a>
             </div>
           </section>
         </Reveal>
