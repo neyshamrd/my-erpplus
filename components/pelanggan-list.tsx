@@ -1,9 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Search, SearchX, X } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Search,
+  SearchX,
+  X,
+} from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
 
 type UsedModule = {
@@ -27,6 +35,34 @@ type ClientProfile = {
 
 // Semua teks halaman ini diatur di lib/content-data.ts (blok `pelangganList`)
 const labels = siteConfig.pelangganList;
+
+// Teks khusus pagination (tidak ada di content-data, jadi didefinisikan di sini)
+const PAGINATION = {
+  navLabel: "Navigasi halaman",
+  prevLabel: "Halaman sebelumnya",
+  nextLabel: "Halaman berikutnya",
+  pageLabel: "Halaman",
+  showing: "Menampilkan",
+  of: "dari",
+};
+
+// ---------------------------------------------------------------------------
+// PENGATURAN TAMPILAN DAFTAR (ubah angka di sini)
+// Jumlah kartu per halaman = GRID_COLUMNS x GRID_ROWS
+// Kolom berlaku di layar lebar (lg ke atas): tablet 2 kolom, mobile 1 kolom.
+// Nilai GRID_COLUMNS yang didukung: 2, 3, 4, atau 5.
+// ---------------------------------------------------------------------------
+const GRID_COLUMNS = 3;
+const GRID_ROWS = 3;
+const PAGE_SIZE = GRID_COLUMNS * GRID_ROWS;
+
+// Ditulis lengkap agar tidak dihapus Tailwind saat build
+const GRID_COLUMNS_CLASS: Record<number, string> = {
+  2: "lg:grid-cols-2",
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+  5: "lg:grid-cols-5",
+};
 
 const ALL_INDUSTRIES = "__all__";
 
@@ -62,6 +98,29 @@ function matchesQuery(profile: ClientProfile, tokens: string[]): boolean {
   return tokens.every((token) => haystack.includes(token));
 }
 
+type PageItem = number | "gap-start" | "gap-end";
+
+/** Menyusun daftar nomor halaman dengan titik-titik, contoh: 1 … 4 5 6 … 12 */
+function getPageItems(current: number, total: number): PageItem[] {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, index) => index + 1);
+  }
+
+  let start = Math.max(2, current - 1);
+  let end = Math.min(total - 1, current + 1);
+
+  if (current <= 3) end = Math.min(total - 1, 4);
+  if (current >= total - 2) start = Math.max(2, total - 3);
+
+  const items: PageItem[] = [1];
+  if (start > 2) items.push("gap-start");
+  for (let page = start; page <= end; page += 1) items.push(page);
+  if (end < total - 1) items.push("gap-end");
+  items.push(total);
+
+  return items;
+}
+
 /** Lompat langsung ke paling atas halaman, tanpa animasi gulir */
 function jumpToTop() {
   if (typeof window === "undefined") return;
@@ -73,7 +132,7 @@ function jumpToTop() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Kartu pelanggan (minimalis)                                               */
+/*  Kartu pelanggan (minimalis, bentuk lebih panjang)                         */
 /* -------------------------------------------------------------------------- */
 
 function PelangganCard({ profile }: { profile: ClientProfile }) {
@@ -82,51 +141,57 @@ function PelangganCard({ profile }: { profile: ClientProfile }) {
       href={`${labels.detailBasePath}/${profile.slug}`}
       scroll={false}
       onClick={jumpToTop}
-      className="group flex h-full cursor-pointer flex-col rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+      className="group relative flex h-full min-h-[272px] cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
     >
+      {/* Garis biru di sisi atas: muncul saat hover */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-blue-600 transition-transform duration-300 group-hover:scale-x-100"
+      />
+
       {/* Baris atas: logo + label industri */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex h-9 min-w-9 max-w-[110px] items-center justify-center overflow-hidden rounded-lg bg-slate-50 px-2">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex h-12 min-w-12 max-w-[150px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-50 px-2.5">
           {profile.logoSrc ? (
             <Image
               src={profile.logoSrc}
               alt={profile.companyName}
-              width={96}
-              height={28}
-              className="h-6 w-auto max-w-full object-contain"
+              width={120}
+              height={36}
+              className="h-8 w-auto max-w-full object-contain"
             />
           ) : (
-            <span className="text-[10px] font-extrabold text-slate-700">
+            <span className="text-xs font-extrabold text-slate-700">
               {profile.shortName}
             </span>
           )}
         </div>
 
-        <span className="inline-flex max-w-[60%] items-center rounded-md bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-slate-500">
+        <span className="mt-1 inline-flex min-w-0 max-w-[55%] items-center rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
           <span className="truncate">{profile.industry}</span>
         </span>
       </div>
 
-      {/* Lokasi */}
-      <p className="mt-3.5 flex items-center gap-1 text-[10px] font-medium text-slate-400">
-        <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-        <span className="truncate">{profile.location}</span>
-      </p>
-
       {/* Nama perusahaan */}
-      <h3 className="mt-1 text-sm font-extrabold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
+      <h3 className="mt-5 text-base font-extrabold sm:text-[17px] leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
         {profile.companyName}
       </h3>
 
+      {/* Lokasi */}
+      <p className="mt-1.5 flex items-center gap-1 text-[11px] font-medium text-slate-400">
+        <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span className="truncate">{profile.location}</span>
+      </p>
+
       {/* Ringkasan */}
-      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+      <p className="mb-5 mt-3.5 line-clamp-3 text-[13px] leading-relaxed text-slate-500">
         {profile.summary}
       </p>
 
       {/* Tautan */}
-      <span className="mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-blue-600 transition-colors group-hover:text-blue-700">
+      <span className="mt-auto inline-flex items-center gap-1.5 border-t border-slate-100 pt-4 text-[13px] font-semibold text-blue-600 transition-colors group-hover:text-blue-700">
         {labels.detailButton}
-        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       </span>
     </Link>
   );
@@ -139,6 +204,8 @@ function PelangganCard({ profile }: { profile: ClientProfile }) {
 export function PelangganList() {
   const [query, setQuery] = useState<string>("");
   const [activeIndustry, setActiveIndustry] = useState<string>(ALL_INDUSTRIES);
+  const [page, setPage] = useState<number>(1);
+  const listTopRef = useRef<HTMLDivElement | null>(null);
 
   const tokens = query
     .trim()
@@ -152,20 +219,68 @@ export function PelangganList() {
     return industryMatch && matchesQuery(profile, tokens);
   });
 
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const visible = filtered.slice(startIndex, startIndex + PAGE_SIZE);
+  const pageItems = getPageItems(currentPage, totalPages);
+
   const countText = labels.countText
     .replace("{shown}", String(filtered.length))
     .replace("{total}", String(profiles.length));
 
+  const rangeText = `${PAGINATION.showing} ${startIndex + 1}–${
+    startIndex + visible.length
+  } ${PAGINATION.of} ${filtered.length}`;
+
+  const goToPage = (next: number) => {
+    const clamped = Math.min(Math.max(1, next), totalPages);
+    if (clamped === currentPage) return;
+    setPage(clamped);
+
+    // Gulir halus ke awal daftar agar kartu baru langsung terlihat
+    const node = listTopRef.current;
+    if (node && typeof window !== "undefined") {
+      const top = node.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  };
+
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    setPage(1);
+  };
+
+  const changeIndustry = (industry: string) => {
+    setActiveIndustry(industry);
+    setPage(1);
+  };
+
   const resetFilters = () => {
     setQuery("");
     setActiveIndustry(ALL_INDUSTRIES);
+    setPage(1);
   };
 
   return (
-    <main className="w-full bg-[#f8f9fd]">
+    <main className="w-full bg-[#f8fbff]">
+      <style>{`
+        @keyframes myerp-list-in {
+          from { opacity: 0; transform: translate3d(0, 10px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .myerp-list-grid {
+          animation: myerp-list-in 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .myerp-list-grid { animation: none; }
+        }
+      `}</style>
+
       {/* Header (tanpa background) */}
       <section className="w-full">
-        <div className="mx-auto max-w-[1180px] px-4 pb-8 pt-14 text-center sm:px-6 sm:pb-10 sm:pt-16 lg:px-8">
+        <div className="mx-auto max-w-[1180px] px-4 pb-8 pt-28 text-center sm:px-6 sm:pb-10 sm:pt-32 lg:px-8 lg:pt-36">
           <h1 className="mx-auto max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             {labels.title}
           </h1>
@@ -178,7 +293,10 @@ export function PelangganList() {
       {/* Pencarian, filter, dan daftar */}
       <section className="mx-auto max-w-[1180px] px-4 pb-20 pt-2 sm:px-6 lg:px-8">
         {/* Baris pencarian */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          ref={listTopRef}
+          className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        >
           <div className="relative w-full sm:max-w-md">
             <Search
               className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
@@ -187,15 +305,15 @@ export function PelangganList() {
             <input
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => changeQuery(e.target.value)}
               placeholder={labels.searchPlaceholder}
               aria-label={labels.searchAriaLabel}
-              className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-10 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-4 focus:ring-blue-100"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-10 text-sm text-slate-800 placeholder:text-xs placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-4 focus:ring-blue-100"
             />
             {query.length > 0 && (
               <button
                 type="button"
-                onClick={() => setQuery("")}
+                onClick={() => changeQuery("")}
                 aria-label={labels.clearSearchLabel}
                 className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
               >
@@ -219,7 +337,7 @@ export function PelangganList() {
             type="button"
             role="tab"
             aria-selected={activeIndustry === ALL_INDUSTRIES}
-            onClick={() => setActiveIndustry(ALL_INDUSTRIES)}
+            onClick={() => changeIndustry(ALL_INDUSTRIES)}
             className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-colors ${
               activeIndustry === ALL_INDUSTRIES
                 ? "border-blue-600 bg-blue-600 text-white"
@@ -244,7 +362,7 @@ export function PelangganList() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveIndustry(industry)}
+                onClick={() => changeIndustry(industry)}
                 className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-colors ${
                   isActive
                     ? "border-blue-600 bg-blue-600 text-white"
@@ -260,13 +378,91 @@ export function PelangganList() {
           })}
         </div>
 
-        {/* Grid kartu */}
+        {/* Grid kartu (maks. 10 per halaman) */}
         {filtered.length > 0 ? (
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {filtered.map((profile) => (
-              <PelangganCard key={profile.slug} profile={profile} />
-            ))}
-          </div>
+          <>
+            <div
+              key={`${activeIndustry}-${currentPage}`}
+              className={`myerp-list-grid mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 ${
+                GRID_COLUMNS_CLASS[GRID_COLUMNS] ?? "lg:grid-cols-3"
+              }`}
+            >
+              {visible.map((profile) => (
+                <PelangganCard key={profile.slug} profile={profile} />
+              ))}
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <nav
+                aria-label={PAGINATION.navLabel}
+                className="mt-8 flex flex-col items-center gap-3"
+              >
+                <ul className="flex flex-wrap items-center justify-center gap-1.5">
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => goToPage(currentPage - 1)}
+                      disabled={currentPage === 1}
+                      aria-label={PAGINATION.prevLabel}
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-600"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </button>
+                  </li>
+
+                  {pageItems.map((item) => {
+                    if (typeof item !== "number") {
+                      return (
+                        <li
+                          key={item}
+                          aria-hidden="true"
+                          className="flex h-9 w-6 items-center justify-center text-xs font-semibold text-slate-400"
+                        >
+                          …
+                        </li>
+                      );
+                    }
+
+                    const isCurrent = item === currentPage;
+                    return (
+                      <li key={item}>
+                        <button
+                          type="button"
+                          onClick={() => goToPage(item)}
+                          aria-label={`${PAGINATION.pageLabel} ${item}`}
+                          aria-current={isCurrent ? "page" : undefined}
+                          className={`flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 ${
+                            isCurrent
+                              ? "border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-600/25"
+                              : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                          }`}
+                        >
+                          {item}
+                        </button>
+                      </li>
+                    );
+                  })}
+
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => goToPage(currentPage + 1)}
+                      disabled={currentPage === totalPages}
+                      aria-label={PAGINATION.nextLabel}
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-600"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
+                  </li>
+                </ul>
+
+                <p className="text-[11px] text-slate-400" aria-live="polite">
+                  {rangeText}
+                </p>
+              </nav>
+            )}
+          </>
         ) : (
           <div className="mt-5 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
