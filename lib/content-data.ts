@@ -164,7 +164,7 @@ export const siteConfig = {
         items: [
           {
             title: "Profil Pelanggan",
-            href: "/resource/profil-pelanggan",
+            href: "/pelanggan/",
             iconName: "Users",
             color: "blue",
             description: "Kenali perusahaan yang sudah memakai MyERP Plus.",
@@ -226,6 +226,25 @@ export const siteConfig = {
     clients: trustClients,
   },
   clientProfiles,
+  pelangganList: {
+    metaTitle: "Profil Pelanggan",
+    metaDescription:
+      "Daftar perusahaan dari berbagai bidang industri yang menggunakan MyERP Plus untuk produksi, gudang, penjualan, dan keuangan.",
+    title: "Profil Pelanggan MyERP Plus",
+    description:
+      "Kenali perusahaan dari berbagai bidang industri yang telah mempercayakan operasional produksi, gudang, penjualan, dan keuangannya kepada MyERP Plus.",
+    detailBasePath: "/pelanggan",
+    searchPlaceholder: "Cari pelanggan atau industri (contoh: Manufaktur, Klinik)...",
+    searchAriaLabel: "Cari pelanggan",
+    clearSearchLabel: "Hapus pencarian",
+    countText: "Menampilkan {shown} dari {total} perusahaan",
+    filterAriaLabel: "Filter bidang industri",
+    allIndustriesLabel: "Semua Industri",
+    detailButton: "Selengkapnya",
+    emptyTitle: "Pelanggan tidak ditemukan",
+    emptyText: "Coba kata kunci lain atau pilih bidang industri yang berbeda.",
+    resetButton: "Reset pencarian",
+  },
   industry: {
     badge: "Spesialisasi Operasional Industri",
     title: "Dirancang Khusus untuk Kompleksitas Proses Bisnis Sektor Riil",

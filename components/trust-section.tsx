@@ -34,7 +34,7 @@ const clients: Client[] = siteConfig.trust.clients as Client[];
 
 // Tujuan tombol "Lihat selengkapnya" (halaman daftar semua pelanggan).
 // Halaman ini belum dibuat, jadi sementara akan menampilkan 404.
-const ALL_CLIENTS_HREF = "/resource/profil-pelanggan";
+const ALL_CLIENTS_HREF = "/pelanggan/";
 const ALL_CLIENTS_LABEL = "Lihat selengkapnya";
 
 // Jumlah kartu minimal dalam satu set agar marquee tidak punya celah di layar lebar
@@ -330,7 +330,7 @@ function ClientPopupCard({
 
       <div className="mt-4 border-t border-slate-100 pt-3">
         <Link
-          href={`/resource/profil-pelanggan/${client.slug}`}
+          href={`/pelanggan/${client.slug}`}
           onClick={onClose}
           className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-slate-900 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-blue-600 hover:decoration-blue-600"
         >
