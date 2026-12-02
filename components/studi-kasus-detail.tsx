@@ -553,13 +553,14 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={openDemo}
-              className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
-            >
-              {labels.ctaButton}
-            </button>
+              <a
+                href={siteConfig.trial.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-500"
+              >
+                {siteConfig.studiKasusDetail.ctaButton}
+              </a>
           </section>
         </Reveal>
       </div>

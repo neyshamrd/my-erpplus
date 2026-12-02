@@ -2135,4 +2135,7 @@ export const siteConfig = {
       },
     ],
   },
+    trial: {
+    formUrl: "https://id.nobox.ai/form/814643571307269-17",
+  },
 };

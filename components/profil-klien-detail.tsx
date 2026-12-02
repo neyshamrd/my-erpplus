@@ -592,13 +592,16 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
             </div>
 
             <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
-              <button
-                type="button"
-                onClick={openDemo}
+              <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+              <a
+                href={siteConfig.trial.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-500"
               >
                 {profileConfig.ctaButton}
-              </button>
+              </a>
+            </div>
             </div>
           </div>
         </section>

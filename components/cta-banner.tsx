@@ -55,13 +55,14 @@ export function CtaBanner({ onOpenFlowchart }: CtaBannerProps) {
 
             {/* Kanan: dua tombol */}
             <div data-reveal data-reveal-delay="3" className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
-              <button
-                type="button"
-                onClick={openDemo}
+              <a
+                href={siteConfig.trial.formUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#0660bd] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(6,96,189,0.7)] transition-all duration-200 hover:bg-[#0a72dc] hover:shadow-[0_12px_32px_-6px_rgba(10,114,220,0.75)]"
               >
                 {data.demoText}
-              </button>
+              </a>
 
               <button
                 type="button"

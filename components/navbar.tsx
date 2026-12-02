@@ -266,27 +266,16 @@ export function Navbar() {
         {desktopNav}
 
         <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              closeAll();
-              openDemo();
-            }}
+          <a
+            href={siteConfig.trial.formUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeAll}
             className="cursor-pointer inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold whitespace-nowrap px-3.5 py-2 rounded-lg shadow-xs transition-colors duration-150"
           >
             <span>{siteConfig.nav.ctaButton.text}</span>
             <Lucide.ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" />
-          </button>
-
-          <button
-            type="button"
-            className="cursor-pointer lg:hidden flex h-10 w-10 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 active:bg-slate-200 transition-colors"
-            onClick={() => setOpen(isMobileOpen ? -1 : -2)}
-            aria-label={isMobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={isMobileOpen}
-          >
-            {isMobileOpen ? <Lucide.X className="h-5 w-5" /> : <Lucide.Menu className="h-5 w-5" />}
-          </button>
+          </a>
         </div>
       </div>
 

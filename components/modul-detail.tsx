@@ -849,13 +849,14 @@ export function ModulDetail({ slug }: { slug: string }) {
               <p className="mt-1 text-xs text-slate-500">{labels.ctaText}</p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                onClick={openDemo}
-                className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
-              >
-                {labels.demoButton}
-              </button>
+              <a
+              href={siteConfig.trial.formUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
+            >
+              {labels.demoButton}
+            </a>
             </div>
           </section>
         </Reveal>
