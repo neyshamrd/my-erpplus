@@ -13,7 +13,6 @@ import {
   Factory,
 } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
-import { useDemoModal } from "./demo-modal";
 
 type StudiKasusData = {
   sectorName: string;
@@ -44,7 +43,9 @@ const detailItems: Record<string, StudiKasusData | undefined> =
 const trustClients = (siteConfig.trust.clients ?? []) as TrustClientItem[];
 
 // Daftar 11 sektor untuk topbar, diambil dari dropdown navbar
-const studiNav = siteConfig.nav.mainNav.find((item) => item.title === "Studi Kasus");
+const studiNav = siteConfig.nav.mainNav.find(
+  (item) => item.title === "Studi Kasus"
+);
 const sectors: { title: string; href: string }[] = studiNav?.items ?? [];
 const subNavSectors = sectors.map((sector) => ({
   id: sector.href.replace("/studi-kasus/", ""),
@@ -95,7 +96,12 @@ function buildSet(list: TrustClientItem[]): TrustClientItem[] {
 
 type SubNavSector = { id: string; title: string; href: string };
 
-type IndicatorBox = { left: number; top: number; width: number; height: number };
+type IndicatorBox = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
 
 function StudiKasusSubNav({
   items,
@@ -329,7 +335,8 @@ function SectorClientMarquee({
 }) {
   if (clients.length === 0) return null;
 
-  const useMarquee = clients.length >= MARQUEE_MIN_CLIENTS;
+  const clientCount = clients.length;
+  const useMarquee = clientCount >= MARQUEE_MIN_CLIENTS;
   const setItems = buildSet(clients);
 
   return (
@@ -352,11 +359,23 @@ function SectorClientMarquee({
         }
       `}</style>
 
-      <div className="flex items-center gap-2">
-        <Building2 className="h-4 w-4 text-blue-600" />
-        <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
-          Pengguna {sectorName}
-        </h2>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Building2 className="h-4 w-4 text-blue-600" />
+          <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
+            Pengguna {sectorName}
+          </h2>
+        </div>
+
+        <span
+          aria-live="polite"
+          className="inline-flex items-center rounded-full border border-blue-200/80 bg-blue-50/80 px-3 py-1 text-[11px] font-semibold text-blue-700"
+        >
+          <span className="mr-1 font-bold" style={{ fontFamily: monoFont }}>
+            {clientCount}
+          </span>
+          {clientCount === 1 ? "Pengguna" : "Pengguna"}
+        </span>
       </div>
 
       {useMarquee ? (
@@ -366,7 +385,9 @@ function SectorClientMarquee({
 
           <div
             className="myerp-sector-track flex w-max py-1"
-            style={{ animationDuration: `${setItems.length * SECONDS_PER_CARD}s` }}
+            style={{
+              animationDuration: `${setItems.length * SECONDS_PER_CARD}s`,
+            }}
           >
             {[0, 1, 2].map((setIndex) => (
               <div
@@ -401,7 +422,6 @@ function SectorClientMarquee({
 /* -------------------------------------------------------------------------- */
 
 export function StudiKasusDetail({ slug }: { slug: string }) {
-  const { openDemo } = useDemoModal();
   const labels = siteConfig.studiKasusDetail;
   const detail = detailItems[slug];
 
@@ -501,7 +521,9 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
                 {detail.challenges.map((item, index) => (
                   <li key={index} className="flex gap-3">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
-                    <p className="text-xs leading-relaxed text-rose-900">{item}</p>
+                    <p className="text-xs leading-relaxed text-rose-900">
+                      {item}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -516,7 +538,9 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
                 {detail.solutions.map((item, index) => (
                   <li key={index} className="flex gap-3">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                    <p className="text-xs leading-relaxed text-emerald-900">{item}</p>
+                    <p className="text-xs leading-relaxed text-emerald-900">
+                      {item}
+                    </p>
                   </li>
                 ))}
               </ul>
@@ -553,14 +577,14 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
               </div>
             </div>
 
-              <a
-                href={siteConfig.trial.formUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-500"
-              >
-                {siteConfig.studiKasusDetail.ctaButton}
-              </a>
+            <a
+              href={siteConfig.trial.formUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-500"
+            >
+              {siteConfig.studiKasusDetail.ctaButton}
+            </a>
           </section>
         </Reveal>
       </div>
