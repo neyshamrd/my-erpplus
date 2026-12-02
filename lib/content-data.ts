@@ -185,7 +185,7 @@ export const siteConfig = {
           },
           {
             title: "Video Tutorial",
-            href: "/resource/video",
+            href: "/video-tutorial",
             iconName: "Video",
             color: "purple",
             description: "Tonton demo dan tutorial penggunaan modul.",
@@ -2137,5 +2137,55 @@ export const siteConfig = {
   },
     trial: {
     formUrl: "https://id.nobox.ai/form/814643571307269-17",
+  },
+    videoTutorial: {
+    title: "Video Tutorial MyERP",
+    description:
+      "Pelajari cara menggunakan setiap modul MyERP lewat video panduan yang singkat dan mudah diikuti.",
+    allModulesLabel: "Semua Modul",
+    filterAriaLabel: "Filter video berdasarkan modul",
+    countText: "{shown} dari {total} video",
+    playLabel: "Putar video",
+    emptyTitle: "Video belum tersedia",
+    emptyText:
+      "Video tutorial sedang kami siapkan. Silakan kembali lagi nanti.",
+    ctaTitle: "Butuh pendampingan menggunakan modul ERP?",
+    ctaText:
+      "Tim kami siap membantu menjelaskan modul yang sesuai dengan alur bisnis Anda.",
+    ctaButton: "Jadwalkan Demo",
+    items: [
+      {
+        id: "tutorial-penjualan-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Membuat Pesanan dan Faktur Penjualan",
+        description:
+          "Langkah membuat pesanan penjualan hingga faktur dalam satu alur.",
+        module: "Penjualan",
+      },
+      {
+        id: "tutorial-penjualan-laporan",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Membaca Laporan Penjualan",
+        description:
+          "Cara melihat ringkasan dan detail penjualan per periode.",
+        module: "Penjualan",
+      },
+      {
+        id: "tutorial-pembelian-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Proses Pengadaan Barang",
+        description:
+          "Dari permintaan pembelian sampai penerimaan barang di gudang.",
+        module: "Pembelian",
+      },
+      {
+        id: "tutorial-inventori-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Mengelola Stok Multi-Lokasi",
+        description:
+          "Memantau dan memindahkan stok antar gudang secara real-time.",
+        module: "Inventori",
+      },
+    ],
   },
 };
