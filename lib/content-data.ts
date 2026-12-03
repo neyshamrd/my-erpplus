@@ -764,12 +764,12 @@ export const siteConfig = {
           {
             src: "/modul/preview/finance1.png",
             alt: "Dashboard modul finansial dan akuntansi",
-            caption: "Dashboard keuangan: ringkasan kas, hutang, dan piutang",
+            caption: "",
           },
           {
             src: "/modul/preview/finance2.png",
             alt: "Laporan laba rugi",
-            caption: "Laporan Laba Rugi dan Neraca secara real-time",
+            caption: "",
           },
           {
             src: "/modul/preview/finance3.png"
