@@ -762,14 +762,17 @@ export const siteConfig = {
         ],
         previews: [
           {
-            src: "/modul/preview/finansial-1.jpg",
+            src: "/modul/preview/finance1.png",
             alt: "Dashboard modul finansial dan akuntansi",
             caption: "Dashboard keuangan: ringkasan kas, hutang, dan piutang",
           },
           {
-            src: "/modul/preview/finansial-2.jpg",
+            src: "/modul/preview/finance2.png",
             alt: "Laporan laba rugi",
             caption: "Laporan Laba Rugi dan Neraca secara real-time",
+          },
+          {
+            src: "/modul/preview/finance3.png"
           },
         ],
         video: {
@@ -832,14 +835,17 @@ export const siteConfig = {
         ],
         previews: [
           {
-            src: "/modul/preview/manufaktur-1.jpg",
+            src: "/modul/preview/prouction1.png",
             alt: "Dashboard produksi",
-            caption: "Dashboard Lembar Kerja Produksi dan status work order",
+            caption: "",
           },
           {
-            src: "/modul/preview/manufaktur-2.jpg",
+            src: "/modul/preview/production2.png",
             alt: "Struktur BOM bertingkat",
-            caption: "Struktur Multi-Level BOM dan kalkulasi HPP",
+            caption: "",
+          },
+          {
+            src: "/modul/preview/production3.png"
           },
         ],
         video: {
@@ -902,15 +908,21 @@ export const siteConfig = {
         ],
         previews: [
           {
-            src: "/modul/preview/pembelian-1.jpg",
-            alt: "Daftar purchase order",
-            caption: "Daftar Purchase Order dan status persetujuannya",
+            src: "/modul/preview/purchasing1.png",
+            alt: "",
+            caption: "",
           },
           {
-            src: "/modul/preview/pembelian-2.jpg",
-            alt: "Penerimaan barang GRN",
-            caption: "Penerimaan barang (GRN) yang terhubung ke stok gudang",
+            src: "/modul/preview/purchasing2.png",
+            alt: "",
+            caption: "",
           },
+          {
+            src: "/modul/preview/purchasing3.png"
+          },
+          {
+            src: "/modul/preview/purchasing4.png"
+          }
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
@@ -972,15 +984,21 @@ export const siteConfig = {
         ],
         previews: [
           {
-            src: "/modul/preview/penjualan-1.jpg",
+            src: "/modul/preview/sales1.png",
             alt: "Daftar sales order",
-            caption: "Daftar Sales Order dan reservasi stok otomatis",
+            caption: "",
           },
           {
-            src: "/modul/preview/penjualan-2.jpg",
+            src: "/modul/preview/sales2.png",
             alt: "Aging piutang pelanggan",
-            caption: "Pemantauan umur piutang (Aging AR) per pelanggan",
+            caption: "",
           },
+          {
+            src: "/modul/preview/sales3.png"
+          },
+          {
+            src: "/modul/preview/sales4.png"
+          }
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
@@ -1043,14 +1061,20 @@ export const siteConfig = {
         ],
         previews: [
           {
-            src: "/modul/preview/inventaris-1.jpg",
+            src: "/modul/preview/inventory1.png",
             alt: "Saldo stok per gudang",
-            caption: "Saldo stok real-time per gudang dan cabang",
+            caption: "",
           },
           {
-            src: "/modul/preview/inventaris-2.jpg",
+            src: "/modul/preview/inventory2.png",
             alt: "Kartu stok",
-            caption: "Kartu stok dan riwayat mutasi barang",
+            caption: "",
+          },
+          {
+            src: "/modul/preview/inventory3.png"
+          },
+          {
+            src: "/modul/preview/inventory4.png"
           },
         ],
         video: {
@@ -1113,14 +1137,14 @@ export const siteConfig = {
         ],
         previews: [
           {
-            src: "/modul/preview/aset-1.jpg",
+            src: "/modul/preview/aset1.png",
             alt: "Daftar register aset",
-            caption: "Register aset tetap beserta nilai buku terkini",
+            caption: "",
           },
           {
-            src: "/modul/preview/aset-2.jpg",
+            src: "/modul/preview/aset2.png",
             alt: "Jadwal depresiasi",
-            caption: "Jadwal depresiasi otomatis per periode",
+            caption: "",
           },
         ],
         video: {
