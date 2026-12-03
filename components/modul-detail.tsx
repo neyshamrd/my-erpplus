@@ -373,15 +373,15 @@ function ModulMedia({
             Contoh Tampilan
           </h2>
 
-          <div className="mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            <div className="relative aspect-video w-full bg-slate-100">
+          <div className="group/preview mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_18px_40px_-16px_rgba(37,99,235,0.35)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
+            <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
               <Image
                 key={current.src}
                 src={current.src}
                 alt={current.alt ?? current.caption ?? "Contoh tampilan modul"}
                 fill
                 sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-contain"
+                className="object-contain transition-transform duration-500 ease-out group-hover/preview:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover/preview:scale-100"
               />
 
               {/* Klik gambar untuk membuka popup */}
@@ -391,7 +391,7 @@ function ModulMedia({
                 aria-label="Perbesar gambar"
                 className="group absolute inset-0 cursor-zoom-in"
               >
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white opacity-90 transition-all duration-200 group-hover:scale-105 group-hover:bg-blue-600 group-hover:opacity-100">
                   <Maximize2 className="h-3 w-3" />
                   Perbesar
                 </span>
@@ -464,7 +464,7 @@ function ModulMedia({
             Video Presentasi
           </h2>
 
-          <div className="mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="group/video mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_18px_40px_-16px_rgba(37,99,235,0.35)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
             <button
               type="button"
               onClick={() => setVideoOpen(true)}
@@ -477,13 +477,13 @@ function ModulMedia({
               }}
             >
               <span className="absolute inset-0 bg-slate-950/30 transition-colors group-hover:bg-slate-950/15" />
-              <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-blue-600 text-white shadow-xl transition-transform duration-200 group-hover:scale-110">
+              <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-blue-600 text-white shadow-xl transition-all duration-200 group-hover:scale-110 group-hover:shadow-[0_0_0_10px_rgba(37,99,235,0.22)]">
                 <Play className="ml-0.5 h-6 w-6 fill-current" />
               </span>
             </button>
 
             <div className="flex flex-1 items-center justify-center px-4 py-3">
-              <p className="text-center text-[11px] text-slate-400">
+              <p className="text-center text-[11px] text-slate-400 transition-colors duration-200 group-hover/video:text-blue-600">
                 Klik untuk memutar video
               </p>
             </div>
@@ -720,7 +720,7 @@ export function ModulDetail({ slug }: { slug: string }) {
       >
         {/* Hero modul */}
         <Reveal>
-          <section className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white lg:grid-cols-[58fr_42fr]">
+          <section className="group/hero grid overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(15,23,42,0.25)] motion-reduce:transition-none lg:grid-cols-[58fr_42fr]">
             <div className="flex flex-col justify-center p-6 sm:p-8">
               <p className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
@@ -752,14 +752,14 @@ export function ModulDetail({ slug }: { slug: string }) {
             </div>
 
             {/* Foto dengan keterangan di bawah */}
-            <div className="relative min-h-[220px] bg-slate-100">
+            <div className="relative min-h-[220px] overflow-hidden bg-slate-100">
               <Image
                 src={detail.image}
                 alt=""
                 fill
                 priority
                 sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover/hero:scale-105 motion-reduce:transition-none motion-reduce:group-hover/hero:scale-100"
               />
               <p className="absolute inset-x-3 bottom-3 rounded-lg bg-white/90 px-3 py-2 text-[11px] leading-snug text-slate-700 backdrop-blur-sm">
                 {detail.imageCaption}
@@ -782,14 +782,19 @@ export function ModulDetail({ slug }: { slug: string }) {
               {detail.features.map((feature, index) => (
                 <div
                   key={feature.title}
-                  className="rounded-xl border border-slate-200 bg-white p-5"
+                  className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                 >
+                  {/* Garis gradasi yang memanjang di sisi atas saat disentuh kursor */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                  />
                   <div className="flex gap-3">
-                    <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-slate-400">
+                    <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-slate-400 transition-colors duration-300 group-hover:text-blue-600">
                       {String(index + 1).padStart(2, "0")}.
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900">
+                      <h3 className="text-sm font-bold text-slate-900 transition-colors duration-300 group-hover:text-blue-700">
                         {feature.title}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
@@ -813,12 +818,12 @@ export function ModulDetail({ slug }: { slug: string }) {
               {detail.workflow.map((step, index) => (
                 <div
                   key={step}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5"
+                  className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:shadow-[0_12px_24px_-12px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white font-mono text-[11px] font-bold text-slate-600">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white font-mono text-[11px] font-bold text-slate-600 transition-all duration-300 group-hover:scale-110 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
                     {index + 1}
                   </span>
-                  <span className="text-xs font-semibold leading-snug text-slate-800">
+                  <span className="text-xs font-semibold leading-snug text-slate-800 transition-colors duration-300 group-hover:text-blue-700">
                     {step}
                   </span>
                 </div>
@@ -840,10 +845,10 @@ export function ModulDetail({ slug }: { slug: string }) {
 
         {/* Ajakan diskusi */}
         <Reveal delay={260}>
-          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
+          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-blue-200 hover:shadow-[0_18px_40px_-20px_rgba(37,99,235,0.3)] motion-reduce:transition-none sm:p-7 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="text-base font-extrabold tracking-tight text-[#0B132B] sm:text-lg">
-                {labels.ctaTitle} {fullTitle}
+                {labels.ctaTitle} {detail.title}
               </h2>
               <p className="mt-1 text-xs text-slate-500">{labels.ctaText}</p>
             </div>
@@ -852,7 +857,7 @@ export function ModulDetail({ slug }: { slug: string }) {
                 href={siteConfig.trial.formUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
+                className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_10px_20px_-8px_rgba(37,99,235,0.6)] active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
               >
                 {labels.demoButton}
               </a>
