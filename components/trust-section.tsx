@@ -35,7 +35,7 @@ const clients: Client[] = siteConfig.trust.clients as Client[];
 // Tujuan tombol "Lihat selengkapnya" (halaman daftar semua pelanggan).
 // Halaman ini belum dibuat, jadi sementara akan menampilkan 404.
 const ALL_CLIENTS_HREF = "/pelanggan/";
-const ALL_CLIENTS_LABEL = "Lihat selengkapnya";
+const ALL_CLIENTS_LABEL = "Selengkapnya";
 
 // Jumlah kartu minimal dalam satu set agar marquee tidak punya celah di layar lebar
 const MIN_CARDS_PER_SET = 8;

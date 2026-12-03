@@ -208,8 +208,8 @@ export const siteConfig = {
   },
   hero: {
     badge: "Single Source of Truth untuk Operasional Korporasi",
-    titleLine1: "Kendali Penuh",
-    tittleLine2: "Seluruh",
+    titleLine1: "Kendali Penuh Seluruh",
+    tittleLine2: "",
     titleHighlight: "Rantai Operasional Bisnis",
     titleLine3: "di Satu Layar ERP",
     description:
