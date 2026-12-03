@@ -19,7 +19,7 @@ const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-const siteTitle = "MyERP Plus | Platform ERP Cloud Bisnis & Manufaktur";
+const siteTitle = "MyERP Plus | Kendali Operasional Bisnis di Satu Layar ERP";
 const siteDescription =
   "Solusi ERP cloud untuk bisnis, manufaktur, dan distributor di Indonesia.";
 
