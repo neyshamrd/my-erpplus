@@ -462,7 +462,7 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
       >
         {/* Hero gelap */}
         <Reveal>
-          <section className="rounded-2xl bg-[#0B132B] p-6 sm:p-10">
+          <section className="rounded-2xl bg-[#0B132B] p-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(15,23,42,0.25)] motion-reduce:transition-none sm:p-10">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-[11px] font-semibold text-blue-200">
               <Factory className="h-3 w-3" />
               {detail.badge}
@@ -489,15 +489,19 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
             {detail.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="flex flex-col items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-6 text-center"
+                className="group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                />
                 <p
                   className={`font-bold tracking-tight text-blue-600 ${statSize}`}
                   style={{ fontFamily: monoFont }}
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-[11px] font-semibold text-slate-800">
+                <p className="mt-2 text-[11px] font-semibold text-slate-800 transition-colors duration-300 group-hover:text-blue-700">
                   {stat.label}
                 </p>
               </div>
@@ -556,7 +560,7 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
 
         {/* Modul inti dan ajakan diskusi */}
         <Reveal delay={hasClients ? 240 : 180}>
-          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
+          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-blue-200 hover:shadow-[0_18px_40px_-20px_rgba(37,99,235,0.3)] motion-reduce:transition-none sm:p-7 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 {labels.modulesLabel}
@@ -577,7 +581,7 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
               href={siteConfig.trial.formUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-500"
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_10px_20px_-8px_rgba(37,99,235,0.6)] active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
             >
               {siteConfig.studiKasusDetail.ctaButton}
             </a>
