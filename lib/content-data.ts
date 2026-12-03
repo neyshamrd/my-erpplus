@@ -171,7 +171,7 @@ export const siteConfig = {
           },
           {
             title: "Download Aset",
-            href: "/resource/download",
+            href: "/download-aset",
             iconName: "Download",
             color: "emerald",
             description: "Brosur, flowchart ERP, dan materi presentasi.",
@@ -244,6 +244,23 @@ export const siteConfig = {
     emptyTitle: "Pelanggan tidak ditemukan",
     emptyText: "Coba kata kunci lain atau pilih bidang industri yang berbeda.",
     resetButton: "Reset pencarian",
+  },
+    downloadAset: {
+    metaTitle: "Download Aset",
+    metaDescription:
+      "Unduh flowchart enterprise MyERP Plus untuk modul Purchasing, Production, Sales & Distribution, Inventory & Warehouse, serta Finance & Accounting.",
+    title: "Download Aset MyERP Plus",
+    description:
+      "Unduh dokumen flowchart lengkap dan pelajari alur kerja setiap modul MyERP Plus, dari pengadaan hingga pelaporan keuangan.",
+    documentCaption: "Dokumen Lengkap",
+    flowchartTitle: "Flowchart per Modul",
+    flowchartDescription:
+      "Pilih modul untuk melihat diagram alur dan penjelasan setiap tahapnya.",
+    zoomLabel: "Perbesar",
+    zoomAriaLabel: "Perbesar diagram",
+    diagramDownloadLabel: "Unduh Diagram",
+    stepsTitle: "Tahapan Alur",
+    stepsDescription: "Ringkasan setiap tahap pada diagram di atas.",
   },
   industry: {
     badge: "Spesialisasi Operasional Industri",
@@ -458,7 +475,7 @@ export const siteConfig = {
         tab: "1. Purchasing",
         title: "1. Purchasing (Enterprise Version)",
         subtitle: "Alur Pengadaan Barang, Perbandingan Penawaran, QC Penerimaan hingga Pembayaran Hutang",
-        image: "/flowcharts/purchasing.jpg",
+        image: "/flowcharts/purchasing.png",
         width: 960,
         height: 520,
         alt: "Diagram alur Purchasing MyERP Plus Enterprise",
