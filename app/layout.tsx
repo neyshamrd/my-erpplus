@@ -26,7 +26,7 @@ const siteDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MyERP Plus",
+    default: "MyERP Plus | Kendali Operasional Bisnis di Satu Layar ERP",
     template: "%s - MyERP Plus",
   },
   description: siteDescription,
