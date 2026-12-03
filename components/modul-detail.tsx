@@ -13,6 +13,7 @@ import Image from "next/image";
 import {
   ChevronLeft,
   ChevronRight,
+  Download,
   Maximize2,
   Play,
   Repeat,
@@ -51,6 +52,11 @@ type ModulDetailData = {
   previews?: ModulPreview[];
   /** Opsional: video presentasi/tutorial */
   video?: ModulVideo;
+  /**
+   * Opsional: ID flowchart (lihat `flowchart.modules[].id` di content-data.ts).
+   * Isi hanya jika flowchart tidak otomatis cocok dengan modul ini.
+   */
+  flowchartId?: string;
 };
 
 // Data detail semua modul, dicari berdasarkan slug
@@ -69,6 +75,101 @@ let lastActiveSlug: string | null = null;
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/* -------------------------------------------------------------------------- */
+/*  Data flowchart (diambil dari siteConfig.flowchart di content-data.ts)     */
+/* -------------------------------------------------------------------------- */
+
+type FlowchartStep = {
+  tag: string;
+  title: string;
+  description: string;
+};
+
+type FlowchartModule = {
+  id: string;
+  tab: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+  steps: FlowchartStep[];
+};
+
+type FlowchartConfig = {
+  moduleBadge?: string;
+  downloadLabel?: string;
+  downloadHref?: string;
+  modules: FlowchartModule[];
+};
+
+const flowchartConfig = siteConfig.flowchart as unknown as FlowchartConfig;
+
+// Kata kunci (Indonesia dan Inggris) untuk mencocokkan modul dengan flowchart-nya
+const FLOWCHART_KEYWORDS: Record<string, string[]> = {
+  purchasing: ["purchasing", "purchase", "pembelian", "pengadaan"],
+  production: ["production", "produksi", "manufaktur", "manufacturing"],
+  "sales-distribution": ["sales", "penjualan", "distribusi", "distribution"],
+  "inventory-warehouse": [
+    "inventory",
+    "inventori",
+    "persediaan",
+    "gudang",
+    "warehouse",
+  ],
+  "finance-accounting": ["finance", "keuangan", "akuntansi", "accounting"],
+};
+
+/**
+ * Mencari flowchart yang sesuai dengan modul yang sedang dibuka.
+ * Urutan pencocokan:
+ * 1. Field opsional `flowchartId` pada data modul
+ * 2. ID flowchart sama dengan slug modul
+ * 3. Kata kunci pada slug dan judul modul
+ */
+function findFlowchart(
+  slug: string,
+  detail: ModulDetailData
+): FlowchartModule | null {
+  const list = flowchartConfig?.modules ?? [];
+  if (list.length === 0) return null;
+
+  if (detail.flowchartId) {
+    const explicit = list.find((item) => item.id === detail.flowchartId);
+    if (explicit) return explicit;
+  }
+
+  const bySlug = list.find((item) => item.id === slug);
+  if (bySlug) return bySlug;
+
+  const haystack = `${slug} ${detail.title}`.toLowerCase();
+  let best: FlowchartModule | null = null;
+  let bestScore = 0;
+
+  for (const item of list) {
+    const keywords = FLOWCHART_KEYWORDS[item.id] ?? [];
+    const score = keywords.reduce(
+      (total, keyword) => (haystack.includes(keyword) ? total + 1 : total),
+      0
+    );
+    if (score > bestScore) {
+      best = item;
+      bestScore = score;
+    }
+  }
+
+  return best;
+}
+
+// Popup diagram hanya satu gambar, jadi pergantian indeks tidak dipakai
+const noopChangeIndex = (): void => {};
+
+/** Menghapus penomoran di awal judul, contoh: "5. Finance & Accounting" menjadi "Finance & Accounting" */
+function stripNumbering(text: string): string {
+  return text.replace(/^\s*\d+\s*[.):-]\s*/, "");
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Overlay dasar untuk popup (portal ke document.body)                       */
@@ -513,6 +614,126 @@ function ModulMedia({
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Section flowchart: diagram + kartu penjelasan langkah                     */
+/* -------------------------------------------------------------------------- */
+
+function ModulFlowchart({
+  flowchart,
+  badge,
+  downloadLabel,
+  downloadHref,
+}: {
+  flowchart: FlowchartModule;
+  badge?: string;
+  downloadLabel?: string;
+  downloadHref?: string;
+}) {
+  const [zoomOpen, setZoomOpen] = useState<boolean>(false);
+
+  const title = stripNumbering(flowchart.title);
+  const steps = flowchart.steps ?? [];
+  // 2 atau 4 langkah dibuat 2 kolom agar barisnya rata; lainnya 3 kolom di layar lebar
+  const stepsGridClass =
+    steps.length === 2 || steps.length === 4
+      ? "sm:grid-cols-2"
+      : "sm:grid-cols-2 lg:grid-cols-3";
+
+  return (
+    <section className="space-y-5">
+      {/* Judul section + tombol unduh dokumen */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+        <div className="min-w-0">
+          {badge && (
+            <p className="mb-1.5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+              {badge}
+            </p>
+          )}
+          <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
+            {title}
+          </h2>
+          <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-slate-500">
+            {flowchart.subtitle}
+          </p>
+        </div>
+
+        {downloadHref && downloadLabel && (
+          <a
+            href={downloadHref}
+            download
+            className="group inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-900 transition-colors duration-200 hover:border-blue-300 hover:text-blue-600"
+          >
+            <Download className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
+            {downloadLabel}
+          </a>
+        )}
+      </div>
+
+      {/* Diagram (klik untuk memperbesar) */}
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors duration-200 hover:border-blue-300">
+        <button
+          type="button"
+          onClick={() => setZoomOpen(true)}
+          aria-label="Perbesar diagram flowchart"
+          className="group relative block w-full cursor-zoom-in bg-white p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500/40 sm:p-5"
+        >
+          <Image
+            src={flowchart.image}
+            alt={flowchart.alt}
+            width={flowchart.width || 960}
+            height={flowchart.height || 520}
+            sizes="(min-width: 1280px) 960px, 100vw"
+            className="mx-auto h-auto w-full max-w-[960px] object-contain"
+          />
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white opacity-90 transition-all duration-200 group-hover:bg-blue-600 group-hover:opacity-100">
+            <Maximize2 className="h-3 w-3" />
+            Perbesar
+          </span>
+        </button>
+      </div>
+
+      {/* Kartu penjelasan langkah */}
+      {steps.length > 0 && (
+        <div className={`grid grid-cols-1 gap-3 sm:gap-4 ${stepsGridClass}`}>
+          {steps.map((step, index) => (
+            <div
+              key={`${step.tag}-${index}`}
+              className="rounded-xl border border-slate-200 bg-white p-4 transition-colors duration-200 hover:border-blue-300"
+            >
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wide text-blue-600">
+                {step.tag}
+              </p>
+              <h3 className="mt-1.5 text-[13px] font-bold leading-snug text-slate-900">
+                {step.title}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Popup diagram */}
+      {zoomOpen && (
+        <PreviewLightbox
+          items={[
+            {
+              src: flowchart.image,
+              alt: flowchart.alt,
+              caption: title,
+            },
+          ]}
+          index={0}
+          onChangeIndex={noopChangeIndex}
+          onClose={() => setZoomOpen(false)}
+        />
+      )}
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /*  Navigasi antar modul (indikator meluncur + auto-center)                   */
 /* -------------------------------------------------------------------------- */
 
@@ -689,6 +910,7 @@ export function ModulDetail({ slug }: { slug: string }) {
   const previews = detail.previews ?? [];
   const video = detail.video;
   const hasMedia = previews.length > 0 || Boolean(video && video.youtubeId);
+  const flowchart = findFlowchart(slug, detail);
 
   return (
     <main className="relative isolate w-full overflow-x-clip bg-[#f8fbff] pt-16 sm:pt-20">
@@ -839,6 +1061,18 @@ export function ModulDetail({ slug }: { slug: string }) {
               previews={previews}
               video={video}
               moduleTitle={detail.title}
+            />
+          </Reveal>
+        )}
+
+        {/* Flowchart modul (diagram + penjelasan langkah) */}
+        {flowchart && (
+          <Reveal delay={220}>
+            <ModulFlowchart
+              flowchart={flowchart}
+              badge={flowchartConfig.moduleBadge}
+              downloadLabel={flowchartConfig.downloadLabel}
+              downloadHref={flowchartConfig.downloadHref}
             />
           </Reveal>
         )}
