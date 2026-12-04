@@ -5,36 +5,31 @@ import Link from "next/link";
 import { MyErpLogo } from "./myerp-logo";
 import { siteConfig } from "@/lib/content-data";
 import * as Lucide from "lucide-react";
-import { useDemoModal } from "./demo-modal";
 
-// Helper warna agar class Tailwind tidak terhapus saat build
-const getColorClasses = (colorName?: string) => {
-  if (colorName?.startsWith("text-")) {
-    return {
-      bg: "bg-slate-50",
-      text: colorName,
-    };
-  }
+// Helper warna icon saja agar class Tailwind tidak terhapus saat build
+const getIconColorClass = (colorName?: string) => {
+  if (!colorName) return "text-slate-500";
+  if (colorName.startsWith("text-")) return colorName;
 
   switch (colorName) {
     case "emerald":
-      return { bg: "bg-emerald-50", text: "text-emerald-600" };
+      return "text-emerald-600";
     case "indigo":
-      return { bg: "bg-indigo-50", text: "text-indigo-600" };
+      return "text-indigo-600";
     case "amber":
-      return { bg: "bg-amber-50", text: "text-amber-600" };
+      return "text-amber-600";
     case "cyan":
-      return { bg: "bg-cyan-50", text: "text-cyan-600" };
+      return "text-cyan-600";
     case "purple":
-      return { bg: "bg-purple-50", text: "text-purple-600" };
+      return "text-purple-600";
     case "blue":
-      return { bg: "bg-blue-50", text: "text-blue-600" };
+      return "text-blue-600";
     case "teal":
-      return { bg: "bg-teal-50", text: "text-teal-600" };
+      return "text-teal-600";
     case "rose":
-      return { bg: "bg-rose-50", text: "text-rose-600" };
+      return "text-rose-600";
     default:
-      return { bg: "bg-slate-100", text: "text-slate-600" };
+      return "text-slate-500";
   }
 };
 
@@ -42,14 +37,17 @@ const getColorClasses = (colorName?: string) => {
 const Icon = ({ name, className }: { name: string; className?: string }) => {
   // @ts-ignore
   const Comp = (Lucide as any)[name];
-  return Comp ? <Comp className={className} /> : <Lucide.Box className={className} />;
+  return Comp ? (
+    <Comp className={className} />
+  ) : (
+    <Lucide.Box className={className} />
+  );
 };
 
 export function Navbar() {
   // -1 = semua tertutup, >=0 = dropdown desktop terbuka, -2 = menu mobile terbuka
   const [open, setOpen] = useState<number>(-1);
   const [scrolled, setScrolled] = useState<boolean>(false);
-  const { openDemo } = useDemoModal();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,17 +67,17 @@ export function Navbar() {
     <Link
       href="/"
       onClick={closeAll}
-      className="flex items-center py-1 group shrink-0"
+      className="group flex shrink-0 items-center py-1"
     >
-      <MyErpLogo className="h-4.5 sm:h-5 w-auto transition-transform duration-150 group-hover:scale-[1.02]" />
+      <MyErpLogo className="h-4.5 w-auto transition-transform duration-150 group-hover:scale-[1.02] sm:h-5" />
     </Link>
   );
 
-  // Navigasi desktop (tampil mulai md/lg)
+  // Navigasi desktop (tampil mulai lg)
   const desktopNav = (
     <nav
       aria-label="Main navigation"
-      className="hidden h-full items-center gap-5 xl:gap-6 text-[13px] font-semibold text-slate-600 lg:flex"
+      className="hidden h-full items-center gap-5 text-[13px] font-semibold text-slate-600 lg:flex xl:gap-6"
     >
       {siteConfig.nav.mainNav.map((item, idx) => {
         const hasDropdown = Array.isArray(item.items) && item.items.length > 0;
@@ -96,7 +94,7 @@ export function Navbar() {
               <Link
                 href={item.href || "#"}
                 onClick={closeAll}
-                className={`flex items-center gap-1 py-1.5 rounded-lg whitespace-nowrap transition-colors duration-150 ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-lg py-1.5 transition-colors duration-150 ${
                   isOpen
                     ? "text-slate-900"
                     : "text-slate-600 hover:text-slate-900"
@@ -112,7 +110,7 @@ export function Navbar() {
             ) : (
               <Link
                 href={item.href || "#"}
-                className="flex items-center py-1.5 rounded-lg whitespace-nowrap text-slate-600 hover:text-slate-900 transition-colors duration-150"
+                className="flex items-center whitespace-nowrap rounded-lg py-1.5 text-slate-600 transition-colors duration-150 hover:text-slate-900"
               >
                 {item.title}
               </Link>
@@ -120,66 +118,71 @@ export function Navbar() {
 
             {hasDropdown && (
               <div
-                className={`absolute left-0 top-full pt-1 z-35 transition-all duration-200 origin-top-left ${
+                className={`z-35 absolute left-0 top-full origin-top-left pt-1 transition-all duration-200 ${
                   isOpen
-                    ? "opacity-100 scale-100 pointer-events-auto translate-y-0"
-                    : "opacity-0 scale-95 pointer-events-none -translate-y-1.5"
+                    ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
+                    : "pointer-events-none -translate-y-1.5 scale-95 opacity-0"
                 }`}
               >
                 {/* Ukuran kotak dropdown */}
                 <div
-                  className={`bg-white/95 backdrop-blur-xl shadow-xl shadow-slate-900/10 rounded-2xl border border-slate-200/80 p-3 ${
+                  className={`rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-xl shadow-slate-900/10 backdrop-blur-xl ${
                     item.sectionTitle
                       ? "w-[620px]"
                       : item.items!.length > 3
                       ? "w-[600px]"
-                      : "w-[440px]"
+                      : "w-[400px]"
                   }`}
                   role="menu"
                   aria-label={item.title}
                 >
                   {item.sectionTitle && (
-                    <div className="text-[10.5px] font-semibold tracking-wider text-slate-400 uppercase mb-2 px-2.5">
+                    <div className="mb-2 px-2.5 text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
                       {item.sectionTitle}
                     </div>
                   )}
 
                   <div
-                    className={`grid gap-0.5 ${
+                    className={`grid gap-1 ${
                       item.sectionTitle
-                        ? "grid-flow-col grid-rows-6 grid-cols-2"
+                        ? "grid-flow-col grid-cols-2 grid-rows-6"
                         : item.items!.length > 3
                         ? "grid-cols-2"
                         : "grid-cols-1"
                     }`}
                   >
                     {item.items!.map((sub) => {
-                      const colors = getColorClasses(sub.color);
+                      const iconColor = getIconColorClass(sub.color);
+                      const hasDescription =
+                        "description" in sub && Boolean(sub.description);
 
                       return (
                         <Link
                           key={sub.title}
                           href={sub.href}
                           onClick={closeAll}
-                          className={`group flex items-center gap-3 rounded-xl hover:bg-slate-50/90 transition-colors duration-150 ${
-                            "description" in sub && sub.description ? "p-2.5" : "px-2.5 py-2"
+                          className={`group flex gap-3.5 rounded-xl transition-colors duration-150 hover:bg-slate-50/90 ${
+                            hasDescription
+                              ? "items-start px-3 py-2.5"
+                              : "items-center px-3 py-2"
                           }`}
                         >
-                          {/* Kotak ikon minimalis */}
-                          <div
-                            className={`flex items-center justify-center shrink-0 h-8 w-8 rounded-lg ${colors.bg} ${colors.text} transition-transform duration-150 group-hover:scale-105`}
-                          >
-                            <Icon name={sub.iconName} className="h-4 w-4 stroke-[2]" />
-                          </div>
+                          {/* Warna hanya pada icon, tanpa latar belakang */}
+                          <Icon
+                            name={sub.iconName}
+                            className={`h-4 w-4 shrink-0 stroke-[1.9] transition-transform duration-150 group-hover:scale-105 ${iconColor} ${
+                              hasDescription ? "mt-0.5" : ""
+                            }`}
+                          />
 
                           {/* Judul dan deskripsi */}
-                          <div className="flex flex-col min-w-0 flex-1">
-                            <span className="text-[12.5px] font-semibold leading-snug text-slate-800 group-hover:text-blue-600 transition-colors">
+                          <div className="flex min-w-0 flex-1 flex-col">
+                            <span className="text-[12.5px] font-semibold leading-snug text-slate-800 transition-colors group-hover:text-blue-600">
                               {sub.title}
                             </span>
-                            {"description" in sub && sub.description && (
-                              <span className="mt-0.5 text-[11px] leading-snug text-slate-500">
-                                {sub.description}
+                            {hasDescription && (
+                              <span className="mt-0.5 text-[11px] leading-relaxed text-slate-500">
+                                {sub.description as string}
                               </span>
                             )}
                           </div>
@@ -199,23 +202,26 @@ export function Navbar() {
   // Menu mobile: panel dropdown di bawah navbar
   const mobileMenu = (
     <div
-      className={`lg:hidden absolute left-0 right-0 top-full bg-[#faf8ff]/95 backdrop-blur-xl border-b border-slate-200/80 shadow-lg overflow-y-auto transition-all duration-200 ${
+      className={`absolute left-0 right-0 top-full overflow-y-auto border-b border-slate-200/80 bg-[#faf8ff]/95 shadow-lg backdrop-blur-xl transition-all duration-200 lg:hidden ${
         isMobileOpen
-          ? "opacity-100 visible max-h-[calc(100dvh-3.5rem)]"
-          : "opacity-0 invisible max-h-0"
+          ? "visible max-h-[calc(100dvh-3.5rem)] opacity-100"
+          : "invisible max-h-0 opacity-0"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
         {siteConfig.nav.mainNav.map((item) => {
           const hasDropdown = Array.isArray(item.items) && item.items.length > 0;
 
           if (!hasDropdown) {
             return (
-              <div key={item.title} className="py-2.5 border-b border-slate-100/80">
+              <div
+                key={item.title}
+                className="border-b border-slate-100/80 py-2.5"
+              >
                 <Link
                   href={item.href || "#"}
                   onClick={closeAll}
-                  className="block text-sm font-medium text-slate-800 hover:text-blue-600 transition-colors"
+                  className="block text-sm font-medium text-slate-800 transition-colors hover:text-blue-600"
                 >
                   {item.title}
                 </Link>
@@ -224,11 +230,14 @@ export function Navbar() {
           }
 
           return (
-            <div key={item.title} className="py-2.5 border-b border-slate-100/80 last:border-b-0">
+            <div
+              key={item.title}
+              className="border-b border-slate-100/80 py-2.5 last:border-b-0"
+            >
               <Link
                 href={item.href || "#"}
                 onClick={closeAll}
-                className="block text-[10.5px] font-semibold tracking-wider text-slate-400 uppercase mb-1.5 hover:text-blue-600 transition-colors"
+                className="mb-1.5 block text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 transition-colors hover:text-blue-600"
               >
                 {item.sectionTitle || item.title}
               </Link>
@@ -238,7 +247,7 @@ export function Navbar() {
                     <Link
                       href={sub.href}
                       onClick={closeAll}
-                      className="block py-1.5 pl-2 text-[13px] text-slate-700 hover:text-blue-600 transition-colors"
+                      className="block py-1.5 pl-2 text-[13px] text-slate-700 transition-colors hover:text-blue-600"
                     >
                       {sub.title}
                     </Link>
@@ -254,9 +263,9 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 h-14 transition-all duration-300 ${
+      className={`fixed left-0 right-0 top-0 z-50 h-14 transition-all duration-300 ${
         scrolled
-          ? "border-b border-slate-200/80 bg-[#faf8ff]/90 backdrop-blur-md shadow-xs"
+          ? "shadow-xs border-b border-slate-200/80 bg-[#faf8ff]/90 backdrop-blur-md"
           : "border-b border-transparent bg-transparent backdrop-blur-[2px]"
       }`}
     >
@@ -265,17 +274,33 @@ export function Navbar() {
 
         {desktopNav}
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex shrink-0 items-center gap-2.5">
           <a
             href={siteConfig.trial.formUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeAll}
-            className="cursor-pointer inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold whitespace-nowrap px-3.5 py-2 rounded-lg shadow-xs transition-colors duration-150"
+            className="shadow-xs inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-blue-700"
           >
             <span>{siteConfig.nav.ctaButton.text}</span>
             <Lucide.ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" />
           </a>
+
+          <button
+            type="button"
+            className="flex h-10 min-h-[44px] w-10 min-w-[44px] cursor-pointer items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 active:bg-slate-200 lg:hidden"
+            onClick={() => setOpen(isMobileOpen ? -1 : -2)}
+            aria-label={
+              isMobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={isMobileOpen}
+          >
+            {isMobileOpen ? (
+              <Lucide.X className="h-5 w-5" />
+            ) : (
+              <Lucide.Menu className="h-5 w-5" />
+            )}
+          </button>
         </div>
       </div>
 
