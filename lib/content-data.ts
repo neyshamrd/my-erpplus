@@ -199,7 +199,7 @@ export const siteConfig = {
           },
           {
             title: "Tentang Perusahaan",
-            href: "/resource/tentang",
+            href: "/tentang-perusahaan",
             iconName: "Building2",
             color: "teal",
             description: "Informasi profil perusahaan, visi, dan dukungan tim.",
@@ -2246,5 +2246,154 @@ export const siteConfig = {
         module: "Inventori",
       },
     ],
+  },
+  tentangPerusahaan: {
+    badge: "TENTANG MYERP PLUS",
+    title: "Solusi ERP Berbasis Cloud yang Menciptakan Keunggulan Bisnis",
+    subtitle:
+      "Mengelola operasional perusahaan menjadi lebih mudah, cepat, dan akurat agar tim dapat fokus pada pertumbuhan bisnis.",
+    metaItems: [
+      { label: "PLATFORM", value: "Cloud & Web-Based" },
+      { label: "FOKUS UTAMA", value: "Keuangan, Stok, Pembelian, Penjualan, Produksi & Aset" },
+      { label: "PENDEKATAN", value: "Standar Industri & Kustomisasi" },
+    ],
+    navTitle: "Daftar Isi",
+    navHint: "Klik bagian untuk melompat atau gulir halaman",
+    sections: [
+      {
+        id: "tentang-kami",
+        number: "01",
+        navLabel: "Tentang MyERP Plus",
+        heading: "Tentang MyERP Plus",
+        lead: "MyERP Plus adalah sistem ERP berbasis cloud yang dirancang untuk membantu bisnis mengelola proses operasional secara terintegrasi, cepat, dan akurat.",
+        paragraphs: [
+          "Dengan fokus pada finance & accounting, warehouse & inventory, purchase management, sales & distribution management, production management, dan fixed asset, MyERP Plus menghadirkan cara kerja baru yang lebih terstruktur bagi perusahaan.",
+          "Setiap transaksi dirancang agar saling terhubung sehingga pemilik usaha dan manajemen dapat memantau kondisi operasional dan keuangan tanpa proses rekap manual yang berulang.",
+        ],
+        highlights: [
+          {
+            title: "Terintegrasi Menyeluruh",
+            description:
+              "Menghubungkan alur pengadaan, stok gudang, penjualan, produksi, aset tetap, hingga pembukuan keuangan.",
+          },
+          {
+            title: "Fokus pada Pertumbuhan",
+            description:
+              "Mengurangi pekerjaan administratif berulang agar tim dapat memprioritaskan strategi dan pengembangan usaha.",
+          },
+        ],
+      },
+      {
+        id: "visi-misi",
+        number: "02",
+        navLabel: "Visi & Misi",
+        heading: "Visi & Misi",
+        lead: "Mendorong transformasi operasional perusahaan melalui sistem informasi manajemen yang andal, mudah digunakan, dan selaras dengan kebutuhan bisnis.",
+        vision: {
+          title: "Visi",
+          description:
+            "Menjadi mitra solusi ERP berbasis cloud terpercaya yang menciptakan keunggulan kompetitif dan mendukung pertumbuhan berkelanjutan bagi perusahaan di berbagai sektor.",
+        },
+        missions: [
+          {
+            title: "Menyederhanakan Proses Bisnis",
+            description:
+              "Menyediakan sistem terpusat yang membuat pengelolaan keuangan, inventori, pembelian, penjualan, dan produksi lebih cepat serta akurat.",
+          },
+          {
+            title: "Menghadirkan Akses Informasi Real-Time",
+            description:
+              "Memastikan data operasional tersedia tepat waktu tanpa konsolidasi manual untuk mendukung pengambilan keputusan.",
+          },
+          {
+            title: "Menyesuaikan Kebutuhan Unik Perusahaan",
+            description:
+              "Mendukung kustomisasi modul dan laporan agar sistem tetap relevan dengan alur kerja spesifik setiap organisasi.",
+          },
+        ],
+      },
+      {
+        id: "keunggulan",
+        number: "03",
+        navLabel: "Keunggulan Utama",
+        heading: "Keunggulan Utama",
+        lead: "Dirancang agar responsif terhadap dinamika bisnis sekaligus ramah digunakan oleh berbagai latar belakang tim.",
+        pillars: [
+          {
+            tag: "REAL-TIME CLOUD",
+            title: "Selalu Tepat Waktu dengan Akses Berbasis Cloud",
+            description:
+              "Dalam dunia bisnis yang dinamis, keterlambatan informasi menghambat keputusan. Dengan teknologi berbasis cloud, data tersedia secara real-time tanpa proses sinkronisasi atau konsolidasi manual.",
+          },
+          {
+            tag: "INTUITIF",
+            title: "User-Friendly untuk Semua",
+            description:
+              "Tampilan data dirancang jelas dan ramah pengguna sehingga mudah dipahami serta dioperasikan, termasuk oleh anggota tim tanpa latar belakang akuntansi atau TI yang mendalam.",
+          },
+          {
+            tag: "FLEKSIBEL",
+            title: "Layanan Kustomisasi Sesuai Kebutuhan",
+            description:
+              "Setiap perusahaan memiliki alur kerja yang khas. MyERP Plus menyediakan layanan kustomisasi termasuk pembuatan modul dan laporan khusus yang selaras dengan visi bisnis Anda.",
+          },
+        ],
+      },
+      {
+        id: "cakupan-modul",
+        number: "04",
+        navLabel: "Cakupan Modul",
+        heading: "Cakupan Modul & Layanan",
+        lead: "Rangkaian modul inti dan sektoral untuk mendukung kebutuhan operasional berbagai jenis usaha.",
+        modules: [
+          "Finance & Accounting",
+          "Inventory & Warehouse",
+          "Purchase Management",
+          "Sales & Distribution Management",
+          "Production Management",
+          "Fixed Asset",
+          "Point of Sales (POS)",
+          "Klinik & Rumah Sakit",
+          "Sekolah & Perguruan Tinggi",
+        ],
+        customizationNote:
+          "Selain modul standar, tim kami siap bekerja sama untuk menyesuaikan alur transaksi, format dokumen, maupun laporan khusus sesuai kebutuhan bisnis Anda.",
+      },
+      {
+        id: "tim-kami",
+        number: "05",
+        navLabel: "Tim Kami",
+        heading: "Tim Kami",
+        lead: "Mari kenal lebih dekat dengan tim di balik pengembangan dan pendampingan MyERP Plus.",
+        members: [
+          {
+            name: "Fatkul Amri",
+            role: "Founder & CEO",
+            bio: "Menggerakkan arah visi produk dan pengembangan solusi ERP berbasis cloud untuk membantu efisiensi operasional perusahaan.",
+            avatar: "/images/team-dummy.png",
+          },
+          {
+            name: "Kundini Suparno",
+            role: "Chief Finance Officer",
+            bio: "Berpengalaman menangani pengelolaan manajemen finance, accounting, dan pajak di beberapa perusahaan.",
+            avatar: "/images/team-dummy.png",
+          },
+          {
+            name: "Rosa Kurniawan",
+            role: "Tim MyERP Plus",
+            bio: "Mendukung pengembangan solusi, koordinasi kebutuhan klien, serta kelancaran implementasi sistem.",
+            avatar: "/images/team-dummy.png",
+          },
+        ],
+      },
+    ],
+    cta: {
+      title: "Mari Berkonsultasi dengan Tim MyERP Plus",
+      description:
+        "Diskusikan alur bisnis, kebutuhan modul, atau rencana kustomisasi sistem bersama tim kami.",
+      primaryButton: "Jadwalkan Demo / Trial",
+      secondaryLabel: "Hubungi Kami",
+      secondaryHref: "/kontak",
+    },
   },
 };
