@@ -170,26 +170,19 @@ export const siteConfig = {
             description: "Kenali perusahaan yang sudah memakai MyERP Plus.",
           },
           {
-            title: "Download Aset",
-            href: "/download-aset",
+            title: "Docs",
+            href: "/dokumen",
             iconName: "Download",
             color: "emerald",
-            description: "Brosur, flowchart ERP, dan materi presentasi.",
+            description: "Video tutorial, flowchart ERP, dan materi presentasi.",
           },
           {
-            title: "Informasi & Artikel",
+            title: "Tentang Perusahaan",
             href: "/resource/informasi",
             iconName: "BookOpen",
             color: "amber",
             description: "Panduan, tips, dan kabar terbaru seputar ERP.",
           },
-          {
-            title: "Video Tutorial",
-            href: "/video-tutorial",
-            iconName: "Video",
-            color: "purple",
-            description: "Tonton demo dan tutorial penggunaan modul.",
-            },
         ],
       },
       {
@@ -244,23 +237,6 @@ export const siteConfig = {
     emptyTitle: "Pelanggan tidak ditemukan",
     emptyText: "Coba kata kunci lain atau pilih bidang industri yang berbeda.",
     resetButton: "Reset pencarian",
-  },
-    downloadAset: {
-    metaTitle: "Download Aset",
-    metaDescription:
-      "Unduh flowchart enterprise MyERP Plus untuk modul Purchasing, Production, Sales & Distribution, Inventory & Warehouse, serta Finance & Accounting.",
-    title: "Download Aset MyERP Plus",
-    description:
-      "Unduh dokumen flowchart lengkap dan pelajari alur kerja setiap modul MyERP Plus, dari pengadaan hingga pelaporan keuangan.",
-    documentCaption: "Dokumen Lengkap",
-    flowchartTitle: "Flowchart per Modul",
-    flowchartDescription:
-      "Pilih modul untuk melihat diagram alur dan penjelasan setiap tahapnya.",
-    zoomLabel: "Perbesar",
-    zoomAriaLabel: "Perbesar diagram",
-    diagramDownloadLabel: "Unduh Diagram",
-    stepsTitle: "Tahapan Alur",
-    stepsDescription: "Ringkasan setiap tahap pada diagram di atas.",
   },
   industry: {
     badge: "Spesialisasi Operasional Industri",
@@ -2179,7 +2155,28 @@ export const siteConfig = {
     trial: {
     formUrl: "https://id.nobox.ai/form/814643571307269-17",
   },
-    videoTutorial: {
+  dokumen: {
+    metaTitle: "Pelajari Sistem MyERP Plus Lebih Mudah",
+    metaDescription:
+      "Unduh flowchart enterprise MyERP Plus, pelajari tahapan alur modul, dan tonton video tutorial penggunaan sistem.",
+    title: "Pelajari Sistem MyERP Plus Lebih Mudah",
+    description:
+      "Unduh dokumen flowchart lengkap, pelajari alur kerja setiap modul MyERP Plus, dan tonton video panduan singkat.",
+    categoryTablistLabel: "Filter kategori dokumen",
+    allResourcesLabel: "Semua Resource",
+    flowchartTabLabel: "Flowchart & Dokumen",
+    videoTabLabel: "Video Tutorial",
+    documentCaption: "Dokumen Lengkap",
+    flowchartTitle: "Flowchart per Modul",
+    flowchartDescription:
+      "Pilih modul untuk melihat diagram alur dan penjelasan setiap tahapnya.",
+    zoomLabel: "Perbesar",
+    zoomAriaLabel: "Perbesar diagram",
+    diagramDownloadLabel: "Unduh Diagram",
+    stepsTitle: "Tahapan Alur",
+    stepsDescription: "Ringkasan setiap tahap pada diagram di atas.",
+  },
+  videoTutorial: {
     title: "Video Tutorial MyERP",
     description:
       "Pelajari cara menggunakan setiap modul MyERP lewat video panduan yang singkat dan mudah diikuti.",
