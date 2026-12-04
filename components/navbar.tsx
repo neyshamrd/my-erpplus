@@ -82,6 +82,10 @@ export function Navbar() {
       {siteConfig.nav.mainNav.map((item, idx) => {
         const hasDropdown = Array.isArray(item.items) && item.items.length > 0;
         const isOpen = open === idx;
+        const isTwoColumnDropdown =
+          Boolean(item.sectionTitle) || (item.items?.length ?? 0) > 3;
+        const useRowFirstGrid =
+          !item.sectionTitle && (item.items?.length ?? 0) > 3;
 
         return (
           <div
@@ -129,8 +133,8 @@ export function Navbar() {
                   className={`rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-xl shadow-slate-900/10 backdrop-blur-xl ${
                     item.sectionTitle
                       ? "w-[620px]"
-                      : item.items!.length > 3
-                      ? "w-[600px]"
+                      : isTwoColumnDropdown
+                      ? "w-[620px]"
                       : "w-[400px]"
                   }`}
                   role="menu"
@@ -146,7 +150,7 @@ export function Navbar() {
                     className={`grid gap-1 ${
                       item.sectionTitle
                         ? "grid-flow-col grid-cols-2 grid-rows-6"
-                        : item.items!.length > 3
+                        : useRowFirstGrid
                         ? "grid-cols-2"
                         : "grid-cols-1"
                     }`}

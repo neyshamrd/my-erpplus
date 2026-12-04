@@ -160,7 +160,7 @@ export const siteConfig = {
       },
       {
         title: "Resource",
-        href: "/resource",
+        href: "/dokumen",
         items: [
           {
             title: "Profil Pelanggan",
@@ -177,11 +177,32 @@ export const siteConfig = {
             description: "Video tutorial, flowchart ERP, dan materi presentasi.",
           },
           {
-            title: "Tentang Perusahaan",
-            href: "/resource/informasi",
+            title: "Panduan & Artikel",
+            href: "/resource/panduan",
             iconName: "BookOpen",
             color: "amber",
-            description: "Panduan, tips, dan kabar terbaru seputar ERP.",
+            description: "Artikel, tips operasional, dan wawasan implementasi ERP.",
+          },
+          {
+            title: "Changelog & Rilis",
+            href: "/resource/changelog",
+            iconName: "GitCommitHorizontal",
+            color: "indigo",
+            description: "Catatan pembaruan fitur dan peningkatan sistem terbaru.",
+          },
+          {
+            title: "FAQ & Pusat Bantuan",
+            href: "/resource/faq",
+            iconName: "HelpCircle",
+            color: "cyan",
+            description: "Jawaban atas pertanyaan umum seputar penggunaan sistem.",
+          },
+          {
+            title: "Tentang Perusahaan",
+            href: "/resource/tentang",
+            iconName: "Building2",
+            color: "teal",
+            description: "Informasi profil perusahaan, visi, dan dukungan tim.",
           },
         ],
       },
