@@ -723,7 +723,7 @@ export const siteConfig = {
         title: "Finansial & Akuntansi",
         description:
           "General Ledger otomatis tanpa input ganda. Penyajian laporan keuangan terpusat (Laba Rugi, Neraca, Arus Kas) secara real-time & kepatuhan regulasi pajak Indonesia.",
-        image: "/modul/finansial.jpg",
+        image: "/modul/finansial-mockup.jpg",
         imageCaption:
           "Rekonsiliasi buku besar, laporan laba rugi, dan kepatuhan perpajakan korporat dalam satu sistem.",
         integrationLabel: "Integrasi Lintas Modul:",
