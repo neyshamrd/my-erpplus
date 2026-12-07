@@ -793,13 +793,13 @@ export const siteConfig = {
           youtubeId: "fD_Q1zazW_E",
         },
       },
-      manufaktur: {
+      manufaktur: { 
         number: 2,
         eyebrow: "02 • Produksi & Manufaktur",
         title: "Manufaktur & Produksi",
         description:
           "Kelola alur produksi dari Multi-level BOM, Work in Progress (WIP) hingga Finished Goods (FG) beserta kalkulasi HPP aktual yang akurat.",
-        image: "/modul/manufaktur.jpg",
+        image: "/modul/production-mockup.png",
         imageCaption:
           "Dari perencanaan bahan baku hingga hasil produksi dengan biaya aktual yang terukur.",
         integrationLabel: "Integrasi Lintas Modul:",
@@ -872,7 +872,7 @@ export const siteConfig = {
         title: "Pembelian & Rantai Pasok",
         description:
           "Alur Purchase Request (PR), Purchase Order (PO), Goods Receipt Note (GRN), dan Purchase Invoice (PI). Terhubung langsung dengan stok persediaan dan hutang usaha (AP).",
-        image: "/modul/pembelian.jpg",
+        image: "/modul/purchasing-mockup.png",
         imageCaption:
           "Proses pengadaan terdokumentasi dari permintaan hingga pembayaran hutang.",
         integrationLabel: "Integrasi Lintas Modul:",
@@ -948,7 +948,7 @@ export const siteConfig = {
         title: "Penjualan & Distribusi",
         description:
           "Alur Sales Quotation (SQ), Sales Order (SO), Delivery Order (DO), dan Sales Invoice (SI). Terhubung langsung dengan persediaan barang dan piutang usaha (AR).",
-        image: "/modul/penjualan.jpg",
+        image: "/modul/sales-mockup.png",
         imageCaption:
           "Dari penawaran hingga penagihan, semua terhubung ke stok dan piutang secara real-time.",
         integrationLabel: "Integrasi Lintas Modul:",
@@ -1024,7 +1024,7 @@ export const siteConfig = {
         title: "Inventaris & Gudang",
         description:
           "Pelacakan stok multi-gudang, pengelolaan nomor lot/batch produksi, mutasi antar cabang/gudang, serta stock opname fisik untuk sinkronisasi fisik vs sistem.",
-        image: "/modul/inventaris.jpg",
+        image: "/modul/inventory-mockup.jpg",
         imageCaption:
           "Saldo stok akurat di setiap gudang dan cabang, diperbarui pada setiap transaksi.",
         integrationLabel: "Integrasi Lintas Modul:",
@@ -1101,7 +1101,7 @@ export const siteConfig = {
         title: "Manajemen Aset Tetap",
         description:
           "Kelola register mesin, kendaraan, dan bangunan dengan jadwal depresiasi otomatis serta pemeliharaan berkala untuk menjaga valuasi aset.",
-        image: "/modul/aset.jpg",
+        image: "/modul/aset-mockup.jpg",
         imageCaption:
           "Seluruh aset perusahaan tercatat, tersusutkan otomatis, dan terpantau nilainya.",
         integrationLabel: "Integrasi Lintas Modul:",
