@@ -10,10 +10,12 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-        <Navbar />
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
+      <Navbar />
+      <div className="flex-1">
         <DokumenPage />
-        <Footer />
-    </>
+      </div>
+      <Footer />
+    </div>
   );
 }

@@ -11,10 +11,12 @@ export const metadata: Metadata = {
 
 export default function PelangganPage() {
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
       <Navbar />
-      <PelangganList />
+      <div className="flex-1">
+        <PelangganList />
+      </div>
       <Footer />
-    </>
+    </div>
   );
 }
