@@ -198,8 +198,8 @@ export const siteConfig = {
             description: "Jawaban atas pertanyaan umum seputar penggunaan sistem.",
           },
           {
-            title: "Tentang Perusahaan",
-            href: "/tentang-perusahaan",
+            title: "Tentang MyERP Plus",
+            href: "/tentang-myerpplus",
             iconName: "Building2",
             color: "teal",
             description: "Informasi profil perusahaan, visi, dan dukungan tim.",
