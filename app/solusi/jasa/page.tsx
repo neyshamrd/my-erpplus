@@ -10,7 +10,7 @@ const detail = siteConfig.solusiDetail.items.jasa;
 
 export const metadata: Metadata = {
   // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-  title: { absolute: `${detail.title} | MyERP Plus` },
+  title: { absolute: `${detail.title} - MyERP Plus` },
   description: detail.description,
 };
 

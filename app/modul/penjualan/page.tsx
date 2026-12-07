@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/content-data";
 const detail = siteConfig.modulDetail.items.penjualan;
 
 export const metadata: Metadata = {
-  title: `${detail.title} | MyERP Plus`,
+  title: `${detail.title} - MyERP Plus`,
   description: detail.description,
 };
 

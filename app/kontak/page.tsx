@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/content-data";
 
 export const metadata: Metadata = {
   // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-  title: { absolute: "Hubungi Kami & Kunjungi Kantor | MyERP Plus" },
+  title: { absolute: "Hubungi Kami & Kunjungi Kantor" },
   description: siteConfig.kontak.subtitle,
 };
 

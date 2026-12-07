@@ -7,7 +7,7 @@ import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
 export const metadata: Metadata = {
   // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-  title: { absolute: "Kalkulator Lisensi & Harga | MyERP Plus" },
+  title: { absolute: "Lisensi & Harga" },
   description:
     "Hitung estimasi biaya lisensi ERP MyERP Plus: pilih edisi paket, siklus berlangganan, serta tambahan pengguna, gudang, dan ekstensi modul.",
 };

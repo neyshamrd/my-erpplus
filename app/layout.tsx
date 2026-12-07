@@ -19,14 +19,14 @@ const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-const siteTitle = "MyERP Plus | Kendali Operasional Bisnis di Satu Layar ERP";
+const siteTitle = "MyERP Plus - Kendali Operasional Bisnis di Satu Layar ERP";
 const siteDescription =
   "Solusi ERP cloud untuk bisnis, manufaktur, dan distributor di Indonesia.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MyERP Plus - Beranda",
+    default: "MyERP Plus - Kendali Operasional Bisnis di Satu Layar ERP",
     template: "%s - MyERP Plus",
   },
   description: siteDescription,

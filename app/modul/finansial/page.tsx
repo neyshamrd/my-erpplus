@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
 export const metadata: Metadata = {
-  title: "Finansial & Akuntansi | MyERP Plus",
+  title: "Finansial & Akuntansi - MyERP Plus",
   description:
     "General Ledger otomatis, laporan keuangan real-time, dan kepatuhan pajak Indonesia dalam satu modul MyERP Plus.",
 };

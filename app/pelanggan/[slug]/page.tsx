@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: {
-      absolute: `${item.companyName} (${item.industry}) | Pelanggan MyERP Plus`,
+      absolute: `${item.companyName} (${item.industry}) - MyERP Plus`,
     },
     description: item.summary,
   };

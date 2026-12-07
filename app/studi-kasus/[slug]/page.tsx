@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-    title: { absolute: `${detail.sectorName} | MyERP Plus` },
+    title: { absolute: `${detail.sectorName} - MyERP Plus` },
     description: detail.description,
   };
 }
