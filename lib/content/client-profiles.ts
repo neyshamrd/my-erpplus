@@ -625,5 +625,475 @@ export const clientProfiles = {
         },
       ],
     },
+    "kap-hari-purnomo-jaswadi": {
+      slug: "kap-hari-purnomo-jaswadi",
+      companyName: "KAP Hari Purnomo & Jaswadi",
+      shortName: "KAP HJA Malang",
+      industry: "Jasa Audit, Asurans & Konsultansi Akuntansi",
+      location:
+        "Perum Griya Shanta H-416, Kota Malang 65142, Jawa Timur, Indonesia.",
+      logoSrc: "/logos/kap_hja.jpg",
+      headline:
+        "KAP Hari Purnomo & Jaswadi Menyelaraskan Pencatatan Akuntansi & Pelaporan Keuangan dengan MyERP Plus",
+      summary:
+        "Profil kantor akuntan publik dan pemanfaatan MyERP Plus untuk mendukung pengelolaan administrasi, pencatatan akuntansi, serta pelaporan keuangan yang terstruktur dan akurat.",
+      highlights: [
+        { value: "Terstruktur", label: "Pencatatan Akuntansi & Pelaporan" },
+        { value: "Real-Time", label: "Akses Data & Rekap Keuangan" },
+      ],
+      aboutCompany: [
+        "KAP Hari Purnomo & Jaswadi (dikenal sebagai KAP HJA Malang) merupakan persekutuan perdata kantor akuntan publik yang berlokasi di Kota Malang, Jawa Timur, dengan layanan asurans audit dan reviu, jasa terkait, serta jasa konsultansi di bidang akuntansi, perpajakan, sistem informasi akuntansi, dan pelatihan.",
+        "Dengan dukungan MyERP Plus, pengelolaan data keuangan dan administrasi operasional dapat dipantau secara terpusat sehingga mendukung ketertiban dokumentasi serta ketepatan pelaporan.",
+      ],
+      usedModules: [
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok barang serta mutasi persediaan secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan barang/jasa, penerimaan, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur transaksi penjualan, penagihan, dan pemantauan piutang.",
+          href: "/modul/penjualan",
+        },
+      ],
+    },
+    "pt-gloper-prima-mandiri": {
+      slug: "pt-gloper-prima-mandiri",
+      companyName: "PT. Gloper Prima Mandiri",
+      shortName: "Gloper Prima Mandiri",
+      industry: "Distributor Alat Kesehatan & Laboratorium",
+      location:
+        "Jl. Purnama Agung VII No. A32, Parit Tokaya, Pontianak Selatan, Kalimantan Barat (jaringan operasional di Pontianak, Banjarmasin, Samarinda, dan Makassar).",
+      logoSrc: "/logos/gloper_prima_mandiri.jpg",
+      headline:
+        "PT. Gloper Prima Mandiri Menyatukan Stok Alat Kesehatan, Distribusi & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung distribusi alat kesehatan, alat laboratorium, serta perlengkapan medis antar cabang secara terpusat.",
+      highlights: [
+        { value: "Multi-Kota", label: "Pontianak, Banjarmasin, Samarinda & Makassar" },
+        { value: "Terintegrasi", label: "Stok Medis, Distribusi & Keuangan" },
+      ],
+      aboutCompany: [
+        "PT. Gloper Prima Mandiri merupakan distributor alat kesehatan, alat laboratorium, dan perlengkapan medis untuk kebutuhan pribadi maupun rumah sakit yang beroperasi di sejumlah kota di Indonesia, termasuk Pontianak, Banjarmasin, Samarinda, dan Makassar.",
+        "Melalui MyERP Plus, pengelolaan stok alat kesehatan serta laboratorium, alur distribusi antar cabang, hingga pencatatan keuangan dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok alat kesehatan, alat laboratorium, dan perlengkapan medis serta mutasi antar cabang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur pesanan penjualan, pengiriman ke pelanggan maupun rumah sakit, penagihan, dan piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan suplai medis dan laboratorium, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-high-ace-industries": {
+      slug: "pt-high-ace-industries",
+      companyName: "PT. High Ace Industries",
+      shortName: "High Ace Industries",
+      industry: "Manufaktur Peralatan Dapur & Rumah Tangga",
+      location:
+        "Kawasan Industri Newton Techno Park, Jl. Jati 5 Blok J4 No. 1A, Serang, Cikarang Barat, Kabupaten Bekasi, Jawa Barat 17550.",
+      logoSrc: "/logos/high_ace.png",
+      headline:
+        "PT. High Ace Industries Mengintegrasikan Produksi, Persediaan & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur peralatan dapur, rumah tangga, serta komponen regulator LPG, pengendalian persediaan, dan pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Bahan Baku & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. High Ace Industries beroperasi sejak 2015 di bidang manufaktur peralatan dapur dan rumah tangga—termasuk produksi regulator tabung LPG tekanan rendah dan tekanan tinggi—yang berlokasi di Kawasan Industri Newton Techno Park, Cikarang Barat, Kabupaten Bekasi.",
+        "Melalui MyERP Plus, alur pengadaan material, pengelolaan stok komponen dan barang jadi, distribusi penjualan, hingga pencatatan akuntansi dikelola secara terpusat agar proses operasional pabrik lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku, komponen produksi, barang jadi, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan, pengiriman produk, penagihan, dan kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan material dan komponen pabrik, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-nusantara-andalan-indo-kencana": {
+      slug: "pt-nusantara-andalan-indo-kencana",
+      companyName: "PT. Nusantara Andalan Indo Kencana",
+      shortName: "Nusantara Andalan Indo Kencana",
+      industry: "Manufaktur Komponen & Suku Cadang Alat Berat",
+      location:
+        "Jl. Industri Raya II Blok E2, Pasir Jaya, Kec. Jatiuwung, Kota Tangerang, Banten 15135.",
+      logoSrc: "/logos/nusantara_andalan_indo.jpg",
+      headline:
+        "PT. Nusantara Andalan Indo Kencana Mengintegrasikan Produksi Suku Cadang Alat Berat, Stok & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur komponen dan suku cadang alat berat, pengelolaan material besi baja, pengendalian persediaan, dan pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Material Baja & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. Nusantara Andalan Indo Kencana bergerak di bidang manufaktur besi baja dengan spesialisasi produksi komponen serta suku cadang alat berat—termasuk bucket excavator, bulldozer, dan wheel loader dari bahan baku as baja dan pelat besi—yang berlokasi di Jatiuwung, Kota Tangerang.",
+        "Melalui MyERP Plus, alur pengadaan bahan baku baja, pengelolaan persediaan komponen dan barang jadi, transaksi penjualan serta distribusi, hingga pencatatan akuntansi dikelola secara terpusat agar operasional pabrik lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku as baja, pelat besi, suku cadang, barang jadi, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan, pengiriman produk ke pelanggan, penagihan, dan kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan material besi baja dan komponen produksi, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-ono-kreasi-gasindo": {
+      slug: "pt-ono-kreasi-gasindo",
+      companyName: "PT. Ono Kreasi Gasindo",
+      shortName: "Ono Kreasi Gasindo",
+      industry: "Distribusi & Peralatan Sistem Gas Industri",
+      location:
+        "Jl. Raya Narogong KM. 12,5 Pangkalan IV, Cikiwul, Bantargebang, Kota Bekasi, Jawa Barat 17152.",
+      logoSrc: "/logos/ono_kreasi_gasindo.jpg",
+      headline:
+        "PT. Ono Kreasi Gasindo Menyatukan Stok Tabung & Peralatan Gas, Penjualan & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional distribusi gas industri, peralatan instalasi dan suku cadang sistem gas, pengendalian persediaan, serta pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Stok, Distribusi & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Tabung Gas & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. Ono Kreasi Gasindo bergerak di bidang penyediaan gas industri serta peralatan dan komponen pendukung sistem instalasi gas—termasuk regulator, valve, perlengkapan pengelasan, dan tabung gas—yang berlokasi di kawasan Bantargebang, Kota Bekasi.",
+        "Melalui MyERP Plus, pengelolaan stok unit tabung dan peralatan gas, alur pengadaan barang, transaksi penjualan serta pengiriman ke pelanggan industri, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok tabung gas, peralatan instalasi, suku cadang, serta mutasi keluar-masuk gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan, jadwal pengiriman ke pelanggan industri, penagihan, dan kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan pasokan gas, tabung, dan komponen peralatan, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-ono-teknologi-indonesia": {
+      slug: "pt-ono-teknologi-indonesia",
+      companyName: "PT. Ono Teknologi Indonesia",
+      shortName: "Ono Teknologi Indonesia",
+      industry: "Solusi IT, Perangkat Digital & Layanan Multimedia",
+      location:
+        "Jl. Sei Kecil RT 10 RW 03, Simpang Empat, Batulicin, Tanah Bumbu, Kalimantan Selatan.",
+      logoSrc: "/logos/ono-tech.jpg",
+      headline:
+        "PT. Ono Teknologi Indonesia Menyatukan Stok Perangkat IT, Layanan Jasa & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung penjualan perangkat IT dan digital, layanan servis, jaringan, software, periklanan multimedia, pengendalian persediaan, serta pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Stok, Penjualan & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Perangkat IT & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. Ono Teknologi Indonesia beroperasi sejak 2021 di bidang penyediaan solusi IT, perlengkapan digital, serta layanan periklanan dan multimedia—meliputi penjualan dan servis perangkat komputer, instalasi jaringan dan CCTV, pengembangan software, hingga percetakan digital—yang berlokasi di Batulicin, Tanah Bumbu, Kalimantan Selatan.",
+        "Melalui MyERP Plus, pengelolaan persediaan perangkat dan aksesori IT, transaksi penjualan produk maupun layanan jasa, pengadaan barang, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok perangkat komputer, printer, tinta, aksesori digital, serta mutasi barang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan produk maupun proyek layanan IT, pengiriman, penagihan, dan piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan unit perangkat IT, suku cadang, dan perlengkapan multimedia, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-o-well-indonesia": {
+      slug: "pt-o-well-indonesia",
+      companyName: "PT. O Well Indonesia",
+      shortName: "O Well Indonesia",
+      industry: "Perdagangan Cat, Bahan Kimia, Peralatan Pengecatan & LED",
+      location:
+        "Japanese SME'S Center, Jl. Kenari Raya Blok G6-01 Kav. 17A, Delta Silicon VI, Kel. Jayamukti, Kec. Cikarang Pusat, Kabupaten Bekasi, Jawa Barat 17530.",
+      logoSrc: "/logos/owell.png",
+      headline:
+        "PT. O Well Indonesia Menyatukan Stok Cat, Bahan Kimia, Penjualan & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional perdagangan produk cat, bahan kimia, peralatan pengecatan, dan lampu LED, pengendalian persediaan, serta pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Stok, Penjualan & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Persediaan & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. O Well Indonesia beroperasi sejak 8 Oktober 2012 di bidang perdagangan produk cat, bahan kimia, peralatan pengecatan, dan lampu LED yang berkantor di kawasan Delta Silicon VI, Cikarang Pusat, Kabupaten Bekasi.",
+        "Melalui MyERP Plus, pengelolaan persediaan berbagai varian cat, bahan kimia, serta peralatan pendukung, transaksi penjualan dan distribusi, pengadaan barang, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok produk cat, bahan kimia, peralatan pengecatan, lampu LED, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan, pengiriman barang ke pelanggan, penagihan, dan kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan produk cat, bahan kimia, dan perlengkapan industri, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-supa-surya-niaga": {
+      slug: "pt-supa-surya-niaga",
+      companyName: "PT. Supa Surya Niaga",
+      shortName: "Supa Surya Niaga",
+      industry: "Manufaktur & Pemasok Bahan Pangan Rempah",
+      location:
+        "Pergudangan Sinar Gedangan Blok C8–C9, Kec. Gedangan, Kabupaten Sidoarjo, Jawa Timur 61254.",
+      logoSrc: "/logos/supa_surya.jpg",
+      headline:
+        "PT. Supa Surya Niaga Mengintegrasikan Pengolahan Rempah, Persediaan & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional pengolahan dan pemasokan B2B rempah-rempah serta kacang mente, pengendalian stok bahan baku hingga barang jadi, dan pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Rempah & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. Supa Surya Niaga beroperasi sejak 1999 sebagai produsen dan pemasok bahan pangan B2B bersertifikat FSSC 22000 yang berfokus pada pengolahan, pembersihan, pengeringan, penggilingan, dan pengemasan rempah-rempah serta kacang mente—seperti kayu manis, pala, jahe, cengkeh, dan lada—yang berlokasi di Gedangan, Sidoarjo, Jawa Timur.",
+        "Melalui MyERP Plus, pengelolaan stok hasil bumi dan barang jadi, pemenuhan pesanan B2B untuk industri makanan maupun ekspor, pengadaan bahan baku, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku rempah dan kacang mente, produk olahan setengah jadi maupun jadi, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran B2B, pesanan penjualan partai besar maupun ekspor, pengiriman, penagihan, dan kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan bahan baku rempah, kacang mente, dan kemasan, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pr-ud-putra-bintang-timur": {
+      slug: "pr-ud-putra-bintang-timur",
+      companyName: "PR. UD. Putra Bintang Timur",
+      shortName: "PR UD Putra Bintang Timur",
+      industry: "Manufaktur Hasil Tembakau (Rokok)",
+      location:
+        "Jl. Raya Krebet Senggrong, Kec. Bululawang, Kabupaten Malang, Jawa Timur 65171.",
+      logoSrc: "/logos/putra_bintang_timur.png",
+      headline:
+        "PR. UD. Putra Bintang Timur Mengintegrasikan Produksi Rokok, Stok Tembakau & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional pabrik rokok, pengendalian persediaan tembakau, cengkeh, dan bahan pembantu, distribusi penjualan, serta pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Bahan Baku & Jurnal" },
+      ],
+      aboutCompany: [
+        "PR. UD. Putra Bintang Timur merupakan perusahaan manufaktur pengolahan hasil tembakau (pabrik rokok) yang memproduksi produk sigaret kretek dan berlokasi di kawasan Bululawang, Kabupaten Malang, Jawa Timur.",
+        "Melalui MyERP Plus, alur pengadaan bahan baku tembakau, cengkeh, dan kemasan, pengelolaan persediaan barang jadi, distribusi penjualan, hingga pencatatan akuntansi dikelola secara terpusat agar operasional pabrik lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku tembakau, cengkeh, saus, kemasan, barang jadi, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur pesanan penjualan, pengiriman produk ke distributor dan agen, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan tembakau, cengkeh, dan material produksi lainnya, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-putra-cananda-mandiri": {
+      slug: "pt-putra-cananda-mandiri",
+      companyName: "PT. Putra Cananda Mandiri",
+      shortName: "Putra Cananda Mandiri",
+      industry: "Manufaktur & Distributor Produk Plastik Industri",
+      location:
+        "Kawasan Industri Jakarta & Tangerang, Banten.",
+      logoSrc: "/logos/putra_cananda_mandiri.jpg",
+      headline:
+        "PT. Putra Cananda Mandiri Mengintegrasikan Produksi & Distribusi Produk Plastik, Stok & Keuangan dengan MyERP Plus",
+      summary:
+        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur dan distribusi grosir produk plastik—seperti terpal, karung, waring, dan tali rafia—pengendalian persediaan, serta pelaporan keuangan.",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Produk Plastik & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. Putra Cananda Mandiri beroperasi sejak 2018 sebagai produsen sekaligus distributor produk berbahan dasar plastik (juga dikenal dengan merek Indopesona) yang memproduksi serta memasarkan terpal plastik, karung plastik, waring, tali rafia, dan perlengkapan plastik industri secara grosir di wilayah Jakarta dan Tangerang, Banten.",
+        "Melalui MyERP Plus, alur pengadaan bahan baku plastik, pengelolaan stok barang jadi di gudang, transaksi penjualan grosir dan distribusi, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku plastik, terpal, karung, waring, tali rafia, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan grosir, pengiriman produk ke mitra dan pelanggan, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan bahan baku plastik dan perlengkapan pendukung, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
   },
 };

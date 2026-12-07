@@ -109,7 +109,7 @@ export const trustClients = [
     description: 
     "Perusahaan distribusi dan perdagangan yang berpusat di Denpasar, Bali, dengan fokus utama pada penyediaan alat kesehatan,",
   },
-    {
+  {
     id: "bpl",
     slug: "pt-bumi-perkasa-lancar",
     name: "PT Bumi Perkasa Lancar",
@@ -120,7 +120,7 @@ export const trustClients = [
     description: 
     "Perusahaan manufaktur dan perakitan sepeda yang berbasis di Semarang, Jawa Tengah, yang dikenal dengan merek sepeda TREX",
   },
-    {
+  {
     id: "cmp",
     slug: "pt-cahaya-mitra-perkasa",
     name: "PT Cahaya Mitra Perkasa",
@@ -131,7 +131,7 @@ export const trustClients = [
     description: 
     "Perusahaan kontraktor dan jasa konstruksi dengan kebutuhan ketertelusuran barang, ketepatan pengiriman, dan pelaporan administrasi yang rapi.",
   },
-    {
+  {
     id: "enshu",
     slug: "pt-enshu-indonesia",
     name: "PT Enshu Indonesia",
@@ -141,5 +141,115 @@ export const trustClients = [
     location: "Kabupaten Bekasi, Jawa Barat",
     description: 
     "Perusahaan yang bergerak di bidang penjualan dan layanan purna jual (sales & service) mesin perkakas industri serta suku cadangnya dengan kebutuhan ketertelusuran barang, ketepatan pengiriman, dan pelaporan administrasi yang rapi.",
+  },
+  {
+    id: "kap_hja",
+    slug: "kap-hari-purnomo-jaswadi",
+    name: "KAP Hari Purnomo dan Jaswadi",
+    industry: "Akuntan Publik",
+    caseStudySlugs: ["jasa"],
+    logoSrc: "/logos/kap_hja.jpg",
+    location: "Perum Griya Shanta H-416, Kota Malang",
+    description:
+    "KAP Hari Purnomo & Jaswadi (dikenal sebagai KAP HJA Malang) merupakan persekutuan perdata kantor akuntan publik yang berlokasi di Kota Malang, Jawa Timur, dengan layanan asurans audit dan reviu, jasa terkait, serta jasa konsultansi di bidang akuntansi, perpajakan, sistem informasi akuntansi, dan pelatihan.",
+  },
+  {
+    id: "gloper",
+    slug: "pt-gloper-prima-mandiri",
+    name: "PT Gloper Prima Mandiri",
+    industry: "Distributor Alat Kesehatan",
+    casStudySlugs: ["general-dist", "alkes"],
+    logoSrc: "/logos/gloper_prima_mandiri.jpg",
+    location: "Parit Tokaya, Kalimantan Barat",
+    description:
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung distribusi alat kesehatan, alat laboratorium, serta perlengkapan medis antar cabang secara terpusat.",
+  },
+  {
+    id: "high_ace",
+    slug: "pt-high-ace-industries",
+    name: "PT High Ace Industries",
+    industry: "Manufaktur",
+    caseStudySlugs: ["logam", "mesin" ],
+    logoSrc: "/logos/high_ace.png",
+    location: "Serang, Jawa Barat",
+    description: 
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur peralatan dapur, rumah tangga, serta komponen regulator LPG, pengendalian persediaan, dan pelaporan keuangan.",
+  },
+  {
+    id: "nusantara",
+    slug: "pt-nusantara-andalan-indo-kencana",
+    name: "PT Nusantara Andalan Indo Kencana",
+    industry: "Manufaktur Besi",
+    caseStudySlugs: ["logam", "mesin"],
+    logoSrc: "/logos/nusantara_andalan_indo.jpg",
+    location: "Jatiuwung, Tangerang",
+    description: 
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur komponen dan suku cadang alat berat, pengelolaan material besi baja, pengendalian persediaan, dan pelaporan keuangan.",
+  },
+  {
+    id: "ono_gasindo",
+    slug: "pt-ono-kreasi-gasindo",
+    name: "PT Ono Kreasi Gasindo",
+    industry: "Manufaktur",
+    caseStudySlugs: ["mesin", "jasa"],
+    logoSrc: "/logos/ono_kreasi_gasindo.jpg",
+    location: "Bantargebang, Bekasi",
+    description:
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional distribusi gas industri, peralatan instalasi dan suku cadang sistem gas, pengendalian persediaan, serta pelaporan keuangan.",
+  },
+  {
+    id: "ono_teknologi",
+    slug: "pt-ono-teknologi-indonesia",
+    name: "PT Ono Teknologi Indonesia",
+    industry: "Jasa & Perdagangan IT",
+    caseStudySlugs: ["general-dist", "jasa"],
+    logoSrc: "/logos/ono-tech.jpg",
+    location: "Batulicin, Tanah Bumbu",
+    description:
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung penjualan perangkat IT dan digital, layanan servis, jaringan, software, periklanan multimedia, pengendalian persediaan, serta pelaporan keuangan.",
+  },
+  {
+    id: "o_well_indonesia",
+    slug: "pt-o-well-indonesia",
+    name: "PT O Well Indonesia",
+    industry: "Perdagangan & Distribusi",
+    caseStudySlugs: ["general-dist", "bangunan"],
+    logoSrc: "/logos/owell.png",
+    location: "Cikarang Pusat, Bekasi",
+    description:
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional perdagangan produk cat, bahan kimia, peralatan pengecatan, dan lampu LED, pengendalian persediaan, serta pelaporan keuangan.",
+  },
+  {
+    id: "supa_surya_niaga",
+    slug: "pt-supa-surya-niaga",
+    name: "PT Supa Surya Niaga",
+    industry: "Manufaktur",
+    caseStudySlugs: ["rempah"],
+    logoSrc: "/logos/supa_surya.jpg",
+    location: "Gedangan, Sidoarjo",
+    description:
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional pengolahan dan pemasokan B2B rempah-rempah serta kacang mente, pengendalian stok bahan baku hingga barang jadi, dan pelaporan keuangan.",
+  },
+  {
+    id: "putra_bintang_timur",
+    slug: "pr-ud-putra-bintang-timur",
+    name: "PR UD Putra Bintang Timur",
+    industry: "Manufaktur",
+    caseStudySlugs: ["tembakau"],
+    logoSrc: "/logos/putra_bintang_timur.png",
+    location: "Bululawang, Malang",
+    description:
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional pabrik rokok, pengendalian persediaan tembakau, cengkeh, dan bahan pembantu, distribusi penjualan, serta pelaporan keuangan.",
+  },
+  {
+    id: "putra_cananda_mandiri",
+    slug: "pt-putra-cananda-mandiri",
+    name: "PT Putra Cananda Mandiri",
+    industry: "Manufaktur",
+    caseStudySlugs: ["plastik", "general-dist"],
+    logoSrc: "/logos/putra_cananda_mandiri.jpg",
+    location: "Jakarta & Tangerang, Banten",
+    description:
+    "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur dan distribusi grosir produk plastik—seperti terpal, karung, waring, dan tali rafia—pengendalian persediaan, serta pelaporan keuangan.",
   },
 ];
