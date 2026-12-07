@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { FileText, ShieldCheck, SlidersVertical, UserCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
@@ -21,6 +23,7 @@ const accentMap: Record<string, string> = {
 
 export function WorkflowIntegritas() {
   const data = siteConfig.workflow;
+  const [activeId, setActiveId] = useState<string | number | null>(null);
 
   return (
     <section
@@ -41,26 +44,41 @@ export function WorkflowIntegritas() {
           </p>
         </div>
 
-        {/* Grid 4 pilar (statis, tanpa hover) */}
+        {/* Grid 4 pilar */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {data.items.map((item, index) => {
             const Icon = iconMap[item.id] ?? ShieldCheck;
             const iconBg = accentMap[item.accent] ?? accentMap.blue;
+            const isSelected = activeId === item.id;
 
             return (
               <div
                 key={item.id}
                 data-reveal
                 data-reveal-delay={index > 0 ? Math.min(index, 5) : undefined}
-                className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6"
+                onClick={() =>
+                  setActiveId((prev) => (prev === item.id ? null : item.id))
+                }
+                className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 ${
+                  isSelected
+                    ? "-translate-y-1 border-blue-300 shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)]"
+                    : "border-slate-200 shadow-[0_4px_20px_rgba(15,23,42,0.05)]"
+                }`}
               >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none ${
+                    isSelected ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+
                 <span
                   className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl text-white ${iconBg}`}
                 >
                   <Icon className="h-5 w-5" />
                 </span>
 
-                <h3 className="mb-3 text-base font-bold leading-snug tracking-tight text-slate-900 sm:text-[17px]">
+                <h3 className="mb-3 text-base font-bold leading-snug tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-blue-700 sm:text-[17px]">
                   {item.title}
                 </h3>
 
