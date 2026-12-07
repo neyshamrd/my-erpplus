@@ -1,5 +1,6 @@
 import { clientProfiles } from "./content/client-profiles";
 import { trustClients } from "./content/trust-clients";
+import { faq } from "./content/faq";
 
 export const siteConfig = {
   nav: {
@@ -192,7 +193,7 @@ export const siteConfig = {
           },
           {
             title: "FAQ & Pusat Bantuan",
-            href: "/resource/faq",
+            href: "/faq",
             iconName: "HelpCircle",
             color: "cyan",
             description: "Jawaban atas pertanyaan umum seputar penggunaan sistem.",
@@ -2396,4 +2397,5 @@ export const siteConfig = {
       secondaryHref: "/kontak",
     },
   },
+faq,
 };
