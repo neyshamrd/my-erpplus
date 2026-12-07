@@ -25,7 +25,7 @@ const faqJsonLd = {
 
 export default function Faq() {
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -33,8 +33,10 @@ export default function Faq() {
         }}
       />
       <Navbar />
-      <FaqPage />
+      <div className="flex-1">
+        <FaqPage />
+      </div>
       <Footer />
-    </>
+    </div>
   );
 }
