@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MyErpLogo } from "./myerp-logo";
 import { siteConfig } from "@/lib/content-data";
 import * as Lucide from "lucide-react";
@@ -44,7 +45,16 @@ const Icon = ({ name, className }: { name: string; className?: string }) => {
   );
 };
 
+const normalizePath = (href?: string) => {
+  if (!href) return "";
+  const clean = href.split("#")[0].split("?")[0];
+  if (!clean) return "";
+  return clean === "/" ? "/" : clean.replace(/\/+$/, "");
+};
+
 export function Navbar() {
+  const pathname = normalizePath(usePathname());
+
   // -1 = semua tertutup, >=0 = dropdown desktop terbuka, -2 = menu mobile terbuka
   const [open, setOpen] = useState<number>(-1);
   const [scrolled, setScrolled] = useState<boolean>(false);
@@ -62,6 +72,14 @@ export function Navbar() {
   const closeAll = () => setOpen(-1);
   const isMobileOpen = open === -2;
 
+  // Jangan nyalakan indikator aktif pada landing page ("/")
+  const isRouteActive = (href?: string) => {
+    if (!pathname || pathname === "/") return false;
+    const target = normalizePath(href);
+    if (!target || target === "/") return false;
+    return pathname === target || pathname.startsWith(`${target}/`);
+  };
+
   // Logo SVG minimalis
   const BrandLogo = (
     <Link
@@ -77,11 +95,14 @@ export function Navbar() {
   const desktopNav = (
     <nav
       aria-label="Main navigation"
-      className="hidden h-full items-center gap-5 text-[13px] font-semibold text-slate-600 lg:flex xl:gap-6"
+      className="hidden h-full items-center gap-5 text-[13px] font-bold text-slate-700 lg:flex xl:gap-6"
     >
       {siteConfig.nav.mainNav.map((item, idx) => {
         const hasDropdown = Array.isArray(item.items) && item.items.length > 0;
         const isOpen = open === idx;
+        const hasActiveChild =
+          hasDropdown && item.items!.some((sub) => isRouteActive(sub.href));
+        const isItemActive = isRouteActive(item.href) || hasActiveChild;
         const isTwoColumnDropdown =
           Boolean(item.sectionTitle) || (item.items?.length ?? 0) > 3;
         const useRowFirstGrid =
@@ -98,25 +119,36 @@ export function Navbar() {
               <Link
                 href={item.href || "#"}
                 onClick={closeAll}
-                className={`flex items-center gap-1 whitespace-nowrap rounded-lg py-1.5 transition-colors duration-150 ${
-                  isOpen
-                    ? "text-slate-900"
-                    : "text-slate-600 hover:text-slate-900"
+                aria-current={isRouteActive(item.href) ? "page" : undefined}
+                className={`flex h-full items-center gap-1 whitespace-nowrap px-0.5 transition-colors duration-150 ${
+                  isItemActive
+                    ? "font-extrabold text-blue-600"
+                    : isOpen
+                    ? "text-blue-600"
+                    : "text-slate-700 hover:text-blue-600"
                 }`}
               >
                 <span>{item.title}</span>
                 <Lucide.ChevronDown
-                  className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-200 ${
-                    isOpen ? "rotate-180 text-slate-700" : ""
-                  }`}
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    isItemActive || isOpen
+                      ? "text-blue-600"
+                      : "text-slate-400"
+                  } ${isOpen ? "rotate-180" : ""}`}
                 />
               </Link>
             ) : (
               <Link
                 href={item.href || "#"}
-                className="flex items-center whitespace-nowrap rounded-lg py-1.5 text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                onClick={closeAll}
+                aria-current={isItemActive ? "page" : undefined}
+                className={`flex h-full items-center whitespace-nowrap px-0.5 transition-colors duration-150 ${
+                  isItemActive
+                    ? "font-extrabold text-blue-600"
+                    : "text-slate-700 hover:text-blue-600"
+                }`}
               >
-                {item.title}
+                <span>{item.title}</span>
               </Link>
             )}
 
@@ -141,7 +173,7 @@ export function Navbar() {
                   aria-label={item.title}
                 >
                   {item.sectionTitle && (
-                    <div className="mb-2 px-2.5 text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+                    <div className="mb-2 px-2.5 text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
                       {item.sectionTitle}
                     </div>
                   )}
@@ -159,13 +191,19 @@ export function Navbar() {
                       const iconColor = getIconColorClass(sub.color);
                       const hasDescription =
                         "description" in sub && Boolean(sub.description);
+                      const isSubActive = isRouteActive(sub.href);
 
                       return (
                         <Link
                           key={sub.title}
                           href={sub.href}
                           onClick={closeAll}
-                          className={`group flex gap-3.5 rounded-xl transition-colors duration-150 hover:bg-slate-50/90 ${
+                          aria-current={isSubActive ? "page" : undefined}
+                          className={`group flex gap-3.5 rounded-xl transition-colors duration-150 ${
+                            isSubActive
+                              ? "bg-blue-50/60"
+                              : "hover:bg-blue-50/50"
+                          } ${
                             hasDescription
                               ? "items-start px-3 py-2.5"
                               : "items-center px-3 py-2"
@@ -174,18 +212,30 @@ export function Navbar() {
                           {/* Warna hanya pada icon, tanpa latar belakang */}
                           <Icon
                             name={sub.iconName}
-                            className={`h-4 w-4 shrink-0 stroke-[1.9] transition-transform duration-150 group-hover:scale-105 ${iconColor} ${
-                              hasDescription ? "mt-0.5" : ""
-                            }`}
+                            className={`h-4 w-4 shrink-0 stroke-[2.1] transition-transform duration-150 group-hover:scale-105 ${
+                              isSubActive ? "text-blue-600" : iconColor
+                            } ${hasDescription ? "mt-0.5" : ""}`}
                           />
 
                           {/* Judul dan deskripsi */}
                           <div className="flex min-w-0 flex-1 flex-col">
-                            <span className="text-[12.5px] font-semibold leading-snug text-slate-800 transition-colors group-hover:text-blue-600">
+                            <span
+                              className={`text-[12.5px] font-bold leading-snug transition-colors ${
+                                isSubActive
+                                  ? "font-extrabold text-blue-600"
+                                  : "text-slate-800 group-hover:text-blue-600"
+                              }`}
+                            >
                               {sub.title}
                             </span>
                             {hasDescription && (
-                              <span className="mt-0.5 text-[11px] leading-relaxed text-slate-500">
+                              <span
+                                className={`mt-0.5 text-[11px] font-medium leading-relaxed ${
+                                  isSubActive
+                                    ? "text-blue-700/80"
+                                    : "text-slate-500"
+                                }`}
+                              >
                                 {sub.description as string}
                               </span>
                             )}
@@ -215,6 +265,7 @@ export function Navbar() {
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
         {siteConfig.nav.mainNav.map((item) => {
           const hasDropdown = Array.isArray(item.items) && item.items.length > 0;
+          const isItemActive = isRouteActive(item.href);
 
           if (!hasDropdown) {
             return (
@@ -225,7 +276,12 @@ export function Navbar() {
                 <Link
                   href={item.href || "#"}
                   onClick={closeAll}
-                  className="block text-sm font-medium text-slate-800 transition-colors hover:text-blue-600"
+                  aria-current={isItemActive ? "page" : undefined}
+                  className={`block rounded-lg px-2 py-1 text-sm font-bold transition-colors ${
+                    isItemActive
+                      ? "font-extrabold text-blue-600"
+                      : "text-slate-800 hover:text-blue-600"
+                  }`}
                 >
                   {item.title}
                 </Link>
@@ -241,22 +297,34 @@ export function Navbar() {
               <Link
                 href={item.href || "#"}
                 onClick={closeAll}
-                className="mb-1.5 block text-[10.5px] font-semibold uppercase tracking-wider text-slate-400 transition-colors hover:text-blue-600"
+                className={`mb-1.5 block text-[10.5px] font-bold uppercase tracking-wider transition-colors ${
+                  isItemActive
+                    ? "text-blue-600"
+                    : "text-slate-400 hover:text-blue-600"
+                }`}
               >
                 {item.sectionTitle || item.title}
               </Link>
-              <ul className="flex flex-col">
-                {item.items!.map((sub) => (
-                  <li key={sub.title}>
-                    <Link
-                      href={sub.href}
-                      onClick={closeAll}
-                      className="block py-1.5 pl-2 text-[13px] text-slate-700 transition-colors hover:text-blue-600"
-                    >
-                      {sub.title}
-                    </Link>
-                  </li>
-                ))}
+              <ul className="flex flex-col gap-0.5">
+                {item.items!.map((sub) => {
+                  const isSubActive = isRouteActive(sub.href);
+                  return (
+                    <li key={sub.title}>
+                      <Link
+                        href={sub.href}
+                        onClick={closeAll}
+                        aria-current={isSubActive ? "page" : undefined}
+                        className={`block rounded-lg py-1.5 pl-2 pr-2 text-[13px] font-bold transition-colors ${
+                          isSubActive
+                            ? "font-extrabold text-blue-600"
+                            : "text-slate-700 hover:text-blue-600"
+                        }`}
+                      >
+                        {sub.title}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           );
@@ -284,15 +352,15 @@ export function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeAll}
-            className="shadow-xs inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-blue-700"
+            className="shadow-xs inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-bold text-white transition-colors duration-150 hover:bg-blue-700"
           >
             <span>{siteConfig.nav.ctaButton.text}</span>
-            <Lucide.ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" />
+            <Lucide.ArrowRight className="h-3.5 w-3.5 stroke-[2.3]" />
           </a>
 
           <button
             type="button"
-            className="flex h-10 min-h-[44px] w-10 min-w-[44px] cursor-pointer items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-slate-100 active:bg-slate-200 lg:hidden"
+            className="flex h-10 min-h-[44px] w-10 min-w-[44px] cursor-pointer items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-blue-50/60 hover:text-blue-600 active:bg-blue-100 lg:hidden"
             onClick={() => setOpen(isMobileOpen ? -1 : -2)}
             aria-label={
               isMobileOpen ? "Close navigation menu" : "Open navigation menu"
