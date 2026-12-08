@@ -87,15 +87,19 @@ export function HeroSection() {
               {hero.description}
             </p>
 
-            {/* Kotak form */}
-            <div data-reveal data-reveal-delay="3" className="w-full max-w-[580px] bg-white border border-slate-200 rounded-xl p-4 shadow-[0_4px_16px_rgba(15,23,42,0.05)]">
-              <p className="text-xs font-bold text-slate-900 mb-3">
+            {/* Kotak form minimalis ukuran ringkas */}
+            <div
+              data-reveal
+              data-reveal-delay="3"
+              className="w-full max-w-[440px] rounded-lg border border-slate-200/80 bg-white/95 p-3 shadow-2xs"
+            >
+              <p className="mb-2 text-[11px] font-bold text-slate-700">
                 {hero.form.title}
               </p>
 
               <form
                 onSubmit={handleSubmit}
-                className="flex flex-col sm:flex-row gap-2.5"
+                className="flex flex-col gap-2 sm:flex-row"
               >
                 <input
                   type="email"
@@ -107,11 +111,11 @@ export function HeroSection() {
                     if (submitted) setSubmitted(false);
                   }}
                   placeholder={hero.form.placeholder}
-                  className="flex-1 min-w-0 h-10 px-3.5 rounded-lg border border-slate-200 bg-slate-50 text-[13px] text-slate-800 placeholder:text-slate-400 outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 transition"
+                  className="h-9 min-w-0 flex-1 rounded-md border border-slate-200/90 bg-white px-3 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
                 />
                 <button
                   type="submit"
-                  className="cursor-pointer inline-flex items-center justify-center gap-1.5 h-10 px-5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[13px] font-semibold whitespace-nowrap shadow-md shadow-blue-500/20 transition"
+                  className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-blue-600 px-3.5 text-xs font-semibold text-white transition hover:bg-blue-700"
                 >
                   <span>{hero.form.buttonText}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -123,19 +127,19 @@ export function HeroSection() {
                 <p
                   role="status"
                   aria-live="polite"
-                  className="mt-3 text-[13px] font-medium leading-relaxed text-emerald-600"
+                  className="mt-2 text-xs font-medium leading-relaxed text-emerald-600"
                 >
                   {SUCCESS_MESSAGE}
                 </p>
               )}
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 {hero.form.checks.map((text) => (
                   <div
                     key={text}
-                    className="flex items-center gap-1.5 text-[11px] text-slate-600"
+                    className="flex items-center gap-1 text-[10.5px] text-slate-500"
                   >
-                    <Check className="h-3 w-3 text-emerald-500" />
+                    <Check className="h-3 w-3 shrink-0 text-emerald-500" />
                     <span>{text}</span>
                   </div>
                 ))}
