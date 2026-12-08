@@ -2343,8 +2343,8 @@ export const siteConfig = {
         id: "keunggulan",
         number: "03",
         navLabel: "Keunggulan Utama",
-        heading: "Keunggulan Utama",
-        lead: "Dirancang agar responsif terhadap dinamika bisnis sekaligus ramah digunakan oleh berbagai latar belakang tim.",
+        heading: "Jadi, Kenapa Harus Memilih MyERP Plus?",
+        lead: "MyERP Plus dirancang agar responsif terhadap dinamika bisnis sekaligus ramah digunakan oleh berbagai latar belakang tim.",
         pillars: [
           {
             tag: "REAL-TIME CLOUD",
