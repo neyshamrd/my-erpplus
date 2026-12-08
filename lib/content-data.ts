@@ -164,7 +164,7 @@ export const siteConfig = {
         href: "/dokumen",
         items: [
           {
-            title: "Profil Pelanggan",
+            title: "Daftar Pelanggan",
             href: "/pelanggan/",
             iconName: "Users",
             color: "blue",
@@ -242,10 +242,10 @@ export const siteConfig = {
   },
   clientProfiles,
   pelangganList: {
-    metaTitle: "Profil Pelanggan",
+    metaTitle: "Daftar Pelanggan",
     metaDescription:
       "Daftar perusahaan dari berbagai bidang industri yang menggunakan MyERP Plus untuk produksi, gudang, penjualan, dan keuangan.",
-    title: "Profil Pelanggan MyERP Plus",
+    title: "Daftar Pelanggan MyERP Plus",
     description:
       "Kenali perusahaan dari berbagai bidang industri yang telah mempercayakan operasional produksi, gudang, penjualan, dan keuangannya kepada MyERP Plus.",
     detailBasePath: "/pelanggan",
@@ -254,7 +254,7 @@ export const siteConfig = {
     clearSearchLabel: "Hapus pencarian",
     countText: "Menampilkan {shown} dari {total} perusahaan",
     filterAriaLabel: "Filter bidang industri",
-    allIndustriesLabel: "Semua Industri",
+    allIndustriesLabel: "Semua",
     detailButton: "Selengkapnya",
     emptyTitle: "Pelanggan tidak ditemukan",
     emptyText: "Coba kata kunci lain atau pilih bidang industri yang berbeda.",

@@ -59,8 +59,6 @@ export const clientProfiles = {
       logoSrc: "/logos/kawata.png",
       headline:
         "PT Kawata Indonesia Menyatukan Alur Produksi, Stok & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk menjaga ketertelusuran material, proses produksi, serta pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Produksi, Stok & Akuntansi" },
         { value: "Real-Time", label: "Monitoring Saldo & Jurnal" },
@@ -126,8 +124,6 @@ export const clientProfiles = {
       logoSrc: "/logos/topla.png",
       headline:
         "PT Topla Abadi Jaya Meningkatkan Ketertiban Produksi & Stok dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan penggunaan modul MyERP Plus untuk mendukung operasional plastik injeksi, pengendalian stok, dan akuntansi.",
       highlights: [
         { value: "Otomatis", label: "Jurnal Stok & Biaya Produksi" },
         { value: "Terpusat", label: "Data Operasional & Keuangan" },
@@ -166,8 +162,6 @@ export const clientProfiles = {
       logoSrc: "/logos/ikuyo.png",
       headline:
         "PT Ikuyo Indonesia Menyelaraskan Pengadaan, Gudang & Produksi di MyERP Plus",
-      summary:
-        "Profil perusahaan dan modul MyERP Plus yang digunakan untuk mendukung rantai pasok, gudang, dan pelaporan.",
       highlights: [
         { value: "End-to-End", label: "Pengadaan hingga Pelaporan" },
         { value: "Akurat", label: "Kontrol Stok & Mutasi" },
@@ -206,8 +200,6 @@ export const clientProfiles = {
       logoSrc: "/logos/motasa.png",
       headline:
         "PT Motasa Indonesia Memperkuat Koordinasi PPIC, Stok & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan penerapan modul MyERP Plus untuk mendukung kelancaran operasional manufaktur.",
       highlights: [
         { value: "Terpadu", label: "PPIC, Gudang & Penjualan" },
         { value: "Transparan", label: "Status Dokumen & Stok" },
@@ -246,8 +238,6 @@ export const clientProfiles = {
       logoSrc: "/logos/narumi.png",
       headline:
         "PT Narumi Indonesia Mfg Meningkatkan Visibilitas Produksi & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan modul MyERP Plus yang digunakan untuk mendukung proses manufaktur dan akuntansi.",
       highlights: [
         { value: "Terkontrol", label: "Proses & Evaluasi Biaya" },
         { value: "Terstandar", label: "Jejak Audit & Laporan" },
@@ -286,8 +276,6 @@ export const clientProfiles = {
       logoSrc: "/logos/pci.jpg",
       headline:
         "PT Prima Copper Industri Mengoptimalkan Stok, Penjualan & Akuntansi di MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional pengolahan logam dan distribusi.",
       highlights: [
         { value: "Presisi", label: "Saldo Stok & Lot/Batch" },
         { value: "Terhubung", label: "Penjualan, Stok & Jurnal" },
@@ -326,8 +314,6 @@ export const clientProfiles = {
       logoSrc: "/logos/ujs.jpg",
       headline:
         "PT Unggul Jaya Sejahtera Menata Distribusi, Inventaris & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan modul MyERP Plus yang digunakan untuk mendukung operasional alat kesehatan dan distribusi.",
       highlights: [
         { value: "Terukur", label: "Distribusi & Piutang Dagang" },
         { value: "Tertib", label: "Dokumentasi & Pelaporan" },
@@ -372,8 +358,6 @@ export const clientProfiles = {
       logoSrc: "/logos/npt.png",
       headline:
         "PT Nanda Persada Transport Menyederhanakan Operasional & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan modul MyERP Plus yang digunakan untuk mendukung operasional ekspedisi dan akuntansi.",
       highlights: [
         { value: "Terintegrasi", label: "Penagihan & Buku Besar" },
         { value: "Terpantau", label: "Aset & Biaya Operasional" },
@@ -413,8 +397,6 @@ export const clientProfiles = {
       logoSrc: "/logos/beauty_medika.jpg",
       headline:
         "Klinik Beauty Medika Menyatukan Stok Obat, Layanan Klinik & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil klinik dan pemanfaatan modul MyERP Plus untuk mendukung pengelolaan persediaan produk perawatan, transaksi layanan cabang, serta pelaporan keuangan terpusat.",
       highlights: [
         { value: "Terpusat", label: "Stok Produk & Multi-Cabang" },
         { value: "Real-Time", label: "Transaksi Layanan & Jurnal" },
@@ -459,8 +441,6 @@ export const clientProfiles = {
       logoSrc: "/logos/berliando_mitra.png",
       headline:
         "PT Berliando Mitra Abadi Menyatukan Operasional & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional bisnis dan pelaporan keuangan di Denpasar, Bali.",
       highlights: [
         { value: "Terintegrasi", label: "Operasional & Keuangan" },
         { value: "Real-Time", label: "Monitoring Transaksi & Stok" },
@@ -500,8 +480,6 @@ export const clientProfiles = {
       logoSrc: "/logos/bumi_perkasa_lancar.png",
       headline:
         "PT Bumi Perkasa Lancar Menyatukan Perakitan, Stok & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional perakitan sepeda, pengendalian stok komponen, serta pencatatan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Produksi, Stok & Akuntansi" },
         { value: "Real-Time", label: "Monitoring Komponen & Jurnal" },
@@ -547,8 +525,6 @@ export const clientProfiles = {
       logoSrc: "/logos/cahaya_mitra_perkasa.jpg",
       headline:
         "PT Cahaya Mitra Perkasa Menyatukan Proyek, Stok Material & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional konstruksi, pengendalian material proyek, serta pencatatan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Material, Proyek & Keuangan" },
         { value: "Real-Time", label: "Monitoring Stok & Jurnal" },
@@ -588,8 +564,6 @@ export const clientProfiles = {
       logoSrc: "/logos/enshu_indonesia.png",
       headline:
         "PT. Enshu Indonesia Menyatukan Stok Suku Cadang, Penjualan & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung penjualan dan layanan mesin serta suku cadang industri, pengendalian stok, dan pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Stok, Penjualan & Keuangan" },
         { value: "Real-Time", label: "Monitoring Suku Cadang & Jurnal" },
@@ -635,8 +609,6 @@ export const clientProfiles = {
       logoSrc: "/logos/kap_hja.jpg",
       headline:
         "KAP Hari Purnomo & Jaswadi Menyelaraskan Pencatatan Akuntansi & Pelaporan Keuangan dengan MyERP Plus",
-      summary:
-        "Profil kantor akuntan publik dan pemanfaatan MyERP Plus untuk mendukung pengelolaan administrasi, pencatatan akuntansi, serta pelaporan keuangan yang terstruktur dan akurat.",
       highlights: [
         { value: "Terstruktur", label: "Pencatatan Akuntansi & Pelaporan" },
         { value: "Real-Time", label: "Akses Data & Rekap Keuangan" },
@@ -682,8 +654,6 @@ export const clientProfiles = {
       logoSrc: "/logos/gloper_prima_mandiri.jpg",
       headline:
         "PT. Gloper Prima Mandiri Menyatukan Stok Alat Kesehatan, Distribusi & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung distribusi alat kesehatan, alat laboratorium, serta perlengkapan medis antar cabang secara terpusat.",
       highlights: [
         { value: "Multi-Kota", label: "Pontianak, Banjarmasin, Samarinda & Makassar" },
         { value: "Terintegrasi", label: "Stok Medis, Distribusi & Keuangan" },
@@ -729,8 +699,6 @@ export const clientProfiles = {
       logoSrc: "/logos/high_ace.png",
       headline:
         "PT. High Ace Industries Mengintegrasikan Produksi, Persediaan & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur peralatan dapur, rumah tangga, serta komponen regulator LPG, pengendalian persediaan, dan pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
         { value: "Real-Time", label: "Monitoring Bahan Baku & Jurnal" },
@@ -776,8 +744,6 @@ export const clientProfiles = {
       logoSrc: "/logos/nusantara_andalan_indo.jpg",
       headline:
         "PT. Nusantara Andalan Indo Kencana Mengintegrasikan Produksi Suku Cadang Alat Berat, Stok & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur komponen dan suku cadang alat berat, pengelolaan material besi baja, pengendalian persediaan, dan pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
         { value: "Real-Time", label: "Monitoring Material Baja & Jurnal" },
@@ -823,8 +789,6 @@ export const clientProfiles = {
       logoSrc: "/logos/ono_kreasi_gasindo.jpg",
       headline:
         "PT. Ono Kreasi Gasindo Menyatukan Stok Tabung & Peralatan Gas, Penjualan & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional distribusi gas industri, peralatan instalasi dan suku cadang sistem gas, pengendalian persediaan, serta pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Stok, Distribusi & Keuangan" },
         { value: "Real-Time", label: "Monitoring Tabung Gas & Jurnal" },
@@ -870,8 +834,6 @@ export const clientProfiles = {
       logoSrc: "/logos/ono-tech.jpg",
       headline:
         "PT. Ono Teknologi Indonesia Menyatukan Stok Perangkat IT, Layanan Jasa & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung penjualan perangkat IT dan digital, layanan servis, jaringan, software, periklanan multimedia, pengendalian persediaan, serta pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Stok, Penjualan & Keuangan" },
         { value: "Real-Time", label: "Monitoring Perangkat IT & Jurnal" },
@@ -917,8 +879,6 @@ export const clientProfiles = {
       logoSrc: "/logos/owell.png",
       headline:
         "PT. O Well Indonesia Menyatukan Stok Cat, Bahan Kimia, Penjualan & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional perdagangan produk cat, bahan kimia, peralatan pengecatan, dan lampu LED, pengendalian persediaan, serta pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Stok, Penjualan & Keuangan" },
         { value: "Real-Time", label: "Monitoring Persediaan & Jurnal" },
@@ -964,8 +924,6 @@ export const clientProfiles = {
       logoSrc: "/logos/supa_surya.jpg",
       headline:
         "PT. Supa Surya Niaga Mengintegrasikan Pengolahan Rempah, Persediaan & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional pengolahan dan pemasokan B2B rempah-rempah serta kacang mente, pengendalian stok bahan baku hingga barang jadi, dan pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
         { value: "Real-Time", label: "Monitoring Rempah & Jurnal" },
@@ -1011,8 +969,6 @@ export const clientProfiles = {
       logoSrc: "/logos/putra_bintang_timur.png",
       headline:
         "PR. UD. Putra Bintang Timur Mengintegrasikan Produksi Rokok, Stok Tembakau & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional pabrik rokok, pengendalian persediaan tembakau, cengkeh, dan bahan pembantu, distribusi penjualan, serta pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
         { value: "Real-Time", label: "Monitoring Bahan Baku & Jurnal" },
@@ -1058,8 +1014,6 @@ export const clientProfiles = {
       logoSrc: "/logos/putra_cananda_mandiri.jpg",
       headline:
         "PT. Putra Cananda Mandiri Mengintegrasikan Produksi & Distribusi Produk Plastik, Stok & Keuangan dengan MyERP Plus",
-      summary:
-        "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur dan distribusi grosir produk plastik—seperti terpal, karung, waring, dan tali rafia—pengendalian persediaan, serta pelaporan keuangan.",
       highlights: [
         { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
         { value: "Real-Time", label: "Monitoring Produk Plastik & Jurnal" },

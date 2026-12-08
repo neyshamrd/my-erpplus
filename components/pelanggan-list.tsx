@@ -28,7 +28,7 @@ type ClientProfile = {
   location: string;
   logoSrc?: string;
   headline: string;
-  summary: string;
+  aboutCompany: string;
   highlights: { value: string; label: string }[];
   usedModules: UsedModule[];
 };
@@ -90,7 +90,7 @@ function matchesQuery(profile: ClientProfile, tokens: string[]): boolean {
     profile.industry,
     profile.location,
     profile.headline,
-    profile.summary,
+    profile.aboutCompany,
     ...profile.usedModules.map((mod) => mod.title),
   ]
     .join(" ")
@@ -185,7 +185,7 @@ function PelangganCard({ profile }: { profile: ClientProfile }) {
 
       {/* Ringkasan */}
       <p className="mb-5 mt-3.5 line-clamp-3 text-[13px] leading-relaxed text-slate-500">
-        {profile.summary}
+        {profile.aboutCompany}
       </p>
 
       {/* Tautan */}
