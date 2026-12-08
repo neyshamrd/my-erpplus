@@ -17,7 +17,6 @@ const PERSON_PHOTO = {
 };
 
 // Ukuran bingkai foto. Foto otomatis muat dan rata tengah di dalam bingkai,
-// jadi cukup ubah tinggi untuk membesarkan / mengecilkan (persen dari tinggi area).
 const PERSON_WIDTH = "w-[85%]";
 const PERSON_HEIGHT = "h-[95%]";
 
