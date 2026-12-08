@@ -226,10 +226,6 @@ export function PelangganList() {
   const visible = filtered.slice(startIndex, startIndex + PAGE_SIZE);
   const pageItems = getPageItems(currentPage, totalPages);
 
-  const countText = labels.countText
-    .replace("{shown}", String(filtered.length))
-    .replace("{total}", String(profiles.length));
-
   const rangeText = `${PAGINATION.showing} ${startIndex + 1}–${
     startIndex + visible.length
   } ${PAGINATION.of} ${filtered.length}`;
@@ -321,10 +317,6 @@ export function PelangganList() {
               </button>
             )}
           </div>
-
-          <p className="text-[11px] font-semibold text-slate-500" aria-live="polite">
-            {countText}
-          </p>
         </div>
 
         {/* Chip filter industri */}

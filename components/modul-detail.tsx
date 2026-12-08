@@ -1076,28 +1076,6 @@ export function ModulDetail({ slug }: { slug: string }) {
             />
           </Reveal>
         )}
-
-        {/* Ajakan diskusi */}
-        <Reveal delay={260}>
-          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-blue-200 hover:shadow-[0_18px_40px_-20px_rgba(37,99,235,0.3)] motion-reduce:transition-none sm:p-7 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 className="text-base font-extrabold tracking-tight text-[#0B132B] sm:text-lg">
-                {labels.ctaTitle} {detail.title}
-              </h2>
-              <p className="mt-1 text-xs text-slate-500">{labels.ctaText}</p>
-            </div>
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-              <a
-                href={siteConfig.trial.formUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_10px_20px_-8px_rgba(37,99,235,0.6)] active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
-              >
-                {labels.demoButton}
-              </a>
-            </div>
-          </section>
-        </Reveal>
       </div>
     </main>
   );

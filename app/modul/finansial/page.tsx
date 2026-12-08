@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navbar";
 import { ModulDetail } from "@/components/modul-detail";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { CtaBanner } from "@/components/cta-banner";
 
 export const metadata: Metadata = {
   title: "Finansial & Akuntansi - MyERP Plus",
@@ -21,6 +22,8 @@ export default function FinansialPage() {
       <div className="flex-1">
         <ModulDetail slug="finansial" />
       </div>
+
+      <CtaBanner />
 
       {/* Footer, tetap sama */}
       <Footer />

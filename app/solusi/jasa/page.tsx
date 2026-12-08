@@ -5,6 +5,7 @@ import { SolusiDetail } from "@/components/solusi-detail";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { siteConfig } from "@/lib/content-data";
+import { CtaBanner } from "@/components/cta-banner";
 
 const detail = siteConfig.solusiDetail.items.jasa;
 
@@ -22,7 +23,7 @@ export default function SolusiJasaPage() {
       <div className="flex-1">
         <SolusiDetail slug="jasa" />
       </div>
-
+      <CtaBanner />
       <Footer />
 
       <FloatingWhatsApp />

@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navbar";
 import { ModulDetail } from "@/components/modul-detail";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { CtaBanner } from "@/components/cta-banner";
 import { siteConfig } from "@/lib/content-data";
 
 const detail = siteConfig.modulDetail.items.aset;
@@ -20,6 +21,7 @@ export default function AsetPage() {
       <div className="flex-1">
         <ModulDetail slug="aset" />
       </div>
+      <CtaBanner />
       <Footer />
       <FloatingWhatsApp />
     </div>

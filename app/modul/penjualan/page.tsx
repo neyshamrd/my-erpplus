@@ -5,6 +5,7 @@ import { ModulDetail } from "@/components/modul-detail";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { siteConfig } from "@/lib/content-data";
+import { CtaBanner } from "@/components/cta-banner";
 
 const detail = siteConfig.modulDetail.items.penjualan;
 
@@ -20,6 +21,7 @@ export default function PenjualanPage() {
       <div className="flex-1">
         <ModulDetail slug="penjualan" />
       </div>
+      <CtaBanner />
       <Footer />
       <FloatingWhatsApp />
     </div>

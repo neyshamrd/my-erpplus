@@ -5,6 +5,7 @@ import { SolusiDetail } from "@/components/solusi-detail";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { siteConfig } from "@/lib/content-data";
+import { CtaBanner } from "@/components/cta-banner";
 
 const detail = siteConfig.solusiDetail.items.distribusi;
 
@@ -22,7 +23,7 @@ export default function SolusiDistribusiPage() {
       <div className="flex-1">
         <SolusiDetail slug="distribusi" />
       </div>
-
+      <CtaBanner />
       <Footer />
 
       <FloatingWhatsApp />
