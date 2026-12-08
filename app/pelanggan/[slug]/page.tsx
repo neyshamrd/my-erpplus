@@ -10,13 +10,15 @@ type PageProps = {
   params: Promise<{ slug: string }>;    // use slug
 };
 
+// Hanya field yang dipakai halaman ini (data aslinya punya field lain)
 type ClientProfileSummary = {
   companyName: string;
   industry: string;
-  summary: string;
+  headline?: string;
+  aboutCompany?: string[];
 };
 
-const clientItems = siteConfig.clientProfiles.items as Record<
+const clientItems = siteConfig.clientProfiles.items as unknown as Record<
   string,
   ClientProfileSummary | undefined
 >;
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: {
       absolute: `${item.companyName} (${item.industry}) - MyERP Plus`,
     },
-    description: item.summary,
+    description: item.aboutCompany?.[0] ?? item.headline,
   };
 }
 

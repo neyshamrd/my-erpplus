@@ -58,7 +58,6 @@ type ClientProfileItem = {
   location: string;
   logoSrc?: string;
   headline: string;
-  summary: string;
   highlights: { value: string; label: string }[];
   aboutCompany?: string[];
   sections?: ClientNarrativeSection[];
@@ -68,7 +67,7 @@ type ClientProfileItem = {
 };
 
 const profileConfig = siteConfig.clientProfiles;
-const profileItems = profileConfig.items as Record<
+const profileItems = profileConfig.items as unknown as Record<
   string,
   ClientProfileItem | undefined
 >;
@@ -397,7 +396,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
               </h1>
 
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {profile.summary}
+                {profile.aboutCompany}
               </p>
             </div>
 
