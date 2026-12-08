@@ -650,6 +650,19 @@ export const siteConfig = {
     descBrand: "PT You profit Indonesia",
     descAfter: "untuk perusahaan manufaktur, distribusi, dan jasa profesional.",
     address: "Ruko Modern Kav A16-A17, Lowokwaru, Kota Malang 65143",
+    // Tulis "{count}" jika ingin angkanya otomatis mengikuti jumlah profil di clients-profile.ts
+    customersLink: {
+      label: "Lihat 44 profil pelanggan",
+      href: "/pelanggan",
+    },
+    socialTitle: "Ikuti Kami",
+    // Tautan sementara (404). Ganti dengan alamat akun asli, misalnya https://www.instagram.com/akun
+    social: [
+      { title: "Instagram", href: "/sosial/instagram", iconName: "Instagram" },
+      { title: "YouTube", href: "/sosial/youtube", iconName: "Youtube" },
+      { title: "Facebook", href: "/sosial/facebook", iconName: "Facebook" },
+      { title: "WhatsApp", href: "/sosial/whatsapp", iconName: "MessageCircle" },
+    ],
     columns: [
       {
         title: "Modul ERP",
@@ -671,10 +684,23 @@ export const siteConfig = {
           { title: "Studi Kasus 11 Sektor", href: "/studi-kasus/logam" },
         ],
       },
+      {
+        title: "Resource",
+        links: [
+          { title: "Docs", href: "/dokumen" },
+          { title: "Download Aset & Flowchart", href: "/dokumen#download-aset" },
+          { title: "Video Tutorial", href: "/dokumen#video-tutorial" },
+          { title: "FAQ & Pusat Bantuan", href: "/resource/faq" },
+          { title: "Panduan & Artikel", href: "/resource/panduan" },
+          { title: "Changelog & Rilis", href: "/resource/changelog" },
+        ],
+      },
     ],
     companyTitle: "Perusahaan & Lisensi",
     companyLinks: [
       { title: "Beranda Utama", href: "/" },
+      { title: "Tentang MyERP Plus", href: "/tentang-myerpplus" },
+      { title: "Profil Pelanggan", href: "/pelanggan" },
       { title: "Paket Lisensi & Harga", href: "/harga" },
       { title: "Kontak", href: "/kontak" },
     ],
