@@ -800,7 +800,7 @@ export const siteConfig = {
         title: "Manufaktur & Produksi",
         description:
           "Kelola alur produksi dari Multi-level BOM, Work in Progress (WIP) hingga Finished Goods (FG) beserta kalkulasi HPP aktual yang akurat.",
-        image: "/modul/production-mockup.png",
+        image: "/modul/production1-mockup.png",
         imageCaption:
           "Dari perencanaan bahan baku hingga hasil produksi dengan biaya aktual yang terukur.",
         integrationLabel: "Integrasi Lintas Modul:",
