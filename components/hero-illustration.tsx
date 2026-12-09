@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { CheckCircle2, FileText, Play, TrendingUp, User } from "lucide-react";
+import { Play, User } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
 import { useVideoModal } from "./video-modal";
 
@@ -21,7 +21,7 @@ const PERSON_WIDTH = "w-[85%]";
 const PERSON_HEIGHT = "h-[95%]";
 
 // Jarak foto dari dasar area ilustrasi (naikkan angka agar foto lebih ke atas).
-const PERSON_BOTTOM = "6%";
+const PERSON_BOTTOM = "3%";
 
 // Skala tambahan dari dasar (1 = ukuran bingkai).
 const PERSON_SCALE = 1;
@@ -29,27 +29,47 @@ const PERSON_SCALE = 1;
 // Posisi vertikal tombol Putar Video (persen dari tinggi area ilustrasi).
 const PLAY_TOP = "45%";
 
+/* -------------------------------------------------------------------------- */
+/*  PENGATURAN 4 FLOATING CARD (gambar dari /public/hero/)                     */
+/*  Urutan: 1 = kiri atas, 2 = kanan atas, 3 = kiri bawah, 4 = kanan bawah.   */
+/* -------------------------------------------------------------------------- */
+
+// Kemiringan 3D ke arah dalam (menghadap orang di tengah) yang ditambahkan lewat kode.
+//  0 = nonaktif (pakai jika gambar 1-4.png sudah miring/berperspektif dari desain)
+//  1 = aktif    (pakai jika gambar 1-4.png masih datar / lurus)
+// Nilai di antaranya (mis. 0.5) membuat kemiringan lebih halus.
+const CARD_TILT = 0;
+
 type CardSlot = {
-  id: "ledger" | "inventory" | "wo" | "po";
+  id: string;
+  src: string;
+  alt: string;
+  /** Posisi dan lebar kartu di dalam area ilustrasi (tinggi mengikuti rasio gambar) */
   className: string;
   z: number;
+  /** Kemiringan menyamping dasar (derajat), dikalikan CARD_TILT */
   tiltY: number;
+  /** Kemiringan sudut bidang dasar (derajat), dikalikan CARD_TILT */
   rotateZ: number;
+  /** Kekuatan gerak parallax mengikuti kursor (px) */
   depth: number;
+  /** Durasi dan jeda animasi melayang (detik) */
   duration: number;
   delay: number;
+  /** Jeda (ms) dan arah (px) animasi masuk */
   enter: number;
   enterX: number;
 };
 
-// 4 Floating Card sesuai tata letak gambar lampiran (kiri atas, kanan atas, kiri bawah, kanan bawah)
 const CARD_SLOTS: CardSlot[] = [
   {
-    id: "ledger",
-    className: "left-[1%] top-[4%] w-[33%]",
+    id: "card-1",
+    src: "/hero/1.png",
+    alt: "Grafik 10 hutang perkontak teratas pada MyERP Plus",
+    className: "left-[-4%] top-[5%] w-[57%]",
     z: 20,
-    tiltY: -10,
-    rotateZ: -2,
+    tiltY: 12,
+    rotateZ: 0,
     depth: 14,
     duration: 6.8,
     delay: 0,
@@ -57,11 +77,13 @@ const CARD_SLOTS: CardSlot[] = [
     enterX: -20,
   },
   {
-    id: "inventory",
-    className: "right-[1%] top-[6%] w-[28%]",
+    id: "card-2",
+    src: "/hero/2.png",
+    alt: "Grafik order versus pembelian 12 bulan terakhir pada MyERP Plus",
+    className: "right-[-5%] top-[0%] w-[58%]",
     z: 20,
-    tiltY: 10,
-    rotateZ: 2.5,
+    tiltY: -12,
+    rotateZ: 0,
     depth: 16,
     duration: 7.4,
     delay: 0.6,
@@ -69,11 +91,13 @@ const CARD_SLOTS: CardSlot[] = [
     enterX: 20,
   },
   {
-    id: "wo",
-    className: "left-[0%] bottom-[8%] w-[34%]",
+    id: "card-3",
+    src: "/hero/3.png",
+    alt: "Testimoni pelanggan MyERP Plus",
+    className: "left-[5%] bottom-[10%] w-[34%]",
     z: 20,
-    tiltY: -12,
-    rotateZ: -2.5,
+    tiltY: 12,
+    rotateZ: 0,
     depth: 15,
     duration: 6.5,
     delay: 0.3,
@@ -81,11 +105,13 @@ const CARD_SLOTS: CardSlot[] = [
     enterX: -20,
   },
   {
-    id: "po",
-    className: "right-[0%] bottom-[7%] w-[33%]",
+    id: "card-4",
+    src: "/hero/4.png",
+    alt: "Ringkasan peningkatan performa operasional nyata MyERP Plus",
+    className: "right-[-9%] bottom-[14%] w-[60%]",
     z: 20,
-    tiltY: 12,
-    rotateZ: 2,
+    tiltY: -12,
+    rotateZ: 0,
     depth: 17,
     duration: 7.2,
     delay: 0.9,
@@ -162,161 +188,6 @@ function Floater({
       </div>
     </div>
   );
-}
-
-function renderFloatingCardContent(id: CardSlot["id"]) {
-  switch (id) {
-    case "ledger":
-      return (
-        <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] backdrop-blur-md sm:p-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-slate-900 sm:text-sm">
-              Financial Ledger
-            </span>
-            <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-600">
-              e-Faktur OK
-            </span>
-          </div>
-
-          <div className="mt-3 grid grid-cols-2 gap-2 border-y border-slate-100 py-2.5">
-            <div>
-              <p className="text-[10px] text-slate-400">Kas &amp; Piutang</p>
-              <p className="mt-0.5 font-mono text-xs font-bold text-slate-900 sm:text-sm">
-                Rp 4.82 M
-              </p>
-            </div>
-            <div className="border-l border-slate-100 pl-2">
-              <p className="text-[10px] text-slate-400">Gross Margin</p>
-              <p className="mt-0.5 inline-flex items-center gap-1 font-mono text-xs font-bold text-emerald-600 sm:text-sm">
-                <TrendingUp className="h-3.5 w-3.5" />
-                31.4%
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-2.5 flex items-center gap-1.5 rounded-lg bg-slate-50/90 px-2.5 py-1.5 text-[10px] font-medium text-slate-600">
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-blue-500" />
-            <span className="truncate">Tutup Buku: Otomatis 1 Hari</span>
-          </div>
-        </div>
-      );
-
-    case "inventory":
-      return (
-        <div className="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 text-center shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] backdrop-blur-md sm:p-4">
-          <div className="flex w-full items-center justify-between gap-1.5">
-            <span className="text-[11px] font-bold text-slate-900 sm:text-xs">
-              Inventaris Gudang
-            </span>
-            <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" />
-          </div>
-
-          <div className="relative my-2.5 flex h-20 w-20 items-center justify-center rounded-full bg-[conic-gradient(#2563eb_0%_82%,#10b981_82%_93%,#f59e0b_93%_100%)] p-1.5 sm:h-24 sm:w-24">
-            <div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-white">
-              <span className="font-mono text-sm font-extrabold leading-none text-slate-900 sm:text-base">
-                99.8%
-              </span>
-              <span className="mt-1 text-[8px] font-semibold tracking-wider text-slate-400">
-                AKURASI
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2 border-t border-slate-100 pt-2 text-[10px] font-medium text-slate-600">
-            <span className="inline-flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-              Ready
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Transit
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              Reorder
-            </span>
-          </div>
-        </div>
-      );
-
-    case "wo":
-      return (
-        <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] backdrop-blur-md sm:p-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-indigo-600">
-              <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-              WO #WO-8910
-            </span>
-            <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-600">
-              Running
-            </span>
-          </div>
-
-          <p className="mt-2 text-[11px] text-slate-500">
-            Item Produksi:{" "}
-            <strong className="font-semibold text-slate-900">
-              Gear Box Assembly V2
-            </strong>
-          </p>
-
-          <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-            <div className="h-full w-[82%] rounded-full bg-gradient-to-r from-blue-600 to-indigo-500" />
-          </div>
-
-          <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5">
-            <div className="text-[10px] text-slate-500">
-              <span>Output:</span>
-              <p className="font-mono text-xs font-bold text-slate-900">
-                8.200
-                <span className="font-normal text-slate-400">/10.000</span>
-              </p>
-            </div>
-            <div className="rounded-lg bg-indigo-50/90 px-2.5 py-1 text-right">
-              <p className="text-[9px] font-medium text-indigo-500">HPP Rp</p>
-              <p className="font-mono text-xs font-bold text-indigo-700">
-                42.500
-              </p>
-            </div>
-          </div>
-        </div>
-      );
-
-    case "po":
-      return (
-        <div className="rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_20px_44px_-14px_rgba(15,23,42,0.18)] backdrop-blur-md sm:p-4">
-          <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
-              <FileText className="h-3.5 w-3.5 text-blue-600" />
-              PO Approval
-            </span>
-            <span className="rounded-md bg-blue-50 px-2 py-0.5 font-mono text-[10px] font-bold text-blue-600">
-              PO-9921
-            </span>
-          </div>
-
-          <div className="mt-2.5 space-y-1.5 text-[11px]">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-500">Pengadaan Bahan:</span>
-              <span className="font-mono font-bold text-slate-900">
-                Rp 320.000.000
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-slate-500">Otoritas:</span>
-              <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                ✓ Disetujui Direksi
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-1.5">
-              <span className="text-slate-500">Plafon Vendor:</span>
-              <span className="text-[10px] font-semibold text-blue-600">
-                Valid &amp; Limit OK
-              </span>
-            </div>
-          </div>
-        </div>
-      );
-  }
 }
 
 export function HeroIllustration({ onPlayVideo }: HeroIllustrationProps) {
@@ -462,21 +333,30 @@ export function HeroIllustration({ onPlayVideo }: HeroIllustrationProps) {
         className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-100/70"
       />
 
-      {/* Floating card: 4 kartu sesuai gambar lampiran */}
-      {CARD_SLOTS.map((slot) => (
+      {/* Floating card: 4 gambar dari /public/hero/ (1 kiri atas, 2 kanan atas, 3 kiri bawah, 4 kanan bawah) */}
+      {CARD_SLOTS.map((slot, index) => (
         <Floater
           key={slot.id}
-          className={`hidden sm:block ${slot.className}`}
+          className={slot.className}
           z={slot.z}
-          tiltY={slot.tiltY}
-          rotateZ={slot.rotateZ}
+          tiltY={slot.tiltY * CARD_TILT}
+          rotateZ={slot.rotateZ * CARD_TILT}
           depth={slot.depth}
           duration={slot.duration}
           delay={slot.delay}
           enter={slot.enter}
           enterX={slot.enterX}
         >
-          {renderFloatingCardContent(slot.id)}
+          <Image
+            src={slot.src}
+            alt={slot.alt}
+            width={1200}
+            height={800}
+            priority={index < 2}
+            draggable={false}
+            sizes="(min-width: 1024px) 30vw, 50vw"
+            className="block h-auto w-full select-none drop-shadow-[0_16px_26px_rgba(15,23,42,0.16)]"
+          />
         </Floater>
       ))}
 
