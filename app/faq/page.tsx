@@ -3,6 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { FaqPage } from "@/components/faq";
 import { siteConfig } from "@/lib/content-data";
+import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
 export const metadata: Metadata = {
   title: siteConfig.faq.metaTitle,
@@ -37,6 +38,7 @@ export default function Faq() {
         <FaqPage />
       </div>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }

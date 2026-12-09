@@ -2,6 +2,7 @@ import { DokumenPage } from "@/components/dokumen-page";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Metadata } from "next";
+import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
 export const metadata: Metadata = {
   title: "Dokumen",
@@ -15,6 +16,7 @@ export default function Page() {
       <div className="flex-1">
         <DokumenPage />
       </div>
+      <FloatingWhatsApp />
       <Footer />
     </div>
   );

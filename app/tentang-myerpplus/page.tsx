@@ -2,6 +2,7 @@ import { TentangPerusahaanPage } from "@/components/tentang-myerpplus";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Metadata } from "next";
+import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
 export const metadata: Metadata = {
     title: "Tentang MyERP Plus",
@@ -16,6 +17,7 @@ export default function Page() {
             <div className="flex-1">
                 <TentangPerusahaanPage />
             </div>
+            <FloatingWhatsApp />
             <Footer />
         </div>
     )

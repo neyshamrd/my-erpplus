@@ -3,6 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { PelangganList } from "@/components/pelanggan-list";
 import { siteConfig } from "@/lib/content-data";
+import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
 export const metadata: Metadata = {
   title: siteConfig.pelangganList.metaTitle,
@@ -16,6 +17,7 @@ export default function PelangganPage() {
       <div className="flex-1">
         <PelangganList />
       </div>
+      <FloatingWhatsApp />
       <Footer />
     </div>
   );
