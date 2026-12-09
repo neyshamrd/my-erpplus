@@ -19,6 +19,11 @@ import {
   XCircle,
 } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
+import {
+  getClientComparisonConfig,
+  type ComparisonConfig,
+  type ComparisonRow,
+} from "@/lib/content/comparison";
 import { useDemoModal } from "./demo-modal";
 
 type ClientUsedModule = {
@@ -33,23 +38,6 @@ type ClientNarrativeSection = {
   bullets?: string[];
 };
 
-type BeforeAfterRow = {
-  /** Kunci ikon: clock | document | stock | finance | report | team */
-  icon?: string;
-  label: string;
-  before: string;
-  after: string;
-};
-
-type BeforeAfterConfig = {
-  sectionTitle: string;
-  sectionSubtitle: string;
-  beforeBadge: string;
-  afterBadge: string;
-  hint: string;
-  rows: BeforeAfterRow[];
-};
-
 type ClientProfileItem = {
   slug: string;
   companyName: string;
@@ -61,8 +49,6 @@ type ClientProfileItem = {
   highlights: { value: string; label: string }[];
   aboutCompany?: string[];
   sections?: ClientNarrativeSection[];
-  /** Opsional: isi baris perbandingan khusus klien. Jika kosong, memakai default. */
-  beforeAfterRows?: BeforeAfterRow[];
   usedModules: ClientUsedModule[];
 };
 
@@ -71,9 +57,6 @@ const profileItems = profileConfig.items as unknown as Record<
   string,
   ClientProfileItem | undefined
 >;
-const defaultBeforeAfter = (
-  profileConfig as { defaultBeforeAfter?: BeforeAfterConfig }
-).defaultBeforeAfter;
 
 const monoFont =
   "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
@@ -108,8 +91,8 @@ function BeforeAfterSlider({
   config,
   rows,
 }: {
-  config: BeforeAfterConfig;
-  rows: BeforeAfterRow[];
+  config: ComparisonConfig;
+  rows: ComparisonRow[];
 }) {
   const [pos, setPos] = useState<number>(50);
   const [dragging, setDragging] = useState<boolean>(false);
@@ -348,7 +331,7 @@ function RelatedClients({
 /* -------------------------------------------------------------------------- */
 
 export function ProfilKlienDetail({ slug }: { slug: string }) {
-  const { openDemo } = useDemoModal();
+  useDemoModal();
   const profile = profileItems[slug];
 
   // BARU: setiap pindah ke profil klien lain, pastikan halaman terbaca dari atas
@@ -373,11 +356,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
           },
         ];
 
-  // Data perbandingan sebelum/sesudah: pakai milik klien jika ada, jika tidak pakai default
-  const beforeAfterRows: BeforeAfterRow[] =
-    profile.beforeAfterRows && profile.beforeAfterRows.length > 0
-      ? profile.beforeAfterRows
-      : defaultBeforeAfter?.rows ?? [];
+  const comparisonConfig: ComparisonConfig = getClientComparisonConfig(profile);
 
   return (
     <main className="min-h-screen overflow-x-clip bg-white pb-16 pt-20 sm:pt-24 lg:pt-28">
@@ -555,19 +534,19 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
             </article>
 
             {/* Card perbandingan Sebelum vs Sesudah memakai MyERP Plus */}
-            {defaultBeforeAfter && beforeAfterRows.length > 0 && (
+            {comparisonConfig.rows.length > 0 && (
               <article data-reveal data-reveal-delay="2" className="rounded-3xl bg-white p-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-6">
                 <h2 className="text-base font-extrabold tracking-tight text-slate-900">
-                  {defaultBeforeAfter.sectionTitle}
+                  {comparisonConfig.sectionTitle}
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                  {defaultBeforeAfter.sectionSubtitle}
+                  {comparisonConfig.sectionSubtitle}
                 </p>
 
                 <div className="mt-4">
                   <BeforeAfterSlider
-                    config={defaultBeforeAfter}
-                    rows={beforeAfterRows}
+                    config={comparisonConfig}
+                    rows={comparisonConfig.rows}
                   />
                 </div>
               </article>
@@ -592,15 +571,15 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
 
             <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
               <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
-              <a
-                href={siteConfig.trial.formUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-500"
-              >
-                {profileConfig.ctaButton}
-              </a>
-            </div>
+                <a
+                  href={siteConfig.trial.formUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-500"
+                >
+                  {profileConfig.ctaButton}
+                </a>
+              </div>
             </div>
           </div>
         </section>
