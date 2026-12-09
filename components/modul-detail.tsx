@@ -20,7 +20,6 @@ import {
   X,
 } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
-import { useDemoModal } from "./demo-modal";
 
 type IntegrationPart = { text: string; highlight?: boolean };
 
@@ -899,7 +898,6 @@ function Reveal({
 /* -------------------------------------------------------------------------- */
 
 export function ModulDetail({ slug }: { slug: string }) {
-  const { openDemo } = useDemoModal();
   const labels = siteConfig.modulDetail;
   const modules = siteConfig.modul.items;
   const detail = detailItems[slug];

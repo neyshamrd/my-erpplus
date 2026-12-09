@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
-import { useDemoModal } from "./demo-modal";
 
 type SolusiDetailData = {
   eyebrow: string;
@@ -218,7 +217,6 @@ function Reveal({
 /* -------------------------------------------------------------------------- */
 
 export function SolusiDetail({ slug }: { slug: string }) {
-  const { openDemo } = useDemoModal();
   const labels = siteConfig.solusiDetail;
   const groups = siteConfig.industry.items;
   const detail = detailItems[slug];

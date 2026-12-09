@@ -19,6 +19,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
+import { CtaBanner } from "./cta-banner";
 import {
   getClientComparisonConfig,
   type ComparisonConfig,
@@ -557,32 +558,17 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
         {/* Baca profile pelanggan kami lainnya */}
         <RelatedClients currentSlug={slug} profiles={allProfiles} />
 
-        {/* Card Banner CTA tersendiri di paling bawah */}
-        <section data-reveal className="mt-10 rounded-3xl bg-[#0B132B] p-6 text-white shadow-[0_8px_30px_rgba(11,19,43,0.12)] sm:p-8">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-            <div className="max-w-2xl">
-              <h2 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
-                {profileConfig.ctaTitle}
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
-                {profileConfig.ctaText}
-              </p>
-            </div>
+      </div>
 
-            <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
-              <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
-                <a
-                  href={siteConfig.trial.formUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-colors hover:bg-blue-500"
-                >
-                  {profileConfig.ctaButton}
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+      {/* Card Banner CTA tersendiri di paling bawah */}
+      <div data-reveal className="mt-10">
+        <CtaBanner
+          title={profileConfig.ctaTitle}
+          description={profileConfig.ctaText}
+          primaryLabel={profileConfig.ctaButton}
+          primaryHref={siteConfig.trial.formUrl}
+          showExtraActions={false}
+        />
       </div>
     </main>
   );

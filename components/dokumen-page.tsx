@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
+import { CtaBanner } from "./cta-banner";
 
 /* -------------------------------------------------------------------------- */
 /*  Tipe data                                                                 */
@@ -727,26 +728,16 @@ export function DokumenPage() {
           </section>
         )}
 
-        {/* Banner ajakan diskusi */}
-        <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 className="text-base font-extrabold tracking-tight text-[#0B132B] sm:text-lg">
-              {videoConfig.ctaTitle}
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">{videoConfig.ctaText}</p>
-          </div>
-          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <a
-              href={siteConfig.trial.formUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex cursor-pointer items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-blue-700"
-            >
-              {videoConfig.ctaButton}
-            </a>
-          </div>
-        </section>
       </div>
+
+      {/* Banner ajakan diskusi */}
+      <CtaBanner
+        title={videoConfig.ctaTitle}
+        description={videoConfig.ctaText}
+        primaryLabel={videoConfig.ctaButton}
+        primaryHref={siteConfig.trial.formUrl}
+        showExtraActions={false}
+      />
 
       {zoomOpen && activeFlow && (
         <DiagramLightbox

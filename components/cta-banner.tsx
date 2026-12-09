@@ -1,26 +1,52 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Download } from "lucide-react";
 import { siteConfig } from "@/lib/content-data";
-import { useDemoModal } from "./demo-modal";
 import { FlowchartModal } from "./flowchart-modal";
 
 type CtaBannerProps = {
   // Opsional: ikut dipanggil saat tombol "Download Flowchart ERP" diklik.
   // Pop up flowchart sudah ditangani langsung oleh komponen ini.
   onOpenFlowchart?: () => void;
+  title?: string;
+  description?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  onPrimaryClick?: () => void;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  showExtraActions?: boolean;
 };
 
-export function CtaBanner({ onOpenFlowchart }: CtaBannerProps) {
+export function CtaBanner({
+  onOpenFlowchart,
+  title,
+  description,
+  primaryLabel,
+  primaryHref,
+  onPrimaryClick,
+  secondaryLabel,
+  secondaryHref,
+  showExtraActions = true,
+}: CtaBannerProps) {
   const data = siteConfig.cta;
-  const { openDemo } = useDemoModal();
   const [flowchartOpen, setFlowchartOpen] = useState(false);
+
+  const displayTitle = title ?? data.title;
+  const displayDescription = description ?? data.description;
+  const displayPrimaryLabel = primaryLabel ?? data.demoText;
+  const resolvedPrimaryHref =
+    primaryHref ?? (onPrimaryClick ? undefined : siteConfig.trial.formUrl);
 
   const handleOpenFlowchart = () => {
     setFlowchartOpen(true);
     onOpenFlowchart?.();
   };
+
+  const primaryClassName =
+    "inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#0660bd] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(6,96,189,0.7)] transition-all duration-200 hover:bg-[#0a72dc] hover:shadow-[0_12px_32px_-6px_rgba(10,114,220,0.75)]";
 
   return (
     <section
@@ -46,42 +72,64 @@ export function CtaBanner({ onOpenFlowchart }: CtaBannerProps) {
                 {data.badge}
               </span>
               <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[34px]">
-                {data.title}
+                {displayTitle}
               </h2>
               <p data-reveal data-reveal-delay="2" className="mt-3 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm">
-                {data.description}
+                {displayDescription}
               </p>
             </div>
 
-            {/* Kanan: dua tombol */}
+            {/* Kanan: tombol utama & opsional sekunder / flowchart */}
             <div data-reveal data-reveal-delay="3" className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
-              <a
-                href={siteConfig.trial.formUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#0660bd] px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_-6px_rgba(6,96,189,0.7)] transition-all duration-200 hover:bg-[#0a72dc] hover:shadow-[0_12px_32px_-6px_rgba(10,114,220,0.75)]"
-              >
-                {data.demoText}
-              </a>
+              {resolvedPrimaryHref ? (
+                <a
+                  href={resolvedPrimaryHref}
+                  {...(resolvedPrimaryHref.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className={primaryClassName}
+                >
+                  {displayPrimaryLabel}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onPrimaryClick}
+                  className={primaryClassName}
+                >
+                  {displayPrimaryLabel}
+                </button>
+              )}
 
-              <button
-                type="button"
-                onClick={handleOpenFlowchart}
-                className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-colors duration-200 hover:border-white/25 hover:bg-white/10"
-              >
-                <Download className="h-4 w-4" />
-                <span>{data.flowchartText}</span>
-              </button>
+              {secondaryLabel && secondaryHref ? (
+                <Link
+                  href={secondaryHref}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-colors duration-200 hover:border-white/25 hover:bg-white/10"
+                >
+                  {secondaryLabel}
+                </Link>
+              ) : showExtraActions ? (
+                <button
+                  type="button"
+                  onClick={handleOpenFlowchart}
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-colors duration-200 hover:border-white/25 hover:bg-white/10"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>{data.flowchartText}</span>
+                </button>
+              ) : null}
             </div>
           </div>
         </div>
       </div>
 
       {/* Pop up flowchart (dirender lewat portal ke document.body) */}
-      <FlowchartModal
-        open={flowchartOpen}
-        onClose={() => setFlowchartOpen(false)}
-      />
+      {showExtraActions && !(secondaryLabel && secondaryHref) && (
+        <FlowchartModal
+          open={flowchartOpen}
+          onClose={() => setFlowchartOpen(false)}
+        />
+      )}
     </section>
   );
 }
