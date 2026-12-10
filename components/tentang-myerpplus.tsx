@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Layers,
-  Sparkles,
   Target,
   Users,
 } from "lucide-react";
@@ -15,12 +14,6 @@ import { siteConfig } from "@/lib/content-data";
 import { CtaBanner } from "./cta-banner";
 
 type HighlightItem = {
-  title: string;
-  description: string;
-};
-
-type PillarItem = {
-  tag: string;
   title: string;
   description: string;
 };
@@ -42,7 +35,6 @@ type TentangSectionData = {
   highlights?: HighlightItem[];
   vision?: HighlightItem;
   missions?: HighlightItem[];
-  pillars?: PillarItem[];
   modules?: string[];
   customizationNote?: string;
   members?: TeamMemberItem[];
@@ -115,21 +107,18 @@ function getModuleHref(moduleName: string): string | null {
 /*  Gaya bersama (hanya tampilan)                                             */
 /* -------------------------------------------------------------------------- */
 
-// Dasar semua kartu yang bisa dipilih: efek tekan + fokus keyboard
 const CARD_BASE =
   "group relative cursor-pointer overflow-hidden rounded-xl border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100";
 
 const CARD_SELECTED =
   "border-blue-600 bg-blue-50/75 shadow-[0_0_0_1px_rgba(37,99,235,0.25)]";
 
-// Kartu biasa: terangkat sedikit dengan bayangan biru saat disorot
 function cardState(isHighlighted: boolean): string {
   return isHighlighted
     ? CARD_SELECTED
     : "border-slate-200 bg-white hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] motion-reduce:hover:translate-y-0";
 }
 
-// Garis gradasi biru di sisi atas kartu: muncul saat hover, tetap saat dipilih
 function CardTopLine({ active }: { active: boolean }) {
   return (
     <span
@@ -141,7 +130,6 @@ function CardTopLine({ active }: { active: boolean }) {
   );
 }
 
-// Penanda kecil di samping judul kartu
 function CardMarker({ active }: { active: boolean }) {
   return (
     <span
@@ -153,7 +141,6 @@ function CardMarker({ active }: { active: boolean }) {
   );
 }
 
-// Judul section: nomor, judul, lalu garis tipis yang memanjang
 function SectionHeading({
   number,
   heading,
@@ -184,10 +171,8 @@ function SectionHeading({
 export function TentangPerusahaanPage() {
   const sections = tentangData.sections ?? [];
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
-  // Menyimpan kunci sub-item yang diklik/dipilih untuk highlight indikator biru
   const [selectedSubKey, setSelectedSubKey] = useState<string | null>(null);
 
-  // Memantau section yang sedang aktif saat scroll
   useEffect(() => {
     if (sections.length === 0) return;
 
@@ -240,7 +225,6 @@ export function TentangPerusahaanPage() {
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  // Perilaku pilih yang sama untuk semua kartu: klik atau Enter/Spasi
   const selectableProps = (sectionId: string, key: string) => ({
     role: "button" as const,
     tabIndex: 0,
@@ -261,7 +245,6 @@ export function TentangPerusahaanPage() {
   const s1: TentangSectionData | undefined = sections[1];
   const s2: TentangSectionData | undefined = sections[2];
   const s3: TentangSectionData | undefined = sections[3];
-  const s4: TentangSectionData | undefined = sections[4];
 
   const visionKey = "vision-main";
   const isVisionHighlighted = selectedSubKey === visionKey;
@@ -290,7 +273,6 @@ export function TentangPerusahaanPage() {
                         : "font-medium text-slate-600 hover:bg-blue-600/[0.05] hover:text-slate-900 max-lg:border-slate-200"
                     }`}
                   >
-                    {/* Indikator biru aktif */}
                     <span
                       aria-hidden="true"
                       className={`absolute left-0 top-1/2 hidden h-4 w-1 -translate-y-1/2 rounded-r-full bg-blue-600 transition-transform duration-300 lg:block ${
@@ -315,7 +297,6 @@ export function TentangPerusahaanPage() {
 
           {/* Konten utama */}
           <div className="min-w-0">
-            {/* Header / Ringkasan Profil (tanpa card) */}
             <header>
               <h1 className="max-w-3xl text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0B132B] sm:text-4xl">
                 {tentangData.title}
@@ -479,7 +460,7 @@ export function TentangPerusahaanPage() {
               </section>
             )}
 
-            {/* 03. Keunggulan Utama */}
+            {/* 03. Cakupan Modul & Layanan */}
             {s2 && (
               <section id={s2.id} className="scroll-mt-28 pt-12">
                 <SectionHeading number={s2.number} heading={s2.heading} />
@@ -488,59 +469,9 @@ export function TentangPerusahaanPage() {
                   {s2.lead}
                 </p>
 
-                {s2.pillars && s2.pillars.length > 0 && (
-                  <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2">
-                    {s2.pillars.map((pillar) => {
-                      const pillarKey = `pillar-${pillar.title}`;
-                      const isHighlighted = selectedSubKey === pillarKey;
-                      return (
-                        <div
-                          key={pillar.title}
-                          {...selectableProps(s2.id, pillarKey)}
-                          className={`${CARD_BASE} p-4 ${cardState(
-                            isHighlighted
-                          )}`}
-                        >
-                          <CardTopLine active={isHighlighted} />
-                          <div className="flex items-center gap-2">
-                            <CardMarker active={isHighlighted} />
-                            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-blue-600">
-                              <Sparkles className="h-3 w-3" />
-                              <span>{pillar.tag}</span>
-                            </span>
-                          </div>
-                          <h3
-                            className={`mt-2 text-sm font-bold transition-colors ${
-                              isHighlighted
-                                ? "text-blue-700"
-                                : "text-[#0B132B] group-hover:text-blue-700"
-                            }`}
-                          >
-                            {pillar.title}
-                          </h3>
-                          <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
-                            {pillar.description}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </section>
-            )}
-
-            {/* 04. Cakupan Modul & Layanan */}
-            {s3 && (
-              <section id={s3.id} className="scroll-mt-28 pt-12">
-                <SectionHeading number={s3.number} heading={s3.heading} />
-
-                <p className="mt-5 max-w-3xl text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  {s3.lead}
-                </p>
-
-                {s3.modules && s3.modules.length > 0 && (
+                {s2.modules && s2.modules.length > 0 && (
                   <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {s3.modules.map((modName) => {
+                    {s2.modules.map((modName) => {
                       const modHref = getModuleHref(modName);
                       const modKey = `mod-${modName}`;
                       const isHighlighted = selectedSubKey === modKey;
@@ -557,7 +488,7 @@ export function TentangPerusahaanPage() {
                             key={modName}
                             href={modHref}
                             onClick={() => {
-                              setActiveId(s3.id);
+                              setActiveId(s2.id);
                               setSelectedSubKey(modKey);
                             }}
                             className={itemClassName}
@@ -587,7 +518,7 @@ export function TentangPerusahaanPage() {
                       return (
                         <div
                           key={modName}
-                          {...selectableProps(s3.id, modKey)}
+                          {...selectableProps(s2.id, modKey)}
                           className={itemClassName}
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
@@ -601,38 +532,38 @@ export function TentangPerusahaanPage() {
                   </div>
                 )}
 
-                {s3.customizationNote && (
+                {s2.customizationNote && (
                   <div className="mt-5 flex items-start gap-3 rounded-xl border border-blue-200/70 bg-blue-50/45 p-4 text-xs leading-relaxed text-slate-600">
                     <span
                       aria-hidden="true"
                       className="mt-0.5 h-4 w-1 shrink-0 rounded-full bg-blue-600"
                     />
                     <Layers className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
-                    <p>{s3.customizationNote}</p>
+                    <p>{s2.customizationNote}</p>
                   </div>
                 )}
               </section>
             )}
 
-            {/* 05. Tim Kami (Foto Dummy) */}
-            {s4 && (
-              <section id={s4.id} className="scroll-mt-28 pt-12">
-                <SectionHeading number={s4.number} heading={s4.heading} />
+            {/* 04. Tim Kami (Foto Dummy) */}
+            {s3 && (
+              <section id={s3.id} className="scroll-mt-28 pt-12">
+                <SectionHeading number={s3.number} heading={s3.heading} />
 
                 <p className="mt-5 flex items-center gap-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
                   <Users className="h-4 w-4 shrink-0 text-blue-600" />
-                  <span>{s4.lead}</span>
+                  <span>{s3.lead}</span>
                 </p>
 
-                {s4.members && s4.members.length > 0 && (
+                {s3.members && s3.members.length > 0 && (
                   <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {s4.members.map((member) => {
+                    {s3.members.map((member) => {
                       const memberKey = `member-${member.name}`;
                       const isHighlighted = selectedSubKey === memberKey;
                       return (
                         <article
                           key={member.name}
-                          {...selectableProps(s4.id, memberKey)}
+                          {...selectableProps(s3.id, memberKey)}
                           className={`${CARD_BASE} flex flex-col p-3.5 ${cardState(
                             isHighlighted
                           )}`}
@@ -673,7 +604,6 @@ export function TentangPerusahaanPage() {
                 )}
               </section>
             )}
-
           </div>
         </div>
       </div>

@@ -2225,14 +2225,17 @@ export const siteConfig = {
       },
     ],
   },
-  tentangPerusahaan: {
+tentangPerusahaan: {
     badge: "TENTANG MYERP PLUS",
     title: "Solusi ERP Berbasis Cloud yang Menciptakan Keunggulan Bisnis",
     subtitle:
       "Mengelola operasional perusahaan menjadi lebih mudah, cepat, dan akurat agar tim dapat fokus pada pertumbuhan bisnis.",
     metaItems: [
       { label: "PLATFORM", value: "Cloud & Web-Based" },
-      { label: "FOKUS UTAMA", value: "Keuangan, Stok, Pembelian, Penjualan, Produksi & Aset" },
+      {
+        label: "FOKUS UTAMA",
+        value: "Keuangan, Stok, Pembelian, Penjualan, Produksi & Aset",
+      },
       { label: "PENDEKATAN", value: "Standar Industri & Kustomisasi" },
     ],
     navTitle: "Daftar Isi",
@@ -2291,35 +2294,8 @@ export const siteConfig = {
         ],
       },
       {
-        id: "keunggulan",
-        number: "03",
-        navLabel: "Keunggulan Utama",
-        heading: "Jadi, Kenapa Harus Memilih MyERP Plus?",
-        lead: "MyERP Plus dirancang agar responsif terhadap dinamika bisnis sekaligus ramah digunakan oleh berbagai latar belakang tim.",
-        pillars: [
-          {
-            tag: "REAL-TIME CLOUD",
-            title: "Selalu Tepat Waktu dengan Akses Berbasis Cloud",
-            description:
-              "Dalam dunia bisnis yang dinamis, keterlambatan informasi menghambat keputusan. Dengan teknologi berbasis cloud, data tersedia secara real-time tanpa proses sinkronisasi atau konsolidasi manual.",
-          },
-          {
-            tag: "INTUITIF",
-            title: "User-Friendly untuk Semua",
-            description:
-              "Tampilan data dirancang jelas dan ramah pengguna sehingga mudah dipahami serta dioperasikan, termasuk oleh anggota tim tanpa latar belakang akuntansi atau TI yang mendalam.",
-          },
-          {
-            tag: "FLEKSIBEL",
-            title: "Layanan Kustomisasi Sesuai Kebutuhan",
-            description:
-              "Setiap perusahaan memiliki alur kerja yang khas. MyERP Plus menyediakan layanan kustomisasi termasuk pembuatan modul dan laporan khusus yang selaras dengan visi bisnis Anda.",
-          },
-        ],
-      },
-      {
         id: "cakupan-modul",
-        number: "04",
+        number: "03",
         navLabel: "Cakupan Modul",
         heading: "Cakupan Modul & Layanan",
         lead: "Rangkaian modul inti dan sektoral untuk mendukung kebutuhan operasional berbagai jenis usaha.",
@@ -2339,7 +2315,7 @@ export const siteConfig = {
       },
       {
         id: "tim-kami",
-        number: "05",
+        number: "04",
         navLabel: "Tim Kami",
         heading: "Tim Kami",
         lead: "Mari kenal lebih dekat dengan tim di balik pengembangan dan pendampingan MyERP Plus.",
@@ -2369,6 +2345,50 @@ export const siteConfig = {
       title: "Mari Berkonsultasi dengan Tim MyERP Plus",
       description:
         "Diskusikan alur bisnis, kebutuhan modul, atau rencana kustomisasi sistem bersama tim kami.",
+      primaryButton: "Jadwalkan Demo / Trial",
+      secondaryLabel: "Hubungi Kami",
+      secondaryHref: "/kontak",
+    },
+  },
+  mengapaMyerpPlus: {
+    badge: "MENGAPA MYERP PLUS",
+    title: "Perkembangan Lancar Berkat Sistem yang Terintegrasi & Andal",
+    subtitle:
+      "Kembangkan bisnis tanpa rasa khawatir dengan solusi ERP berbasis cloud, tampilan yang mudah dipahami, dan dukungan kustomisasi sesuai kebutuhan operasional.",
+    primaryCtaLabel: "Jadwalkan Demo / Trial",
+    reasons: [
+      {
+        id: "real-time-cloud",
+        tag: "REAL-TIME CLOUD",
+        title: "Selalu Tepat Waktu dengan Akses Berbasis Cloud",
+        description:
+          "Dalam dunia bisnis yang dinamis, keterlambatan informasi menghambat keputusan. Dengan teknologi berbasis cloud, data tersedia secara real-time tanpa proses sinkronisasi atau konsolidasi manual.",
+        imageSrc: "/images/mengapa-cloud.png",
+        imageAlt: "Ilustrasi akses data real-time berbasis cloud MyERP Plus",
+      },
+      {
+        id: "user-friendly",
+        tag: "INTUITIF",
+        title: "User-Friendly untuk Semua",
+        description:
+          "Tampilan data dirancang jelas dan ramah pengguna sehingga mudah dipahami serta dioperasikan, termasuk oleh anggota tim tanpa latar belakang akuntansi atau TI yang mendalam.",
+        imageSrc: "/images/mengapa-intuitif1.png",
+        imageAlt: "Ilustrasi antarmuka MyERP Plus yang mudah digunakan seluruh tim",
+      },
+      {
+        id: "kustomisasi-fleksibel",
+        tag: "FLEKSIBEL",
+        title: "Layanan Kustomisasi Sesuai Kebutuhan",
+        description:
+          "Setiap perusahaan memiliki alur kerja yang khas. MyERP Plus menyediakan layanan kustomisasi termasuk pembuatan modul dan laporan khusus yang selaras dengan visi bisnis Anda.",
+        imageSrc: "/images/mengapa-kustomisasi.png",
+        imageAlt: "Ilustrasi kustomisasi modul dan laporan sesuai alur bisnis",
+      },
+    ],
+    cta: {
+      title: "Siap Mengoptimalkan Operasional Bisnis Anda?",
+      description:
+        "Diskusikan alur bisnis, kebutuhan modul, atau rencana kustomisasi sistem bersama tim MyERP Plus.",
       primaryButton: "Jadwalkan Demo / Trial",
       secondaryLabel: "Hubungi Kami",
       secondaryHref: "/kontak",
