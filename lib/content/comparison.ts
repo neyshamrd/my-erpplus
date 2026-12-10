@@ -1,5 +1,4 @@
 export type ComparisonRow = {
-  /** Kunci ikon: clock | document | stock | finance | report | team */
   icon?: string;
   label: string;
   before: string;
@@ -56,7 +55,7 @@ export const DEFAULT_COMPARISON_META: Omit<ComparisonConfig, "rows"> = {
   hint: "Geser garis tengah untuk membandingkan",
 };
 
-export const SIX_MODULE_COMPARISONS: Record<
+export const SIX_MODULE_COMPARISONS: Record<    // modul yang digunakan 
   ModuleSolutionKey,
   ModuleComparisonSpec
 > = {
@@ -288,7 +287,7 @@ export const FALLBACK_COMPARISON_ROWS: ComparisonRow[] = [
   },
 ];
 
-export const INDUSTRY_SOLUTION_ROWS: Record<IndustrySolutionKey, ComparisonRow> = {
+export const INDUSTRY_SOLUTION_ROWS: Record<IndustrySolutionKey, ComparisonRow> = {      // <5 memakai dari sini
   manufaktur: {
     icon: "report",
     label: "Sinkronisasi Produksi, Stok & Biaya",

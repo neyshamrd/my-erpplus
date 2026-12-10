@@ -8,8 +8,7 @@ export const siteConfig = {
       text: "MYERP",
       tag: "+",
     },
-    // Menu navigasi Utama
-    mainNav: [     
+    mainNav: [
       {
         title: "Modul ERP",
         href: "/#modul",
@@ -87,89 +86,10 @@ export const siteConfig = {
         ],
       },
       {
-        title: "Studi Kasus",
-        href: "#studi-kasus",
-        sectionTitle: "STUDI KASUS 11 SEKTOR INDUSTRI",
-        items: [
-          {
-            title: "Manufaktur Pengolahan Logam",
-            href: "/studi-kasus/logam",
-            iconName: "Flame",
-            color: "text-orange-500",
-          },
-          {
-            title: "Manufaktur Plastik Injeksi",
-            href: "/studi-kasus/plastik",
-            iconName: "Box",
-            color: "text-blue-500",
-          },
-          {
-            title: "Manufaktur Olahan Tembakau (Rokok)",
-            href: "/studi-kasus/tembakau",
-            iconName: "ShieldAlert",
-            color: "text-rose-500",
-          },
-          {
-            title: "Industri Manufaktur Tekstil Terpadu",
-            href: "/studi-kasus/tekstil",
-            iconName: "Scissors",
-            color: "text-indigo-500",
-          },
-          {
-            title: "Distributor Bahan Bangunan",
-            href: "/studi-kasus/bangunan",
-            iconName: "Building",
-            color: "text-slate-600",
-          },
-          {
-            title: "General Distributor",
-            href: "/studi-kasus/general-dist",
-            iconName: "Store",
-            color: "text-teal-500",
-          },
-          {
-            title: "Distributor Alat Kesehatan",
-            href: "/studi-kasus/alkes",
-            iconName: "Activity",
-            color: "text-emerald-500",
-          },
-          {
-            title: "Manufaktur Bahan Rempah",
-            href: "/studi-kasus/rempah",
-            iconName: "Sprout",
-            color: "text-amber-600",
-          },
-          {
-            title: "Ekspedisi",
-            href: "/studi-kasus/ekspedisi",
-            iconName: "Truck",
-            color: "text-blue-600",
-          },
-          {
-            title: "Manufaktur Mesin Produksi",
-            href: "/studi-kasus/mesin",
-            iconName: "Cpu",
-            color: "text-purple-500",
-          },
-          {
-            title: "Jasa & Layanan",
-            href: "/studi-kasus/jasa",
-            iconName: "Briefcase",
-            color: "text-amber-500",
-          },
-        ],
-      },
-      {
         title: "Resource",
         href: "/dokumen",
         items: [
-          {
-            title: "Daftar Pelanggan",
-            href: "/pelanggan/",
-            iconName: "Users",
-            color: "blue",
-            description: "Kenali perusahaan yang sudah memakai MyERP Plus.",
-          },
+          // --- Grup "Panduan & Literasi" ---
           {
             title: "Docs",
             href: "/dokumen",
@@ -198,6 +118,25 @@ export const siteConfig = {
             color: "cyan",
             description: "Jawaban atas pertanyaan umum seputar penggunaan sistem.",
           },
+          // --- Grup "Pelanggan": Daftar Pelanggan + Studi Kasus ---
+          {
+            title: "Daftar Pelanggan",
+            href: "/pelanggan/",
+            iconName: "Users",
+            color: "blue",
+            description: "Kenali perusahaan yang sudah memakai MyERP Plus.",
+          },
+          {
+            // Alamat mengarah ke studi kasus pertama. `activePrefix` membuat menu ini
+            // tetap menyala di semua halaman studi kasus (/studi-kasus/...).
+            title: "Studi Kasus",
+            href: "/studi-kasus/logam",
+            activePrefix: "/studi-kasus/",
+            iconName: "FileText",
+            color: "orange",
+            description: "Cerita penerapan MyERP Plus dari 11 sektor industri.",
+          },
+          // --- Grup "Tentang MyERP Plus" ---
           {
             title: "Tentang MyERP Plus",
             href: "/tentang-myerpplus",
@@ -205,15 +144,27 @@ export const siteConfig = {
             color: "teal",
             description: "Informasi profil perusahaan, visi, dan dukungan tim.",
           },
+          {
+            // MENU BARU. Halaman /mengapa-myerpplus belum ada (akan 404 sampai dibuat).
+            // Ganti href jika tujuannya halaman atau bagian lain.
+            title: "Mengapa harus MyERP Plus?",
+            href: "/mengapa-myerpplus",
+            iconName: "Lightbulb",
+            color: "amber",
+            description: "Alasan perusahaan memilih MyERP Plus untuk operasional bisnisnya.",
+          },
+          {
+            title: "Kontak",
+            href: "/kontak",
+            iconName: "Phone",
+            color: "blue",
+            description: "Hubungi tim kami dan kunjungi kantor MyERP Plus.",
+          },
         ],
       },
       {
         title: "Harga",
         href: "/harga",
-      },
-      {
-        title: "Kontak",
-        href: "/kontak",
       },
     ],
     ctaButton: {

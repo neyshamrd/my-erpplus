@@ -47,11 +47,13 @@ const studiNav = siteConfig.nav.mainNav.find(
   (item) => item.title === "Studi Kasus"
 );
 const sectors: { title: string; href: string }[] = studiNav?.items ?? [];
-const subNavSectors = sectors.map((sector) => ({
-  id: sector.href.replace("/studi-kasus/", ""),
-  title: sector.title,
-  href: sector.href,
-}));
+const subNavSectors = Object.entries(detailItems)
+  .filter(([, item]) => Boolean(item))
+  .map(([id, item]) => ({
+    id,
+    title: item!.sectorName,
+    href: `/studi-kasus/${id}`,
+  }));
 
 // Font monospace untuk angka (sama dengan testimoni.tsx)
 const monoFont =
