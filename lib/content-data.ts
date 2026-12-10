@@ -91,11 +91,11 @@ export const siteConfig = {
         items: [
           // --- Grup "Panduan & Literasi" ---
           {
-            title: "Docs",
+            title: "Dokumen",
             href: "/dokumen",
             iconName: "Download",
             color: "emerald",
-            description: "Video tutorial, flowchart ERP, dan materi presentasi.",
+            description: "Temukan Video tutorial, flowchart ERP.",
           },
           {
             title: "Panduan & Artikel",
@@ -134,7 +134,7 @@ export const siteConfig = {
             activePrefix: "/studi-kasus/",
             iconName: "FileText",
             color: "orange",
-            description: "Cerita penerapan MyERP Plus dari 11 sektor industri.",
+            description: "Baca penerapan MyERP Plus untuk 11 sektor industri.",
           },
           // --- Grup "Tentang MyERP Plus" ---
           {
@@ -151,11 +151,11 @@ export const siteConfig = {
             href: "/mengapa-myerpplus",
             iconName: "Lightbulb",
             color: "amber",
-            description: "Alasan perusahaan memilih MyERP Plus untuk operasional bisnisnya.",
+            description: "Alasan memilih MyERP Plus untuk operasional bisnis.",
           },
           {
-            title: "Kontak",
-            href: "/kontak",
+            title: "Hubungi Kami",
+            href: "/hubungi-kami",
             iconName: "Phone",
             color: "blue",
             description: "Hubungi tim kami dan kunjungi kantor MyERP Plus.",

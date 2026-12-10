@@ -63,7 +63,7 @@ const MENU_GROUPS: Record<string, GroupConfig[]> = {
     {
       label: "Tentang MyERP Plus",
       iconName: "Building2",
-      hrefs: ["/tentang-myerpplus", "/mengapa-myerpplus", "/kontak"],
+      hrefs: ["/tentang-myerpplus", "/mengapa-myerpplus", "/hubungi-kami"],
     },
   ],
 };
