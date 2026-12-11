@@ -145,9 +145,7 @@ export const siteConfig = {
             description: "Informasi profil perusahaan, visi, dan dukungan tim.",
           },
           {
-            // MENU BARU. Halaman /mengapa-myerpplus belum ada (akan 404 sampai dibuat).
-            // Ganti href jika tujuannya halaman atau bagian lain.
-            title: "Mengapa harus MyERP Plus?",
+            title: "Mengapa MyERP Plus",
             href: "/mengapa-myerpplus",
             iconName: "Lightbulb",
             color: "amber",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Layers, Sparkles } from "lucide-react";
@@ -29,9 +30,26 @@ type MengapaConfig = {
   };
 };
 
+/** Lompat langsung ke paling atas halaman, tanpa animasi gulir */
+function jumpToTop() {
+  if (typeof window === "undefined") return;
+  const root = document.documentElement;
+  const previous = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  window.scrollTo(0, 0);
+  root.style.scrollBehavior = previous;
+}
+
 export function MengapaMyerpPlusPage() {
   const data = (siteConfig as unknown as { mengapaMyerpPlus: MengapaConfig })
     .mengapaMyerpPlus;
+
+  // Setiap halaman ini dibuka, langsung mulai dari paling atas
+  // (dilewati jika alamat memakai #bagian agar tautan anchor tetap berfungsi)
+  useEffect(() => {
+    if (window.location.hash) return;
+    jumpToTop();
+  }, []);
 
   return (
     <main className="w-full bg-white pt-24 pb-28 sm:pt-28 sm:pb-36">
