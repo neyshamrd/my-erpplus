@@ -979,5 +979,545 @@ export const clientProfiles = {
         },
       ],
     },
+    "pt-satwa-medika-utama": {
+      slug: "pt-satwa-medika-utama",
+      companyName: "PT Satwa Medika Utama",
+      shortName: "Satwa Medika Utama",
+      industry: "Manufaktur & Distributor Farmasi / Obat Hewan Ternak",
+      location:
+        "Bogor & Jawa Barat.",
+      logoSrc: "/logos/satwa_medika_utama.jpg",
+      headline:
+        "PT Satwa Medika Utama Mengintegrasikan Produksi & Distribusi Obat Hewan, Stok & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Produk Veteriner & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Satwa Medika Utama (juga dikenal dengan merek SADITA) beroperasi di industri kesehatan hewan dan obat hewan yang memproduksi serta mendistribusikan berbagai produk veteriner—seperti premix, multivitamin, probiotik, dan obat ternak—untuk kebutuhan unggas, ruminansia, dan akuatik.",
+        "Melalui MyERP Plus, pengelolaan bahan baku dan kemasan, kontrol stok produk jadi di gudang, alur distribusi dan penjualan ke mitra maupun peternak, serta pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku, produk obat hewan, vitamin, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur pesanan penjualan, pengiriman produk veteriner ke pelanggan dan mitra distribusi, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan bahan baku dan kebutuhan produksi sesuai standar mutu, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-sehati-bangunan-abadi": {
+      slug: "pt-sehati-bangunan-abadi",
+      companyName: "PT Sehati Bangunan Abadi",
+      shortName: "Sehati Bangunan Abadi",
+      industry: "Ritel & Supermarket Bahan Bangunan Modern",
+      location:
+        "Pondok Aren, Tangerang Selatan, Banten.",
+      logoSrc: "/logos/sehati_bangun_abadi.jpg",
+      headline:
+        "PT Sehati Bangunan Abadi Mengintegrasikan Operasional Ritel Bahan Bangunan, Stok & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Ritel, Stok Gudang & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Bahan Bangunan & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Sehati Bangunan Abadi (beroperasi sebagai Supermarket Bangunan Abadi) merupakan ritel modern bahan bangunan berkonsep one-stop shopping yang berlokasi di Pondok Aren, Tangerang Selatan, Banten. Berawal dari toko bahan bangunan tradisional (Toko Bangunan Abadi) di Jakarta Barat sejak 1989, perusahaan ini bertransformasi menjadi gerai ritel bahan bangunan modern pada Januari 2018.",
+        "Melalui MyERP Plus, alur pengadaan material dari berbagai pemasok, pengelolaan stok barang di toko maupun gudang, transaksi penjualan ritel dan proyek, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih cepat dan terkontrol.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok ribuan item bahan bangunan, mutasi stok antara gudang dan area outlet, serta ketersediaan barang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur transaksi penjualan ritel dan proyek, pengiriman material ke pelanggan, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan bahan bangunan dari berbagai pemasok, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-semeru-teknik": {
+      slug: "pt-semeru-teknik",
+      companyName: "PT. Semeru Teknik",
+      shortName: "Semeru Teknik",
+      industry: "Distributor Mesin Diesel, Pompa & Spare Part Industri",
+      location:
+        "Surabaya, Jawa Timur & Cabang di Berbagai Wilayah Indonesia.",
+      logoSrc: "/logos/semeru_teknik.png",
+      headline:
+        "PT. Semeru Teknik Mengintegrasikan Distribusi Mesin & Spare Part Industri, Stok Gudang & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Distribusi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Mesin, Spare Part & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT. Semeru Teknik berdiri sejak 1979 di Surabaya, Jawa Timur, dan melayani distribusi mesin diesel, pompa, serta suku cadang dan perlengkapan teknik untuk sektor maritim, pertanian, industri, pertambangan, dan kehutanan, termasuk sebagai distributor resmi/agen tunggal merek seperti JIANGDONG, SHANHAI, SPECTEK, YMD, dan YUCHAI.",
+        "Melalui MyERP Plus, pengelolaan pengadaan unit mesin dan suku cadang, kontrol stok serta mutasi barang di gudang maupun cabang, pemrosesan pesanan dan pengiriman ke pelanggan, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan akurat.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok mesin diesel, pompa, spare part alat industri, serta mutasi stok gudang dan cabang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan unit dan suku cadang, pengiriman ke pelanggan di berbagai sektor, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan mesin dan suku cadang dari prinsipal maupun pemasok, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-truewear-asa-link": {
+      slug: "pt-truewear-asa-link",
+      companyName: "PT Truewear Asa Link",
+      shortName: "Truewear Asa Link",
+      industry: "Manufaktur & Ritel Pakaian Muslim (Modest Fashion)",
+      location:
+        "Jakarta Selatan & Tangerang, Banten.",
+      logoSrc: "/logos/truewear_asa.jpg",
+      headline:
+        "PT Truewear Asa Link Mengintegrasikan Produksi & Ritel Pakaian Muslim, Stok & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Koleksi Busana & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Truewear Asa Link bergerak di industri modest fashion dan pakaian Muslim yang menaungi lini merek seperti L.tru—hadir sejak 2016 sebagai busana Muslimah siap pakai dan berkembang dengan fokus perlengkapan ibadah serta busana harian—melalui kanal penjualan online maupun offline di wilayah Jakarta Selatan dan Tangerang, Banten.",
+        "Melalui MyERP Plus, alur pengadaan bahan baku dan produksi koleksi pakaian, pengelolaan stok multi-varian serta mutasi antar-gerai maupun gudang, transaksi penjualan, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku tekstil, produk jadi per model/ukuran/warna, serta mutasi stok gudang dan toko secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur pesanan penjualan online maupun ritel/mitra, pengiriman produk, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan bahan baku, komponen produksi, dan perlengkapan pendukung, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-yonasindo-intra-pratama": {
+      slug: "pt-yonasindo-intra-pratama",
+      companyName: "PT Yonasindo Intra Pratama",
+      shortName: "Yonasindo Intra Pratama",
+      industry: "Lembaga Pelatihan Kerja (LPK) & Penyaluran Tenaga Kerja",
+      location:
+        "Kota Tangerang, Banten.",
+      logoSrc: "/logos/yonasindo_intra_pratama.png",
+      headline:
+        "PT Yonasindo Intra Pratama Mengintegrasikan Operasional Pelatihan & Penyaluran Tenaga Kerja, Administrasi & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Operasional, Administrasi & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Program, Tagihan & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Yonasindo Intra Pratama (dikenal juga sebagai LPK Yonasindo Intra Pratama) bergerak di bidang pelatihan kerja dan penyaluran tenaga kerja serta program magang ke luar negeri—terutama ke Jepang melalui skema seperti Ginou Jisshu dan Tokutei Ginou—dengan operasional yang berpusat di Kota Tangerang, Banten.",
+        "Melalui MyERP Plus, pengelolaan administrasi peserta dan program pelatihan, pengadaan perlengkapan serta kebutuhan operasional, pencatatan pembayaran dan piutang, hingga pelaporan keuangan dikelola secara terpusat agar tata kelola lembaga lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Penjualan & Penagihan",
+          description:
+            "Mengatur pencatatan administrasi program, penagihan biaya layanan/pelatihan, penerimaan pembayaran, serta kontrol piutang secara terstruktur.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan modul ajar, seragam, perlengkapan pelatihan, serta kebutuhan operasional kantor dan asrama beserta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau ketersediaan perlengkapan pelatihan, seragam, dan aset operasional secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, mutasi kas/bank, serta laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-sembilan-mitra-abadi": {
+      slug: "pt-sembilan-mitra-abadi",
+      companyName: "PT Sembilan Mitra Abadi",
+      shortName: "Sembilan Mitra Abadi",
+      industry: "Distributor Alat Kesehatan (Alkes)",
+      location:
+        "Surabaya, Jawa Timur.",
+      logoSrc: "/logos/mitra_sembilan_abadi.jpeg",
+      headline:
+        "PT Sembilan Mitra Abadi Mengintegrasikan Distribusi Alat Kesehatan, Stok Gudang & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Distribusi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Alkes, Piutang & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Sembilan Mitra Abadi merupakan perusahaan distributor yang berbasis di Surabaya, Jawa Timur, dengan fokus operasional pada penyaluran dan penjualan alat kesehatan serta perlengkapan medis ke pelanggan dan fasilitas terkait.",
+        "Melalui MyERP Plus, alur pengadaan produk, pengelolaan stok di gudang, pemrosesan pesanan serta pengiriman oleh tim penjualan dan distribusi, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok alat kesehatan, perlengkapan medis, serta mutasi stok gudang di Surabaya secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur pesanan penjualan lapangan, pengiriman alat kesehatan ke pelanggan, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan alat kesehatan dan barang dagang dari pemasok, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-mega-bintang-santoso": {
+      slug: "pt-mega-bintang-santoso",
+      companyName: "PT Mega Bintang Santoso",
+      shortName: "Mega Bintang Santoso",
+      industry: "General Distributor Spare Part, Tools Teknik & Jasa Instalasi",
+      location:
+        "Kabupaten Banjar / Wilayah Banjarmasin, Kalimantan Selatan.",
+      logoSrc: "/logos/MBS.jpeg",
+      headline:
+        "PT Mega Bintang Santoso Mengintegrasikan Distribusi Spare Part & Instalasi Sistem, Stok & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Distribusi, Instalasi & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Stok Teknik & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Mega Bintang Santoso berdiri pada 2023 dan beroperasi sebagai general supplier di wilayah Kabupaten Banjar / Banjarmasin, Kalimantan Selatan, yang melayani distribusi spare part serta perkakas teknik—seperti bearing dan tools dari berbagai merek—sekaligus pekerjaan instalasi Autolube System dan Fire Suppression System.",
+        "Melalui MyERP Plus, alur pengadaan barang teknik dan komponen instalasi, pengelolaan stok di gudang, pemrosesan pesanan serta pengiriman dan penagihan, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bearing, perkakas teknik, material instalasi, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan spare part, tools, maupun paket instalasi, pengiriman, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan barang teknik dan komponen sistem dari pemasok atau prinsipal, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-sinar-bintang-mulia": {
+      slug: "pt-sinar-bintang-mulia",
+      companyName: "PT Sinar Bintang Mulia",
+      shortName: "Sinar Bintang Mulia",
+      industry: "General Distributor Spare Part, Peralatan & Pompa Irigasi",
+      location:
+        "Batulicin, Kabupaten Tanah Bumbu, Kalimantan Selatan.",
+      logoSrc: "/logos/SBM.png",
+      headline:
+        "PT Sinar Bintang Mulia Mengintegrasikan Distribusi Spare Part & Peralatan, Stok Gudang & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Distribusi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Suku Cadang & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Sinar Bintang Mulia berdiri sejak 2008 dan berkantor pusat di Batulicin, Kabupaten Tanah Bumbu, Kalimantan Selatan, dengan fokus penyediaan suku cadang serta peralatan—termasuk untuk sektor pertambangan dan kendaraan bermotor—serta produk pompa irigasi ber-TKDN seperti merek SIBI dan dukungan pekerjaan konstruksi terkait.",
+        "Melalui MyERP Plus, alur pengadaan suku cadang dan peralatan, pengelolaan stok di gudang, pemrosesan pesanan serta pengiriman ke pelanggan, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok suku cadang, peralatan pertambangan dan kendaraan, pompa irigasi, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur penawaran, pesanan penjualan spare part dan peralatan, pengiriman ke pelanggan, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan suku cadang, unit peralatan, dan material pendukung dari pemasok atau prinsipal, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-pamitra-jaya-konstruksi": {
+      slug: "pt-pamitra-jaya-konstruksi",
+      companyName: "PT Pamitra Jaya Konstruksi",
+      shortName: "Pamitra Jaya Konstruksi",
+      industry: "Kontraktor EPCC Energi, Minyak & Gas (Oil & Gas)",
+      location:
+        "Jakarta & Operasional Sidoarjo / Surabaya, Jawa Timur.",
+      logoSrc: "/logos/Pamitra.jpg",
+      headline:
+        "PT Pamitra Jaya Konstruksi Mengintegrasikan Proyek EPCC Migas, Pengadaan Material, Stok & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Proyek EPCC, Pengadaan & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Material Proyek & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Pamitra Jaya Konstruksi (beroperasi sebagai PAMITRA EPC Oil and Gas) merupakan kontraktor engineering, procurement, construction, and commissioning (EPCC) yang berfokus pada sektor energi, minyak, dan gas. Berdiri sejak 2011 di Sidoarjo/Surabaya, Jawa Timur, dan kini berkantor pusat di Jakarta, perusahaan ini mengerjakan proyek dermaga (jetty), tangki timbun, perpipaan, mekanikal, elektrikal, instrumentasi, sipil, hingga fabrikasi peralatan industri.",
+        "Melalui MyERP Plus, alur pengadaan material dan peralatan proyek, pengelolaan stok di gudang maupun lokasi proyek, pencatatan progres tagihan kontrak, hingga pelaporan keuangan dikelola secara terpusat agar kontrol biaya proyek lebih akurat dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan material konstruksi, pipa, komponen mekanikal-elektrikal, serta jasa subkontraktor proyek beserta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok material proyek, peralatan kerja, serta mutasi barang antar-gudang dan lokasi proyek secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Penagihan Proyek",
+          description:
+            "Mengatur pencatatan kontrak pekerjaan EPCC, penagihan berbasis termin/progres proyek, penerimaan pembayaran, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, arus kas proyek, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "cv-gunung-satria-abadi": {
+      slug: "cv-gunung-satria-abadi",
+      companyName: "CV. Gunung Satria Abadi",
+      shortName: "Gunung Satria Abadi",
+      industry: "Manufaktur & Pengemasan Produk Olahan Teh",
+      location:
+        "Banjarmasin Tengah, Kota Banjarmasin, Kalimantan Selatan.",
+      logoSrc: "/logos/gunung_satria.jpg",
+      headline:
+        "CV. Gunung Satria Abadi Mengintegrasikan Produksi & Distribusi Teh Gunung Satria, Stok & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Produk Teh & Jurnal" },
+      ],
+      aboutCompany: [
+        "CV. Gunung Satria Abadi merupakan produsen dan pengemas teh asal Kota Banjarmasin, Kalimantan Selatan, dengan merek dagang Teh Gunung Satria yang memproduksi berbagai varian seperti teh celup, teh BOP, serta teh hitam bubuk beraroma melati untuk pasar Kalimantan Selatan maupun kanal marketplace.",
+        "Melalui MyERP Plus, alur pengadaan bahan baku daun teh, perisa melati, dan bahan kemasan, pengelolaan stok produk jadi di gudang, pemrosesan pesanan serta distribusi ke mitra maupun pelanggan, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku teh, bahan kemasan, produk jadi Teh Gunung Satria, serta mutasi gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur pesanan penjualan ke agen, mitra, maupun kanal marketplace, pengiriman produk teh, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan daun teh, kemasan, dan kebutuhan produksi dari pemasok, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-multi-karya-cipta-manunggal": {
+      slug: "pt-multi-karya-cipta-manunggal",
+      companyName: "PT Multi Karya Cipta Manunggal",
+      shortName: "Multi Karya Cipta Manunggal",
+      industry: "Manufaktur Tekstil",
+      location:
+        "Pekalongan Timur, Kota Pekalongan, Jawa Tengah.",
+      logoSrc: "/logos/MKCM1.png",
+      headline:
+        "PT Multi Karya Cipta Manunggal Mengintegrasikan Manufaktur Tekstil, Stok & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi Tekstil, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Bahan, Kain & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Multi Karya Cipta Manunggal (PT MKCM) merupakan perusahaan manufaktur tekstil yang beroperasi di Pekalongan Timur, Kota Pekalongan, Jawa Tengah, dengan dukungan operasional pabrik serta fungsi administrasi, pemasaran, dan quality control (QC).",
+        "Melalui MyERP Plus, alur pengadaan bahan baku dan kebutuhan produksi tekstil, pengelolaan stok serta mutasi barang di gudang maupun area produksi, pemrosesan pesanan serta pengiriman ke pelanggan, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku tekstil, bahan pendukung, produk jadi, serta mutasi gudang dan produksi secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur pesanan penjualan tekstil, pengiriman ke pelanggan atau mitra, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan bahan baku tekstil, perlengkapan produksi, dan kebutuhan pabrik dari pemasok, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
+    "pt-prima-harmoni-industri": {
+      slug: "pt-prima-harmoni-industri",
+      companyName: "PT Prima Harmoni Industri",
+      shortName: "Prima Harmoni Industri",
+      industry: "Manufaktur Tembaga & Produk Industri",
+      location:
+        "Batuceper, Kota Tangerang, Banten.",
+      logoSrc: "/logos/PHI.png",
+      headline:
+        "PT Prima Harmoni Industri Mengintegrasikan Manufaktur Tembaga, Stok & Keuangan dengan MyERP Plus",
+      highlights: [
+        { value: "Terintegrasi", label: "Produksi, Stok & Keuangan" },
+        { value: "Real-Time", label: "Monitoring Material Tembaga & Jurnal" },
+      ],
+      aboutCompany: [
+        "PT Prima Harmoni Industri beroperasi di kawasan Batuceper, Kota Tangerang, Banten, dengan fokus pada kegiatan manufaktur tembaga serta pengelolaan rantai pasok dan operasional industri terkait.",
+        "Melalui MyERP Plus, alur pengadaan bahan baku dan komponen produksi, pengelolaan stok serta mutasi barang di gudang maupun area produksi, pemrosesan pesanan serta pengiriman ke pelanggan, hingga pencatatan akuntansi dikelola secara terpusat agar operasional lebih tertib dan terpantau.",
+      ],
+      usedModules: [
+        {
+          title: "Inventaris & Gudang",
+          description:
+            "Memantau saldo stok bahan baku tembaga, material pendukung, produk jadi, serta mutasi stok gudang secara real-time.",
+          href: "/modul/inventaris",
+        },
+        {
+          title: "Pembelian & Rantai Pasok",
+          description:
+            "Mengelola pengadaan bahan baku tembaga, perlengkapan produksi, dan kebutuhan pabrik dari pemasok, penerimaan barang, serta kontrol hutang usaha.",
+          href: "/modul/pembelian",
+        },
+        {
+          title: "Penjualan & Distribusi",
+          description:
+            "Mengatur alur pesanan penjualan produk tembaga, pengiriman ke pelanggan industri, penagihan, serta kontrol piutang.",
+          href: "/modul/penjualan",
+        },
+        {
+          title: "Finansial & Akuntansi",
+          description:
+            "Menyajikan jurnal otomatis, buku besar, kas/bank, dan laporan keuangan terpusat.",
+          href: "/modul/finansial",
+        },
+      ],
+    },
   },
 };

@@ -105,13 +105,6 @@ export const siteConfig = {
             description: "Artikel, tips operasional, dan wawasan implementasi ERP.",
           },
           {
-            title: "Changelog & Rilis",
-            href: "/resource/changelog",
-            iconName: "GitCommitHorizontal",
-            color: "indigo",
-            description: "Catatan pembaruan fitur dan peningkatan sistem terbaru.",
-          },
-          {
             title: "FAQ & Pusat Bantuan",
             href: "/faq",
             iconName: "HelpCircle",

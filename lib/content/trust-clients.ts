@@ -252,4 +252,136 @@ export const trustClients = [
     description:
     "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur dan distribusi grosir produk plastik—seperti terpal, karung, waring, dan tali rafia—pengendalian persediaan, serta pelaporan keuangan.",
   },
+  {
+    id: "satwa_medika_utama",
+    slug: "pt-satwa-medika-utama",
+    name: "PT Satwa Medika Utama",
+    industry: "Manufaktur",
+    caseStudySlugs: ["farmasi", "general-dist"],
+    logoSrc: "/logos/satwa_medika_utama.jpg",
+    location: "Bogor, Jawa Barat",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur dan distribusi produk obat hewan ternak, pengendalian persediaan, serta pelaporan keuangan.",
+  },
+  {
+    id: "sehati_bangunan_abadi",
+    slug: "pt-sehati-bangunan-abadi",
+    name: "PT Sehati Bangunan Abadi",
+    industry: "Ritel & Distribusi",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/sehati_bangun_abadi.jpg",
+    location: "Tangerang Selatan, Banten",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional supermarket bahan bangunan modern (Supermarket Bangunan Abadi), pengendalian persediaan, serta pelaporan keuangan.",
+  },
+  {
+    id: "semeru_teknik",
+    slug: "pt-semeru-teknik",
+    name: "PT. Semeru Teknik",
+    industry: "Distribusi",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/semeru_teknik.png",
+    location: "Surabaya, Jawa Timur",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional distribusi mesin diesel, pompa, dan spare part industri, pengendalian stok gudang, serta pelaporan keuangan.",
+  },
+  {
+    id: "truewear_asa_link",
+    slug: "pt-truewear-asa-link",
+    name: "PT Truewear Asa Link",
+    industry: "Manufaktur",
+    caseStudySlugs: ["fashion", "retail-pos"],
+    logoSrc: "/logos/truewear_asa.jpg",
+    location: "Jakarta Selatan & Tangerang, Banten",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur dan ritel pakaian Muslim, pengendalian persediaan koleksi busana, serta pelaporan keuangan.",
+  },
+  {
+    id: "yonasindo_intra_pratama",
+    slug: "pt-yonasindo-intra-pratama",
+    name: "PT Yonasindo Intra Pratama",
+    industry: "Jasa & Lembaga Pelatihan",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/yonasindo_intra_pratama.png",
+    location: "Kota Tangerang, Banten",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung administrasi operasional pelatihan dan penyaluran tenaga kerja, kontrol piutang/pembayaran, serta pelaporan keuangan.",
+  },
+  {
+    id: "sembilan_mitra_abadi",
+    slug: "pt-sembilan-mitra-abadi",
+    name: "PT Sembilan Mitra Abadi",
+    industry: "Distribusi",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/mitra_sembilan_abadi.jpeg",
+    location: "Surabaya, Jawa Timur",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional distribusi alat kesehatan, aktivitas penjualan dan pengiriman, pengendalian stok gudang, serta pelaporan keuangan.",
+  },
+  {
+    id: "mega_bintang_santoso",
+    slug: "pt-mega-bintang-santoso",
+    name: "PT Mega Bintang Santoso",
+    industry: "Distribusi",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/MBS.jpeg",
+    location: "Kabupaten Banjar, Kalimantan Selatan",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional distribusi spare part dan tools teknik, layanan instalasi sistem, pengendalian stok gudang, serta pelaporan keuangan.",
+  },
+  {
+    id: "sinar_bintang_mulia",
+    slug: "pt-sinar-bintang-mulia",
+    name: "PT Sinar Bintang Mulia",
+    industry: "Distribusi",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/SBM.png",
+    location: "Kabupaten Tanah Bumbu, Kalimantan Selatan",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional distribusi suku cadang dan peralatan, pengendalian stok gudang, serta pelaporan keuangan.",
+  },
+  {
+    id: "pamitra_jaya_konstruksi",
+    slug: "pt-pamitra-jaya-konstruksi",
+    name: "PT Pamitra Jaya Konstruksi",
+    industry: "Konstruksi & Energi",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/Pamitra.jpg",
+    location: "Jakarta & Sidoarjo, Jawa Timur",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional kontraktor EPCC industri minyak dan gas, pengadaan material proyek, pengendalian persediaan, serta pelaporan keuangan.",
+  },
+  {
+    id: "gunung_satria_abadi",
+    slug: "cv-gunung-satria-abadi",
+    name: "CV. Gunung Satria Abadi",
+    industry: "Manufaktur",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/gunung_satria.jpg",
+    location: "Kota Banjarmasin, Kalimantan Selatan",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional produksi dan distribusi Teh Gunung Satria, pengendalian stok bahan baku maupun produk jadi, serta pelaporan keuangan.",
+  },
+  {
+    id: "multi_karya_cipta_manunggal",
+    slug: "pt-multi-karya-cipta-manunggal",
+    name: "PT Multi Karya Cipta Manunggal",
+    industry: "Manufaktur",
+    caseStudySlugs: ["fashion", "general-dist"],
+    logoSrc: "/logos/MKCM1.png",
+    location: "Kota Pekalongan, Jawa Tengah",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur tekstil, pengendalian stok dan kualitas, serta pelaporan keuangan.",
+  },
+  {
+    id: "prima_harmoni_industri",
+    slug: "pt-prima-harmoni-industri",
+    name: "PT Prima Harmoni Industri",
+    industry: "Manufaktur",
+    caseStudySlugs: ["general-dist"],
+    logoSrc: "/logos/PHI.png",
+    location: "Kota Tangerang, Banten",
+    description:
+      "Profil perusahaan dan pemanfaatan modul MyERP Plus untuk mendukung operasional manufaktur tembaga, pengendalian persediaan bahan dan produk, serta pelaporan keuangan.",
+  },
 ];
