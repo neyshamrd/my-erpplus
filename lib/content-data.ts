@@ -2127,6 +2127,17 @@ export const siteConfig = {
       successMessage:
         "Pesan Anda telah diteruskan ke tim konsultan PT You profit Indonesia. Kami akan segera menghubungi Anda.",
     },
+    clients: {
+      badge: "Klien Kami",
+      title: "Dipercaya oleh {count}+ perusahaan di berbagai sektor industri",
+      description:
+        "Dari manufaktur, distribusi, hingga jasa dan klinik, mereka menyatukan operasional dan keuangan bersama MyERP Plus.",
+      companiesChip: "Perusahaan Pengguna",
+      sectorsChip: "Sektor Industri",
+      showAllText: "Lihat Semua {count} Klien",
+      showLessText: "Tampilkan Lebih Sedikit",
+      pageLinkText: "Lihat Halaman Pelanggan",
+    },
   },
   video: {
     url: "https://youtu.be/YNyfInLWsnc?si=Fd2mTjsNWbTH40zB",
