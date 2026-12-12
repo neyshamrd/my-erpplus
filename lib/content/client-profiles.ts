@@ -1,3 +1,16 @@
+// Sumber data TUNGGAL untuk semua profil pelanggan.
+// Dipakai oleh:
+//  - halaman daftar pelanggan (/pelanggan) dan halaman detail (/pelanggan/[slug])
+//  - marquee & popup di beranda, serta daftar "Pengguna sektor" di studi kasus
+//    (lewat `trustClients` di bagian bawah file ini, dibentuk otomatis dari `items`)
+//
+// Menambah pelanggan baru: cukup tambah SATU entri di `items`.
+// Field khusus marquee/studi kasus (opsional):
+//  - id             : hanya perlu jika memakai logo SVG cadangan di marquee
+//  - shortLocation  : lokasi singkat untuk popup marquee (jika kosong memakai `location`)
+//  - caseStudySlugs : slug studi kasus sektor tempat pelanggan ini ditampilkan
+//  - row            : "top" | "bottom" untuk memaksa baris marquee (kosong = dibagi otomatis)
+
 export const clientProfiles = {
   backLabel: "Kembali ke Daftar Klien",
   modulesSectionTitle: "Modul MyERP yang Digunakan",
@@ -8,7 +21,10 @@ export const clientProfiles = {
   ctaButton: "Coba Gratis 30 Hari",
   items: {
     "pt-kawata-indonesia": {
+      id: "kawata",
       slug: "pt-kawata-indonesia",
+      caseStudySlugs: ["mesin", "logam"],
+      shortLocation: "Cikarang Utara, Kab. Bekasi",
       companyName: "PT Kawata Indonesia",
       shortName: "Kawata",
       industry: "Manufaktur",
@@ -46,7 +62,10 @@ export const clientProfiles = {
       ],
     },
     "pt-topla-abadi-jaya": {
+      id: "topla",
       slug: "pt-topla-abadi-jaya",
+      caseStudySlugs: ["plastik"],
+      shortLocation: "Cikarang Barat, Kab. Bekasi",
       companyName: "PT Topla Abadi Jaya",
       shortName: "Topla",
       industry: "Plastik Injeksi",
@@ -84,7 +103,10 @@ export const clientProfiles = {
       ],
     },
     "pt-ikuyo-indonesia": {
+      id: "ikuyo",
       slug: "pt-ikuyo-indonesia",
+      caseStudySlugs: ["mesin", "plastik"],
+      shortLocation: "Cikarang Pusat, Kab. Bekasi",
       companyName: "PT Ikuyo Indonesia",
       shortName: "Ikuyo",
       industry: "Manufaktur Komponen",
@@ -122,7 +144,10 @@ export const clientProfiles = {
       ],
     },
     "pt-motasa-indonesia": {
+      id: "motasa",
       slug: "pt-motasa-indonesia",
+      caseStudySlugs: ["rempah"],
+      shortLocation: "Mojosari, Kab. Mojokerto",
       companyName: "PT Motasa Indonesia",
       shortName: "Motasa",
       industry: "Manufaktur",
@@ -160,7 +185,10 @@ export const clientProfiles = {
       ],
     },
     "pt-narumi-indonesia-mfg": {
+      id: "narumi",
       slug: "pt-narumi-indonesia-mfg",
+      caseStudySlugs: ["logam", "mesin"],
+      shortLocation: "Cikarang Selatan, Kab. Bekasi",
       companyName: "PT Narumi Indonesia Mfg (NIM)",
       shortName: "Narumi (NIM)",
       industry: "Manufaktur Keramik",
@@ -198,7 +226,10 @@ export const clientProfiles = {
       ],
     },
     "pt-prima-copper-industri": {
+      id: "pci",
       slug: "pt-prima-copper-industri",
+      caseStudySlugs: ["logam", "mesin"],
+      shortLocation: "Batuceper, Tangerang",
       companyName: "PT Prima Copper Industri",
       shortName: "Prima Copper",
       industry: "Pengolahan Logam",
@@ -236,7 +267,10 @@ export const clientProfiles = {
       ],
     },
     "pt-unggul-jaya-sejahtera": {
+      id: "ujs",
       slug: "pt-unggul-jaya-sejahtera",
+      caseStudySlugs: ["tekstil"],
+      shortLocation: "Tirto, Kota Pekalongan",
       companyName: "PT Unggul Jaya Sejahtera",
       shortName: "Unggul Jaya",
       industry: "Alat Kesehatan",
@@ -280,7 +314,10 @@ export const clientProfiles = {
       ],
     },
     "pt-nanda-persada-transport": {
+      id: "npt",
       slug: "pt-nanda-persada-transport",
+      caseStudySlugs: ["ekspedisi"],
+      shortLocation: "Pulogadung, Jakarta Timur",
       companyName: "PT Nanda Persada Transport",
       shortName: "Nanda Persada",
       industry: "Ekspedisi & Logistik",
@@ -319,6 +356,8 @@ export const clientProfiles = {
     },
     "klinik-beauty-medika": {
       slug: "klinik-beauty-medika",
+      caseStudySlugs: ["alkes"],
+      shortLocation: "Lowokwaru, Jawa Timur",
       companyName: "Klinik Beauty Medika",
       shortName: "Beauty Medika",
       industry: "Klinik Kesehatan & Kecantikan",
@@ -364,6 +403,8 @@ export const clientProfiles = {
     },
     "pt-berliando-mitra-abadi": {
       slug: "pt-berliando-mitra-abadi",
+      caseStudySlugs: ["alkes"],
+      shortLocation: "Kota Denpasar, Bali",
       companyName: "PT Berliando Mitra Abadi",
       shortName: "Berliando Mitra Abadi",
       industry: "Alat Kesehatan",
@@ -402,6 +443,8 @@ export const clientProfiles = {
     },
     "pt-bumi-perkasa-lancar": {
       slug: "pt-bumi-perkasa-lancar",
+      caseStudySlugs: ["mesin"],
+      shortLocation: "Kota Semarang, Jawa Tengah",
       companyName: "PT Bumi Perkasa Lancar",
       shortName: "Bumi Perkasa Lancar",
       industry: "Manufaktur Sepeda",
@@ -447,6 +490,8 @@ export const clientProfiles = {
     },
     "pt-cahaya-mitra-perkasa": {
       slug: "pt-cahaya-mitra-perkasa",
+      caseStudySlugs: ["general-dist", "jasa"],
+      shortLocation: "Kab. Tanah Bumbu, Kalimantan Selatan",
       companyName: "PT Cahaya Mitra Perkasa",
       shortName: "Cahaya Mitra Perkasa",
       industry: "Distributor Sparepart dan Bengkel Otomotif",
@@ -486,6 +531,8 @@ export const clientProfiles = {
     },
     "pt-enshu-indonesia": {
       slug: "pt-enshu-indonesia",
+      caseStudySlugs: ["mesin"],
+      shortLocation: "Kabupaten Bekasi, Jawa Barat",
       companyName: "PT. Enshu Indonesia",
       shortName: "Enshu Indonesia",
       industry: "Manufaktur Mesin Produksi",
@@ -531,6 +578,8 @@ export const clientProfiles = {
     },
     "kap-hari-purnomo-jaswadi": {
       slug: "kap-hari-purnomo-jaswadi",
+      caseStudySlugs: ["jasa"],
+      shortLocation: "Perum Griya Shanta H-416, Kota Malang",
       companyName: "KAP Hari Purnomo & Jaswadi",
       shortName: "KAP HJA Malang",
       industry: "Jasa Audit, Asurans & Konsultansi Akuntansi",
@@ -576,6 +625,8 @@ export const clientProfiles = {
     },
     "pt-gloper-prima-mandiri": {
       slug: "pt-gloper-prima-mandiri",
+      caseStudySlugs: ["general-dist", "alkes"],
+      shortLocation: "Parit Tokaya, Kalimantan Barat",
       companyName: "PT. Gloper Prima Mandiri",
       shortName: "Gloper Prima Mandiri",
       industry: "Distributor Alat Kesehatan & Laboratorium",
@@ -621,6 +672,8 @@ export const clientProfiles = {
     },
     "pt-high-ace-industries": {
       slug: "pt-high-ace-industries",
+      caseStudySlugs: ["logam", "mesin"],
+      shortLocation: "Serang, Jawa Barat",
       companyName: "PT. High Ace Industries",
       shortName: "High Ace Industries",
       industry: "Manufaktur Peralatan Dapur & Rumah Tangga",
@@ -666,6 +719,8 @@ export const clientProfiles = {
     },
     "pt-nusantara-andalan-indo-kencana": {
       slug: "pt-nusantara-andalan-indo-kencana",
+      caseStudySlugs: ["logam", "mesin"],
+      shortLocation: "Jatiuwung, Tangerang",
       companyName: "PT. Nusantara Andalan Indo Kencana",
       shortName: "Nusantara Andalan Indo Kencana",
       industry: "Manufaktur Komponen & Suku Cadang Alat Berat",
@@ -711,6 +766,8 @@ export const clientProfiles = {
     },
     "pt-ono-kreasi-gasindo": {
       slug: "pt-ono-kreasi-gasindo",
+      caseStudySlugs: ["mesin", "jasa"],
+      shortLocation: "Bantargebang, Bekasi",
       companyName: "PT. Ono Kreasi Gasindo",
       shortName: "Ono Kreasi Gasindo",
       industry: "Distribusi & Peralatan Sistem Gas Industri",
@@ -756,6 +813,8 @@ export const clientProfiles = {
     },
     "pt-ono-teknologi-indonesia": {
       slug: "pt-ono-teknologi-indonesia",
+      caseStudySlugs: ["general-dist", "jasa"],
+      shortLocation: "Batulicin, Tanah Bumbu",
       companyName: "PT. Ono Teknologi Indonesia",
       shortName: "Ono Teknologi Indonesia",
       industry: "Solusi IT, Perangkat Digital & Layanan Multimedia",
@@ -801,6 +860,8 @@ export const clientProfiles = {
     },
     "pt-o-well-indonesia": {
       slug: "pt-o-well-indonesia",
+      caseStudySlugs: ["general-dist", "bangunan"],
+      shortLocation: "Cikarang Pusat, Bekasi",
       companyName: "PT. O Well Indonesia",
       shortName: "O Well Indonesia",
       industry: "Perdagangan Cat, Bahan Kimia, Peralatan Pengecatan & LED",
@@ -846,6 +907,8 @@ export const clientProfiles = {
     },
     "pt-supa-surya-niaga": {
       slug: "pt-supa-surya-niaga",
+      caseStudySlugs: ["rempah"],
+      shortLocation: "Gedangan, Sidoarjo",
       companyName: "PT. Supa Surya Niaga",
       shortName: "Supa Surya Niaga",
       industry: "Manufaktur & Pemasok Bahan Pangan Rempah",
@@ -891,6 +954,8 @@ export const clientProfiles = {
     },
     "pr-ud-putra-bintang-timur": {
       slug: "pr-ud-putra-bintang-timur",
+      caseStudySlugs: ["tembakau"],
+      shortLocation: "Bululawang, Malang",
       companyName: "PR. UD. Putra Bintang Timur",
       shortName: "PR UD Putra Bintang Timur",
       industry: "Manufaktur Hasil Tembakau (Rokok)",
@@ -936,6 +1001,8 @@ export const clientProfiles = {
     },
     "pt-putra-cananda-mandiri": {
       slug: "pt-putra-cananda-mandiri",
+      caseStudySlugs: ["plastik", "general-dist"],
+      shortLocation: "Jakarta & Tangerang, Banten",
       companyName: "PT. Putra Cananda Mandiri",
       shortName: "Putra Cananda Mandiri",
       industry: "Manufaktur & Distributor Produk Plastik Industri",
@@ -981,6 +1048,8 @@ export const clientProfiles = {
     },
     "pt-satwa-medika-utama": {
       slug: "pt-satwa-medika-utama",
+      caseStudySlugs: ["farmasi", "general-dist"],
+      shortLocation: "Bogor, Jawa Barat",
       companyName: "PT Satwa Medika Utama",
       shortName: "Satwa Medika Utama",
       industry: "Manufaktur & Distributor Farmasi / Obat Hewan Ternak",
@@ -1026,6 +1095,8 @@ export const clientProfiles = {
     },
     "pt-sehati-bangunan-abadi": {
       slug: "pt-sehati-bangunan-abadi",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Tangerang Selatan, Banten",
       companyName: "PT Sehati Bangunan Abadi",
       shortName: "Sehati Bangunan Abadi",
       industry: "Ritel & Supermarket Bahan Bangunan Modern",
@@ -1071,6 +1142,8 @@ export const clientProfiles = {
     },
     "pt-semeru-teknik": {
       slug: "pt-semeru-teknik",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Surabaya, Jawa Timur",
       companyName: "PT. Semeru Teknik",
       shortName: "Semeru Teknik",
       industry: "Distributor Mesin Diesel, Pompa & Spare Part Industri",
@@ -1116,6 +1189,8 @@ export const clientProfiles = {
     },
     "pt-truewear-asa-link": {
       slug: "pt-truewear-asa-link",
+      caseStudySlugs: ["fashion", "retail-pos"],
+      shortLocation: "Jakarta Selatan & Tangerang, Banten",
       companyName: "PT Truewear Asa Link",
       shortName: "Truewear Asa Link",
       industry: "Manufaktur & Ritel Pakaian Muslim (Modest Fashion)",
@@ -1161,6 +1236,8 @@ export const clientProfiles = {
     },
     "pt-yonasindo-intra-pratama": {
       slug: "pt-yonasindo-intra-pratama",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Kota Tangerang, Banten",
       companyName: "PT Yonasindo Intra Pratama",
       shortName: "Yonasindo Intra Pratama",
       industry: "Lembaga Pelatihan Kerja (LPK) & Penyaluran Tenaga Kerja",
@@ -1206,6 +1283,8 @@ export const clientProfiles = {
     },
     "pt-sembilan-mitra-abadi": {
       slug: "pt-sembilan-mitra-abadi",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Surabaya, Jawa Timur",
       companyName: "PT Sembilan Mitra Abadi",
       shortName: "Sembilan Mitra Abadi",
       industry: "Distributor Alat Kesehatan (Alkes)",
@@ -1251,6 +1330,8 @@ export const clientProfiles = {
     },
     "pt-mega-bintang-santoso": {
       slug: "pt-mega-bintang-santoso",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Kabupaten Banjar, Kalimantan Selatan",
       companyName: "PT Mega Bintang Santoso",
       shortName: "Mega Bintang Santoso",
       industry: "General Distributor Spare Part, Tools Teknik & Jasa Instalasi",
@@ -1296,6 +1377,8 @@ export const clientProfiles = {
     },
     "pt-sinar-bintang-mulia": {
       slug: "pt-sinar-bintang-mulia",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Kabupaten Tanah Bumbu, Kalimantan Selatan",
       companyName: "PT Sinar Bintang Mulia",
       shortName: "Sinar Bintang Mulia",
       industry: "General Distributor Spare Part, Peralatan & Pompa Irigasi",
@@ -1341,6 +1424,8 @@ export const clientProfiles = {
     },
     "pt-pamitra-jaya-konstruksi": {
       slug: "pt-pamitra-jaya-konstruksi",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Jakarta & Sidoarjo, Jawa Timur",
       companyName: "PT Pamitra Jaya Konstruksi",
       shortName: "Pamitra Jaya Konstruksi",
       industry: "Kontraktor EPCC Energi, Minyak & Gas (Oil & Gas)",
@@ -1386,6 +1471,8 @@ export const clientProfiles = {
     },
     "cv-gunung-satria-abadi": {
       slug: "cv-gunung-satria-abadi",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Kota Banjarmasin, Kalimantan Selatan",
       companyName: "CV. Gunung Satria Abadi",
       shortName: "Gunung Satria Abadi",
       industry: "Manufaktur & Pengemasan Produk Olahan Teh",
@@ -1431,6 +1518,8 @@ export const clientProfiles = {
     },
     "pt-multi-karya-cipta-manunggal": {
       slug: "pt-multi-karya-cipta-manunggal",
+      caseStudySlugs: ["fashion", "general-dist"],
+      shortLocation: "Kota Pekalongan, Jawa Tengah",
       companyName: "PT Multi Karya Cipta Manunggal",
       shortName: "Multi Karya Cipta Manunggal",
       industry: "Manufaktur Tekstil",
@@ -1476,6 +1565,8 @@ export const clientProfiles = {
     },
     "pt-prima-harmoni-industri": {
       slug: "pt-prima-harmoni-industri",
+      caseStudySlugs: ["general-dist"],
+      shortLocation: "Kota Tangerang, Banten",
       companyName: "PT Prima Harmoni Industri",
       shortName: "Prima Harmoni Industri",
       industry: "Manufaktur Tembaga & Produk Industri",
@@ -1521,3 +1612,47 @@ export const clientProfiles = {
     },
   },
 };
+
+/* -------------------------------------------------------------------------- */
+/*  Turunan otomatis untuk marquee beranda & daftar pelanggan per sektor      */
+/*  (tidak perlu diedit: dibentuk dari `clientProfiles.items` di atas)        */
+/* -------------------------------------------------------------------------- */
+
+type ClientProfileSource = {
+  id?: string;
+  slug: string;
+  companyName: string;
+  industry: string;
+  location: string;
+  shortLocation?: string;
+  logoSrc?: string;
+  caseStudySlugs?: string[];
+  row?: "top" | "bottom";
+  aboutCompany?: string[];
+};
+
+export type TrustClient = {
+  id: string;
+  slug: string;
+  name: string;
+  industry: string;
+  logoSrc?: string;
+  location: string;
+  aboutCompany: string[];
+  caseStudySlugs: string[];
+  row?: "top" | "bottom";
+};
+
+export const trustClients: TrustClient[] = Object.values(
+  clientProfiles.items as unknown as Record<string, ClientProfileSource>
+).map((item) => ({
+  id: item.id ?? item.slug,
+  slug: item.slug,
+  name: item.companyName,
+  industry: item.industry,
+  logoSrc: item.logoSrc,
+  location: item.shortLocation ?? item.location,
+  aboutCompany: item.aboutCompany ?? [],
+  caseStudySlugs: item.caseStudySlugs ?? [],
+  row: item.row,
+}));

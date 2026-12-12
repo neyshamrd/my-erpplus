@@ -1,5 +1,4 @@
-import { clientProfiles } from "./content/client-profiles";
-import { trustClients } from "./content/trust-clients";
+import { clientProfiles, trustClients } from "./content/client-profiles";
 import { faq } from "./content/faq";
 
 export const siteConfig = {

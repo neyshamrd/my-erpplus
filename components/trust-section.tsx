@@ -16,7 +16,8 @@ type Client = {
   industry: string;
   logoSrc?: string;
   location?: string;
-  description?: string;
+  /** Paragraf profil perusahaan (dari `aboutCompany` di client-profiles.ts) */
+  aboutCompany?: string[];
   /** Opsional: paksa klien tampil di baris tertentu. Jika kosong, dibagi otomatis. */
   row?: ClientRow;
 };
@@ -33,9 +34,11 @@ const { title: trustTitle } = siteConfig.trust;
 const clients: Client[] = siteConfig.trust.clients as Client[];
 
 // Tujuan tombol "Lihat selengkapnya" (halaman daftar semua pelanggan).
-// Halaman ini belum dibuat, jadi sementara akan menampilkan 404.
 const ALL_CLIENTS_HREF = "/pelanggan/";
 const ALL_CLIENTS_LABEL = "Selengkapnya";
+
+// Jumlah paragraf aboutCompany yang ditampilkan di popup (tiap paragraf dipotong 6 baris)
+const POPUP_ABOUT_PARAGRAPHS = 1;
 
 // Jumlah kartu minimal dalam satu set agar marquee tidak punya celah di layar lebar
 const MIN_CARDS_PER_SET = 8;
@@ -263,6 +266,11 @@ function ClientPopupCard({
   onClose: () => void;
 }) {
   const { client } = active;
+  const aboutParagraphs = (client.aboutCompany ?? []).slice(
+    0,
+    POPUP_ABOUT_PARAGRAPHS
+  );
+
   const cardWidth = 320;
   const margin = 12;
   const viewportW = typeof window !== "undefined" ? window.innerWidth : 1200;
@@ -274,7 +282,8 @@ function ClientPopupCard({
     viewportW - cardWidth - margin
   );
 
-  const estimatedHeight = 270;
+  // Perkiraan tinggi popup: bagian tetap + tinggi tiap paragraf profil
+  const estimatedHeight = 200 + aboutParagraphs.length * 130;
   const showAbove = active.rect.top > estimatedHeight + 16;
   const top = showAbove
     ? Math.max(margin, active.rect.top - estimatedHeight - 10)
@@ -321,11 +330,18 @@ function ClientPopupCard({
         )}
       </div>
 
-      {/* Deskripsi singkat profil perusahaan */}
-      {client.description && (
-        <p className="mt-3 text-xs leading-relaxed text-slate-600">
-          {client.description}
-        </p>
+      {/* Profil perusahaan (aboutCompany) */}
+      {aboutParagraphs.length > 0 && (
+        <div className="mt-3 space-y-2">
+          {aboutParagraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className="line-clamp-6 text-xs leading-relaxed text-slate-600"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
       )}
 
       <div className="mt-4 border-t border-slate-100 pt-3">
