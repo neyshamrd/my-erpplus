@@ -1,5 +1,16 @@
 import { clientProfiles, trustClients } from "./content/client-profiles";
 import { faq } from "./content/faq";
+import {
+  ARTIKEL_DATA,
+  ARTIKEL_CATEGORIES,
+  getArtikelBySlug,
+  getAdjacentArtikel,
+} from "./content/artikel";
+import type {
+  ArticleItem,
+  ArticleSection,
+  ArtikelCategory,
+} from "./content/artikel";
 
 export const siteConfig = {
   nav: {
@@ -98,7 +109,7 @@ export const siteConfig = {
           },
           {
             title: "Panduan & Artikel",
-            href: "/resource/panduan",
+            href: "/panduan",
             iconName: "BookOpen",
             color: "amber",
             description: "Artikel, tips operasional, dan wawasan implementasi ERP.",
@@ -2385,4 +2396,13 @@ tentangPerusahaan: {
     },
   },
 faq,
+articles: {
+    metaTitle: "Panduan & Artikel - MyERP Plus",
+    metaDescription:
+      "Wawasan operasional bisnis, integritas proses, manajemen stok, dan keuangan terintegrasi bersama MyERP Plus.",
+    heading: "Seluruh Panduan & Artikel",
+    searchPlaceholder: "Cari panduan, artikel, atau topik operasional...",
+    categories: ARTIKEL_CATEGORIES,
+    items: ARTIKEL_DATA,
+  },
 };

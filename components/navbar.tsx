@@ -51,7 +51,7 @@ const MENU_GROUPS: Record<string, GroupConfig[]> = {
     {
       label: "Panduan & Literasi",
       iconName: "BookOpen",
-      hrefs: ["/resource/panduan", "/dokumen", "/resource/changelog", "/faq"],
+      hrefs: ["/panduan", "/dokumen", "/faq"],
     },
     {
       // Daftar Pelanggan + satu entri "Studi Kasus" (alamatnya ke studi kasus pertama)
