@@ -39,7 +39,7 @@ async function StudiKasusContent({ params }: PageProps) {
   // Slug yang tidak ada di data menampilkan halaman 404
   if (!detailItems[slug]) notFound();
 
-  return <StudiKasusDetail slug={slug} />;
+  return <StudiKasusDetail slug={slug} locale="id" />;
 }
 
 export default function StudiKasusPage({ params }: PageProps) {

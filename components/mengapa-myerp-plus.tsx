@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Layers, Sparkles } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 
 type ReasonItem = {
   id: string;
@@ -30,6 +31,24 @@ type MengapaConfig = {
   };
 };
 
+type MengapaMyerpPlusPageProps = {
+  locale?: Locale;
+};
+
+function toLocalizedHref(href: string, locale: Locale): string {
+  if (!href) return localizePath("/", locale);
+  if (
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("#")
+  ) {
+    return href;
+  }
+  return localizePath(href, locale);
+}
+
 /** Lompat langsung ke paling atas halaman, tanpa animasi gulir */
 function jumpToTop() {
   if (typeof window === "undefined") return;
@@ -40,9 +59,14 @@ function jumpToTop() {
   root.style.scrollBehavior = previous;
 }
 
-export function MengapaMyerpPlusPage() {
-  const data = (siteConfig as unknown as { mengapaMyerpPlus: MengapaConfig })
-    .mengapaMyerpPlus;
+export function MengapaMyerpPlusPage({
+  locale = "id",
+}: MengapaMyerpPlusPageProps) {
+  const activeConfig = getSiteConfig(locale) as unknown as {
+    mengapaMyerpPlus: MengapaConfig;
+    trial: { formUrl: string };
+  };
+  const data = activeConfig.mengapaMyerpPlus;
 
   // Setiap halaman ini dibuka, langsung mulai dari paling atas
   // (dilewati jika alamat memakai #bagian agar tautan anchor tetap berfungsi)
@@ -71,7 +95,7 @@ export function MengapaMyerpPlusPage() {
 
           <div className="mt-9 flex justify-center">
             <a
-              href={siteConfig.trial.formUrl}
+              href={activeConfig.trial.formUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-blue-700"
@@ -148,7 +172,7 @@ export function MengapaMyerpPlusPage() {
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={siteConfig.trial.formUrl}
+              href={activeConfig.trial.formUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-blue-700"
@@ -158,7 +182,7 @@ export function MengapaMyerpPlusPage() {
             </a>
 
             <Link
-              href={data.cta.secondaryHref}
+              href={toLocalizedHref(data.cta.secondaryHref, locale)}
               className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-[13px] font-bold text-slate-800 transition-colors hover:bg-slate-100"
             >
               {data.cta.secondaryLabel}

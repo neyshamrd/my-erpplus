@@ -5,7 +5,45 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Briefcase, Factory, Truck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import type { Locale } from "@/lib/i18n";
+
+type IndustryItem = {
+  id: string;
+  accent: string;
+  tag: string;
+  title: string;
+  description: string;
+  capabilities: string[];
+  href: string;
+  ctaText: string;
+  image: string;
+};
+
+type IndustryConfig = {
+  badge: string;
+  title: string;
+  introBefore: string;
+  introBrand: string;
+  introAfter: string;
+  capabilityLabel: string;
+  items: IndustryItem[];
+};
+
+type IndustrySolutionsProps = {
+  locale?: Locale;
+};
+
+/**
+ * Menambahkan awalan /en untuk link internal saat bahasa Inggris.
+ * Link eksternal, anchor, dan link yang sudah berawalan /en dibiarkan.
+ */
+function localizeHref(href: string, locale: Locale): string {
+  if (locale !== "en") return href;
+  if (!href.startsWith("/")) return href;
+  if (href === "/en" || href.startsWith("/en/")) return href;
+  return href === "/" ? "/en" : `/en${href}`;
+}
 
 // Ikon tiap kelompok industri
 const iconMap: Record<string, LucideIcon> = {
@@ -33,8 +71,9 @@ const accentMap: Record<string, { icon: string; tag: string; button: string }> =
   },
 };
 
-export function IndustrySolutions() {
-  const data = siteConfig.industry;
+export function IndustrySolutions({ locale = "id" }: IndustrySolutionsProps) {
+  const config = getSiteConfig(locale) as unknown as { industry: IndustryConfig };
+  const data = config.industry;
   const [activeId, setActiveId] = useState<string>(data.items[0].id);
 
   return (
@@ -203,7 +242,7 @@ export function IndustrySolutions() {
                   </div>
 
                   <Link
-                    href={item.href}
+                    href={localizeHref(item.href, locale)}
                     tabIndex={isActive ? 0 : -1}
                     onClick={(e) => e.stopPropagation()}
                     className={`mt-4 inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors ${accent.button}`}

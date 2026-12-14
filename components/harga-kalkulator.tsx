@@ -9,7 +9,8 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import type { Locale } from "@/lib/i18n";
 import { useDemoModal } from "./demo-modal";
 
 type Cycle = {
@@ -71,6 +72,148 @@ type ServiceItem = {
   price: number;
 };
 
+type HargaConfig = {
+  plans: Plan[];
+  cycles: Cycle[];
+  defaultPlan: string;
+  defaultCycle: string;
+  discountAddOns: boolean;
+  whatsapp: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  cycleNote: string;
+  step1Badge: string;
+  step1Title: string;
+  step2Badge: string;
+  step2Title: string;
+  step2Subtitle: string;
+  compareTitle: string;
+  compareSubtitle: string;
+  perMonth: string;
+  chosenLabel: string;
+  chooseLabel: string;
+  addOns: {
+    menus: MenuBundle[];
+    services: ServiceItem[];
+    user: {
+      price: number;
+      max: number;
+      title: string;
+      hint: string;
+      label: string;
+      perUser: string;
+      baseLabel: string;
+      baseUnlimited: string;
+      baseUser: string;
+    };
+    menuTitle: string;
+    menuHint: string;
+    menuIncluded: string;
+    serviceTitle: string;
+    serviceHint: string;
+    serviceIncluded: string;
+  };
+  summary: {
+    label: string;
+    reset: string;
+    usersLabel: string;
+    menuCountLabel: string;
+    packageLabel: string;
+    menuLabel: string;
+    userLabel: string;
+    serviceLabel: string;
+    unavailable: string;
+    estimateLabel: string;
+    waButton: string;
+    demoButton: string;
+  };
+  faq: {
+    badge: string;
+    title: string;
+    items: { question: string; answer: string }[];
+  };
+};
+
+type HargaKalkulatorProps = {
+  locale?: Locale;
+};
+
+/* -------------------------------------------------------------------------- */
+/*  Teks UI yang tidak berasal dari siteConfig (per bahasa)                   */
+/* -------------------------------------------------------------------------- */
+
+type UiText = {
+  cycleGroupLabel: string;
+  decreaseUserLabel: string;
+  increaseUserLabel: string;
+  oneTimeTitle: string;
+  oneTimeTotalLabel: string;
+  perMonthShort: string;
+  unlimited: string;
+  menuWord: string;
+  userWord: (count: number) => string;
+  waCustom: (planName: string) => string;
+  waGreeting: string;
+  waEdition: string;
+  waCycle: string;
+  waExtraUser: string;
+  waExtraMenus: string;
+  waServices: string;
+  waEstimate: (amount: string) => string;
+  waOneTime: string;
+  waClosing: string;
+};
+
+const UI_TEXT: { id: UiText; en: UiText } = {
+  id: {
+    cycleGroupLabel: "Siklus tagihan",
+    decreaseUserLabel: "Kurangi user aktif",
+    increaseUserLabel: "Tambah user aktif",
+    oneTimeTitle: "Biaya sekali bayar",
+    oneTimeTotalLabel: "Total sekali bayar",
+    perMonthShort: "/bln",
+    unlimited: "Unlimited",
+    menuWord: "Menu",
+    userWord: () => "User",
+    waCustom: (planName) =>
+      `Halo PT You profit Indonesia, saya tertarik dengan paket ${planName} MyERP Plus. Mohon dijadwalkan konsultasi untuk kebutuhan perusahaan kami.`,
+    waGreeting:
+      "Halo PT You profit Indonesia, saya tertarik dengan paket MyERP Plus:",
+    waEdition: "Edisi",
+    waCycle: "Siklus",
+    waExtraUser: "Extra User",
+    waExtraMenus: "Menu Tambahan",
+    waServices: "Layanan",
+    waEstimate: (amount) => `Estimasi: ${amount} per bulan`,
+    waOneTime: "Biaya Sekali Bayar",
+    waClosing: "Mohon informasi penawaran resminya.",
+  },
+  en: {
+    cycleGroupLabel: "Billing cycle",
+    decreaseUserLabel: "Decrease active users",
+    increaseUserLabel: "Add active users",
+    oneTimeTitle: "One-time fees",
+    oneTimeTotalLabel: "One-time total",
+    perMonthShort: "/mo",
+    unlimited: "Unlimited",
+    menuWord: "Menu",
+    userWord: (count) => (count === 1 ? "User" : "Users"),
+    waCustom: (planName) =>
+      `Hello PT You profit Indonesia, I am interested in the MyERP Plus ${planName} package. Please schedule a consultation for our company's needs.`,
+    waGreeting:
+      "Hello PT You profit Indonesia, I am interested in the MyERP Plus package:",
+    waEdition: "Edition",
+    waCycle: "Cycle",
+    waExtraUser: "Extra Users",
+    waExtraMenus: "Additional Menus",
+    waServices: "Services",
+    waEstimate: (amount) => `Estimate: ${amount} per month`,
+    waOneTime: "One-time Fees",
+    waClosing: "Please send me the official quotation.",
+  },
+};
+
 // Font monospace untuk angka (sama dengan testimoni.tsx)
 const monoFont =
   "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
@@ -80,13 +223,11 @@ const monoStyle = { fontFamily: monoFont };
 const formatRupiah = (value: number) =>
   "Rp" + Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-// Teks rincian layanan sekali bayar di kartu ringkasan
-const ONE_TIME_TITLE = "Biaya sekali bayar";
-const ONE_TIME_TOTAL_LABEL = "Total sekali bayar";
-
-export function HargaKalkulator() {
+export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
   const { openDemo } = useDemoModal();
-  const data = siteConfig.harga;
+  const t = locale === "en" ? UI_TEXT.en : UI_TEXT.id;
+  const config = getSiteConfig(locale) as unknown as { harga: HargaConfig };
+  const data = config.harga;
   const plans: Plan[] = data.plans;
   const cycles: Cycle[] = data.cycles;
   const menus: MenuBundle[] = data.addOns.menus;
@@ -168,8 +309,10 @@ export function HargaKalkulator() {
 
   // Label ringkasan
   const totalUsersLabel =
-    plan.userBase === null ? "Unlimited" : `${plan.userBase + usersExtra} User`;
-  const menuCountLabel = addOnsOn ? `${chargeableMenus.length} Menu` : "-";
+    plan.userBase === null
+      ? t.unlimited
+      : `${plan.userBase + usersExtra} ${t.userWord(plan.userBase + usersExtra)}`;
+  const menuCountLabel = addOnsOn ? `${chargeableMenus.length} ${t.menuWord}` : "-";
   const baseText =
     plan.userBase === null
       ? `${userAddOn.baseLabel} ${plan.name}: ${userAddOn.baseUnlimited}.`
@@ -178,25 +321,29 @@ export function HargaKalkulator() {
   // Link WhatsApp membawa seluruh hasil perhitungan
   let waText: string;
   if (plan.priceType === "custom") {
-    waText = `Halo PT You profit Indonesia, saya tertarik dengan paket ${plan.name} MyERP Plus. Mohon dijadwalkan konsultasi untuk kebutuhan perusahaan kami.`;
+    waText = t.waCustom(plan.name);
   } else {
     const lines = [
-      "Halo PT You profit Indonesia, saya tertarik dengan paket MyERP Plus:",
-      `- Edisi: ${plan.name}`,
-      `- Siklus: ${cycle.id}`,
-      `- Extra User: +${usersExtra}`,
+      t.waGreeting,
+      `- ${t.waEdition}: ${plan.name}`,
+      `- ${t.waCycle}: ${cycle.id}`,
+      `- ${t.waExtraUser}: +${usersExtra}`,
     ];
     if (chargeableMenus.length > 0) {
-      lines.push(`- Menu Tambahan: ${chargeableMenus.map((m) => m.name).join(", ")}`);
+      lines.push(
+        `- ${t.waExtraMenus}: ${chargeableMenus.map((m) => m.name).join(", ")}`
+      );
     }
     if (activeServices.length > 0) {
-      lines.push(`- Layanan: ${activeServices.map((s) => s.name).join(", ")}`);
+      lines.push(
+        `- ${t.waServices}: ${activeServices.map((s) => s.name).join(", ")}`
+      );
     }
-    lines.push(`- Estimasi: ${formatRupiah(monthlyTotal)} per bulan`);
+    lines.push(`- ${t.waEstimate(formatRupiah(monthlyTotal))}`);
     if (serviceCost > 0) {
-      lines.push(`- Biaya Sekali Bayar: ${formatRupiah(serviceCost)}`);
+      lines.push(`- ${t.waOneTime}: ${formatRupiah(serviceCost)}`);
     }
-    lines.push("Mohon informasi penawaran resminya.");
+    lines.push(t.waClosing);
     waText = lines.join("\n");
   }
   const waParams = new URLSearchParams({
@@ -261,7 +408,7 @@ export function HargaKalkulator() {
             <div className="mt-8 flex flex-col items-center gap-2">
               <div
                 role="group"
-                aria-label="Siklus tagihan"
+                aria-label={t.cycleGroupLabel}
                 className="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl border border-slate-200 bg-white p-1"
               >
                 {cycles.map((c) => {
@@ -436,7 +583,7 @@ export function HargaKalkulator() {
                                   >
                                     {included
                                       ? data.addOns.menuIncluded
-                                      : `+${formatRupiah(addOnPrice(menu.price))}/bln`}
+                                      : `+${formatRupiah(addOnPrice(menu.price))}${t.perMonthShort}`}
                                   </span>
                                 </span>
                                 <span className="mt-2 flex flex-wrap gap-1.5">
@@ -493,7 +640,7 @@ export function HargaKalkulator() {
                             type="button"
                             onClick={() => setExtraUsers((v) => Math.max(0, v - 1))}
                             disabled={!addOnsOn || extraUsers === 0}
-                            aria-label="Kurangi user aktif"
+                            aria-label={t.decreaseUserLabel}
                             className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             <Minus className="h-4 w-4" />
@@ -503,7 +650,7 @@ export function HargaKalkulator() {
                             style={monoStyle}
                             aria-live="polite"
                           >
-                            +{usersExtra} User
+                            +{usersExtra} {t.userWord(usersExtra)}
                           </span>
                           <button
                             type="button"
@@ -511,7 +658,7 @@ export function HargaKalkulator() {
                               setExtraUsers((v) => Math.min(userAddOn.max, v + 1))
                             }
                             disabled={!addOnsOn || extraUsers >= userAddOn.max}
-                            aria-label="Tambah user aktif"
+                            aria-label={t.increaseUserLabel}
                             className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             <Plus className="h-4 w-4" />
@@ -693,7 +840,7 @@ export function HargaKalkulator() {
                 {/* Rincian biaya sekali bayar: hanya tampil bila ada layanan berbayar yang dipilih */}
                 {activeServices.length > 0 && (
                   <div className="mt-5 border-t border-white/10 pt-4">
-                    <p className="text-[10px] text-slate-400">{ONE_TIME_TITLE}</p>
+                    <p className="text-[10px] text-slate-400">{t.oneTimeTitle}</p>
                     <ul className="mt-2 space-y-2.5">
                       {activeServices.map((service) => (
                         <li key={service.id}>
@@ -716,7 +863,7 @@ export function HargaKalkulator() {
                     </ul>
                     <div className="mt-3 flex items-start justify-between gap-3 border-t border-white/10 pt-3 text-[11px]">
                       <span className="font-bold text-white">
-                        {ONE_TIME_TOTAL_LABEL}
+                        {t.oneTimeTotalLabel}
                       </span>
                       <span
                         className="text-right font-bold text-white"
@@ -819,7 +966,7 @@ export function HargaKalkulator() {
                           style={monoStyle}
                         >
                           {cycle.discount > 0
-                            ? `${formatRupiah(p.monthlyPrice)}/bln`
+                            ? `${formatRupiah(p.monthlyPrice)}${t.perMonthShort}`
                             : ""}
                         </p>
                         <p

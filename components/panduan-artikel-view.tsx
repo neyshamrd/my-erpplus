@@ -12,11 +12,17 @@ import {
   BookOpen,
   RotateCcw,
 } from "lucide-react";
-import type { ArticleItem, ArtikelCategory } from "@/lib/content/artikel";
+import {
+  getLocalizedArticle,
+  type ArticleItem,
+  type ArtikelCategory,
+} from "@/lib/content/artikel";
+import { localizePath, type Locale } from "@/lib/i18n";
 
 interface PanduanArtikelViewProps {
   articles: ArticleItem[];
   categories: readonly ArtikelCategory[];
+  locale?: Locale;
   heading?: string;
   searchPlaceholder?: string;
   baseDetailPath?: string;
@@ -24,10 +30,41 @@ interface PanduanArtikelViewProps {
 
 type SortOrder = "newest" | "shortest";
 
-function formatTanggalIndo(isoDate: string): string {
+const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
+  Semua: { id: "Semua", en: "All" },
+  All: { id: "Semua", en: "All" },
+  "Keuangan & Pajak": { id: "Keuangan & Pajak", en: "Finance & Tax" },
+  "Finance & Tax": { id: "Keuangan & Pajak", en: "Finance & Tax" },
+  Manufaktur: { id: "Manufaktur", en: "Manufacturing" },
+  Manufacturing: { id: "Manufaktur", en: "Manufacturing" },
+  "Inventaris & Gudang": {
+    id: "Inventaris & Gudang",
+    en: "Inventory & Warehouse",
+  },
+  "Inventory & Warehouse": {
+    id: "Inventaris & Gudang",
+    en: "Inventory & Warehouse",
+  },
+  "Penjualan & Distribusi": {
+    id: "Penjualan & Distribusi",
+    en: "Sales & Distribution",
+  },
+  "Sales & Distribution": {
+    id: "Penjualan & Distribusi",
+    en: "Sales & Distribution",
+  },
+  "Implementasi ERP": { id: "Implementasi ERP", en: "ERP Implementation" },
+  "ERP Implementation": { id: "Implementasi ERP", en: "ERP Implementation" },
+};
+
+function getCategoryLabel(category: string, locale: Locale): string {
+  return CATEGORY_LABELS[category]?.[locale] ?? category;
+}
+
+function formatArticleDate(isoDate: string, locale: Locale): string {
   const parsed = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return isoDate;
-  return new Intl.DateTimeFormat("id-ID", {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "id-ID", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -39,16 +76,75 @@ function parseMinutes(readingTime: string): number {
   return match ? Number.parseInt(match[0], 10) : 5;
 }
 
+function toLocalizedHref(href: string, locale: Locale): string {
+  if (!href) return localizePath("/", locale);
+  if (
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("#")
+  ) {
+    return href;
+  }
+  return localizePath(href, locale);
+}
+
 export default function PanduanArtikelView({
   articles,
   categories,
-  heading = "Seluruh Panduan & Artikel",
-  searchPlaceholder = "Cari panduan, artikel, atau topik operasional...",
+  locale = "id",
+  heading,
+  searchPlaceholder,
   baseDetailPath = "/panduan",
 }: PanduanArtikelViewProps) {
-  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
+  const isEn = locale === "en";
+  const allFilterValue = categories[0] ?? (isEn ? "All" : "Semua");
+
+  const [selectedCategory, setSelectedCategory] =
+    useState<string>(allFilterValue);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
+
+  const ui = {
+    heading:
+      heading ?? (isEn ? "All Guides & Articles" : "Seluruh Panduan & Artikel"),
+    searchPlaceholder:
+      searchPlaceholder ??
+      (isEn
+        ? "Search guides, articles, or operational topics..."
+        : "Cari panduan, artikel, atau topik operasional..."),
+    readMore: isEn ? "Read more" : "Selengkapnya",
+    popularTitle: isEn ? "Most Popular Articles" : "Artikel Paling Populer",
+    pillarEyebrow: isEn
+      ? "Workflow & transaction governance foundation"
+      : "Fondasi alur & tata kelola transaksi",
+    pillarDesc: isEn
+      ? "See the reasons and process integrity pillars on the Why MyERP Plus page."
+      : "Lihat alasan dan pilar integritas proses bisnis di halaman Mengapa MyERP Plus.",
+    pillarCta: isEn ? "Open Why MyERP Plus" : "Buka Mengapa MyERP Plus",
+    showingPrefix: isEn ? "Showing" : "Menampilkan",
+    showingMiddle: isEn ? "of" : "dari",
+    showingSuffix: isEn
+      ? "published articles & guides"
+      : "artikel & panduan terpublikasi",
+    clearSearchAria: isEn ? "Clear search" : "Hapus pencarian",
+    sortAria: isEn ? "Sort articles" : "Urutkan artikel",
+    sortNewest: isEn ? "Newest" : "Terbaru",
+    sortShortest: isEn ? "Shortest Read Time" : "Waktu Baca Tersingkat",
+    categoryFilterAria: isEn
+      ? "Filter article categories"
+      : "Filter kategori artikel",
+    emptyTitle: isEn ? "No articles found" : "Artikel tidak ditemukan",
+    emptyDesc: isEn
+      ? "No articles match the selected keyword or category."
+      : "Tidak ada artikel yang cocok dengan kata kunci atau kategori yang dipilih.",
+    resetFilters: isEn
+      ? "Reset Filters & Search"
+      : "Reset Filter & Pencarian",
+  };
+
+  const localizedDetailBase = toLocalizedHref(baseDetailPath, locale);
 
   const popularArticles = useMemo(() => {
     const marked = articles.filter((item) => item.popular);
@@ -59,24 +155,37 @@ export default function PanduanArtikelView({
     return articles.find((item) => item.featured) ?? articles[0] ?? null;
   }, [articles]);
 
+  const isAllCategory =
+    selectedCategory === allFilterValue ||
+    selectedCategory === "Semua" ||
+    selectedCategory === "All";
+
   const filteredArticles = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
 
     const list = articles.filter((item) => {
+      const loc = getLocalizedArticle(item, locale);
       const matchesCategory =
-        selectedCategory === "Semua" || item.category === selectedCategory;
+        isAllCategory ||
+        item.category === selectedCategory ||
+        loc.categoryLabel === selectedCategory;
 
       if (!matchesCategory) return false;
       if (!normalizedQuery) return true;
 
       const haystack = [
+        loc.title,
+        loc.subtitle,
+        loc.excerpt,
         item.title,
         item.subtitle,
         item.excerpt,
+        loc.categoryLabel,
         item.category,
         item.author,
+        ...loc.tags,
         ...item.tags,
-        ...item.keyTakeaways,
+        ...loc.keyTakeaways,
       ]
         .join(" ")
         .toLowerCase();
@@ -86,46 +195,50 @@ export default function PanduanArtikelView({
 
     return [...list].sort((a, b) => {
       if (sortOrder === "shortest") {
-        return parseMinutes(a.readingTime) - parseMinutes(b.readingTime);
+        const aTime = getLocalizedArticle(a, locale).readingTime;
+        const bTime = getLocalizedArticle(b, locale).readingTime;
+        return parseMinutes(aTime) - parseMinutes(bTime);
       }
       const timeA = new Date(`${a.publishedAt}T00:00:00`).getTime();
       const timeB = new Date(`${b.publishedAt}T00:00:00`).getTime();
       return timeB - timeA;
     });
-  }, [articles, selectedCategory, searchQuery, sortOrder]);
+  }, [articles, isAllCategory, locale, searchQuery, selectedCategory, sortOrder]);
 
   const handleResetFilters = () => {
-    setSelectedCategory("Semua");
+    setSelectedCategory(allFilterValue);
     setSearchQuery("");
     setSortOrder("newest");
   };
 
   const showSpotlightSection =
-    selectedCategory === "Semua" &&
-    searchQuery.trim() === "" &&
-    heroFeaturedArticle !== null;
+    isAllCategory && searchQuery.trim() === "" && heroFeaturedArticle !== null;
+
+  const heroLoc = heroFeaturedArticle
+    ? getLocalizedArticle(heroFeaturedArticle, locale)
+    : null;
 
   return (
     <section className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
       {/* 1. Section Artikel Utama & Artikel Populer di Bagian Atas */}
-      {showSpotlightSection && heroFeaturedArticle && (
+      {showSpotlightSection && heroFeaturedArticle && heroLoc && (
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:border-blue-200 hover:shadow-md lg:col-span-8">
             <Link
-              href={`${baseDetailPath}/${heroFeaturedArticle.slug}`}
+              href={`${localizedDetailBase}/${heroFeaturedArticle.slug}`}
               className="relative block aspect-16/9 w-full overflow-hidden bg-slate-100"
             >
               <img
                 src={heroFeaturedArticle.coverImage}
-                alt={heroFeaturedArticle.title}
+                alt={heroLoc.title}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
               <span className="absolute top-5 left-5 rounded-lg bg-blue-600/95 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs backdrop-blur-xs">
-                {heroFeaturedArticle.category}
+                {heroLoc.categoryLabel}
               </span>
               <span className="absolute right-5 bottom-5 inline-flex items-center gap-1.5 rounded-lg bg-slate-900/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                {heroFeaturedArticle.readingTime}
+                {heroLoc.readingTime}
               </span>
             </Link>
 
@@ -134,7 +247,7 @@ export default function PanduanArtikelView({
                 <div className="flex flex-wrap items-center gap-3.5 text-xs text-slate-500">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    {formatTanggalIndo(heroFeaturedArticle.publishedAt)}
+                    {formatArticleDate(heroFeaturedArticle.publishedAt, locale)}
                   </span>
                   <span>•</span>
                   <span>{heroFeaturedArticle.author}</span>
@@ -142,21 +255,21 @@ export default function PanduanArtikelView({
 
                 <h2 className="mt-4 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">
                   <Link
-                    href={`${baseDetailPath}/${heroFeaturedArticle.slug}`}
+                    href={`${localizedDetailBase}/${heroFeaturedArticle.slug}`}
                     className="transition-colors group-hover:text-blue-600"
                   >
-                    {heroFeaturedArticle.title}
+                    {heroLoc.title}
                   </Link>
                 </h2>
 
                 <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-                  {heroFeaturedArticle.excerpt}
+                  {heroLoc.excerpt}
                 </p>
               </div>
 
               <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-6">
                 <div className="flex flex-wrap gap-2.5">
-                  {heroFeaturedArticle.tags.map((tag) => (
+                  {heroLoc.tags.map((tag) => (
                     <span
                       key={tag}
                       className="rounded-md bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
@@ -167,10 +280,10 @@ export default function PanduanArtikelView({
                 </div>
 
                 <Link
-                  href={`${baseDetailPath}/${heroFeaturedArticle.slug}`}
+                  href={`${localizedDetailBase}/${heroFeaturedArticle.slug}`}
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
                 >
-                  Selengkapnya
+                  {ui.readMore}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
@@ -184,49 +297,54 @@ export default function PanduanArtikelView({
                   <Flame className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <h2 className="text-sm font-bold tracking-wider text-slate-900 uppercase">
-                  Artikel Paling Populer
+                  {ui.popularTitle}
                 </h2>
               </div>
 
               <div className="mt-6 divide-y divide-slate-100">
-                {popularArticles.map((pop, idx) => (
-                  <div key={pop.id} className="py-6 first:pt-1 last:pb-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-                      <span className="font-bold text-blue-600">
-                        0{idx + 1}.
-                      </span>
-                      <span className="text-blue-700">{pop.category}</span>
-                      <span>•</span>
-                      <span>{pop.readingTime}</span>
+                {popularArticles.map((pop, idx) => {
+                  const popLoc = getLocalizedArticle(pop, locale);
+                  return (
+                    <div key={pop.id} className="py-6 first:pt-1 last:pb-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+                        <span className="font-bold text-blue-600">
+                          0{idx + 1}.
+                        </span>
+                        <span className="text-blue-700">
+                          {popLoc.categoryLabel}
+                        </span>
+                        <span>•</span>
+                        <span>{popLoc.readingTime}</span>
+                      </div>
+
+                      <Link
+                        href={`${localizedDetailBase}/${pop.slug}`}
+                        className="mt-2.5 block text-sm font-bold leading-snug text-slate-900 transition-colors hover:text-blue-600"
+                      >
+                        {popLoc.title}
+                      </Link>
+
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                        {popLoc.excerpt}
+                      </p>
                     </div>
-
-                    <Link
-                      href={`${baseDetailPath}/${pop.slug}`}
-                      className="mt-2.5 block text-sm font-bold leading-snug text-slate-900 transition-colors hover:text-blue-600"
-                    >
-                      {pop.title}
-                    </Link>
-
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-500">
-                      {pop.excerpt}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <div className="mt-9 rounded-xl border border-blue-100 bg-blue-50/60 p-5">
               <p className="text-xs font-semibold text-blue-900">
-                Fondasi alur &amp; tata kelola transaksi
+                {ui.pillarEyebrow}
               </p>
               <p className="mt-2 text-xs leading-relaxed text-blue-800/80">
-                Lihat alasan dan pilar integritas proses bisnis di halaman Mengapa MyERP Plus.
+                {ui.pillarDesc}
               </p>
               <Link
-                href="/mengapa-myerpplus"
+                href={localizePath("/mengapa-myerpplus", locale)}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
               >
-                Buka Mengapa MyERP Plus
+                {ui.pillarCta}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -243,18 +361,18 @@ export default function PanduanArtikelView({
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              {heading}
+              {ui.heading}
             </h1>
             <p className="mt-4 text-sm text-slate-500 sm:text-base">
-              Menampilkan{" "}
+              {ui.showingPrefix}{" "}
               <span className="font-semibold text-slate-800">
                 {filteredArticles.length}
               </span>{" "}
-              dari{" "}
+              {ui.showingMiddle}{" "}
               <span className="font-semibold text-slate-800">
                 {articles.length}
               </span>{" "}
-              artikel &amp; panduan terpublikasi
+              {ui.showingSuffix}
             </p>
           </div>
 
@@ -268,16 +386,16 @@ export default function PanduanArtikelView({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder}
+                placeholder={ui.searchPlaceholder}
+                aria-label={ui.searchPlaceholder}
                 className="h-12 w-full rounded-xl border border-slate-200 bg-white pr-11 pl-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  aria-label="Hapus pencarian"
-                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  aria-label={ui.clearSearchAria}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -287,11 +405,11 @@ export default function PanduanArtikelView({
             <select
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-              aria-label="Urutkan artikel"
+              aria-label={ui.sortAria}
               className="h-12 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
             >
-              <option value="newest">Terbaru</option>
-              <option value="shortest">Waktu Baca Tersingkat</option>
+              <option value="newest">{ui.sortNewest}</option>
+              <option value="shortest">{ui.sortShortest}</option>
             </select>
           </div>
         </div>
@@ -299,7 +417,7 @@ export default function PanduanArtikelView({
         {/* Category Filter Pills */}
         <div
           role="tablist"
-          aria-label="Filter kategori artikel"
+          aria-label={ui.categoryFilterAria}
           className="mt-10 flex flex-wrap items-center gap-3.5"
         >
           {categories.map((category) => {
@@ -311,13 +429,13 @@ export default function PanduanArtikelView({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4.5 py-2.5 text-sm font-medium transition-all ${
+                className={`cursor-pointer rounded-full px-4.5 py-2.5 text-sm font-medium transition-all ${
                   isActive
                     ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
                     : "border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700"
                 }`}
               >
-                {category}
+                {getCategoryLabel(category, locale)}
               </button>
             );
           })}
@@ -333,90 +451,93 @@ export default function PanduanArtikelView({
               aria-hidden="true"
             />
             <h3 className="mt-4 text-lg font-bold text-slate-900">
-              Artikel tidak ditemukan
+              {ui.emptyTitle}
             </h3>
             <p className="mx-auto mt-2.5 max-w-md text-sm text-slate-500">
-              Tidak ada artikel yang cocok dengan kata kunci atau kategori yang dipilih.
+              {ui.emptyDesc}
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Reset Filter &amp; Pencarian
+              {ui.resetFilters}
             </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
-            {filteredArticles.map((article) => (
-              <article
-                key={article.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
-              >
-                <div>
-                  <Link
-                    href={`${baseDetailPath}/${article.slug}`}
-                    className="relative block aspect-16/10 w-full overflow-hidden bg-slate-100"
-                  >
-                    <img
-                      src={article.coverImage}
-                      alt={article.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute top-4 left-4 rounded-lg bg-slate-900/75 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
-                      {article.category}
-                    </span>
-                  </Link>
-
-                  <div className="p-7 sm:p-8">
-                    <div className="flex items-center gap-3.5 text-xs text-slate-500">
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                        {formatTanggalIndo(article.publishedAt)}
+            {filteredArticles.map((article) => {
+              const itemLoc = getLocalizedArticle(article, locale);
+              return (
+                <article
+                  key={article.id}
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+                >
+                  <div>
+                    <Link
+                      href={`${localizedDetailBase}/${article.slug}`}
+                      className="relative block aspect-16/10 w-full overflow-hidden bg-slate-100"
+                    >
+                      <img
+                        src={article.coverImage}
+                        alt={itemLoc.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute top-4 left-4 rounded-lg bg-slate-900/75 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
+                        {itemLoc.categoryLabel}
                       </span>
-                      <span>•</span>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        {article.readingTime}
+                    </Link>
+
+                    <div className="p-7 sm:p-8">
+                      <div className="flex items-center gap-3.5 text-xs text-slate-500">
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                          {formatArticleDate(article.publishedAt, locale)}
+                        </span>
+                        <span>•</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                          {itemLoc.readingTime}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 line-clamp-2 text-lg font-bold leading-snug text-slate-900">
+                        <Link
+                          href={`${localizedDetailBase}/${article.slug}`}
+                          className="transition-colors group-hover:text-blue-600"
+                        >
+                          {itemLoc.title}
+                        </Link>
+                      </h3>
+
+                      <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                        {itemLoc.excerpt}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-slate-100 px-7 py-5 sm:px-8">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-bold text-blue-700">
+                        ME
+                      </span>
+                      <span className="truncate text-xs font-medium text-slate-600">
+                        {article.author}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 line-clamp-2 text-lg font-bold leading-snug text-slate-900">
-                      <Link
-                        href={`${baseDetailPath}/${article.slug}`}
-                        className="transition-colors group-hover:text-blue-600"
-                      >
-                        {article.title}
-                      </Link>
-                    </h3>
-
-                    <p className="mt-3.5 line-clamp-3 text-sm leading-relaxed text-slate-600">
-                      {article.excerpt}
-                    </p>
+                    <Link
+                      href={`${localizedDetailBase}/${article.slug}`}
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700"
+                    >
+                      {ui.readMore}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
                   </div>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-slate-100 px-7 py-5 sm:px-8">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-bold text-blue-700">
-                      ME
-                    </span>
-                    <span className="truncate text-xs font-medium text-slate-600">
-                      {article.author}
-                    </span>
-                  </div>
-
-                  <Link
-                    href={`${baseDetailPath}/${article.slug}`}
-                    className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700"
-                  >
-                    Selengkapnya
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         )}
       </div>

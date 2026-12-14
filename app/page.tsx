@@ -10,6 +10,7 @@ import { CtaBanner } from "@/components/cta-banner";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 
+
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
@@ -19,30 +20,30 @@ export default function Home() {
 
       {/* 3. Hero Section (Split Screen: High-Converting Copy + Floating UI Mockups) */}
       <main className="flex-1">
-        <HeroSection />
+        <HeroSection locale="id" />
 
         {/* 4. Trust Bar / Enterprise Social Proof Section */}
-        <TrustSection />
+        <TrustSection locale="id" />
 
         {/* 5. Features Section (Fitur Lengkap MyERP Plus) */}
-        <IndustrySolutions />
+        <IndustrySolutions locale="id" />
 
         {/* 6. Solusi Berbagai Industri (Industry Solutions Section) */}
-        <ModulSection /> 
+        <ModulSection locale="id" /> 
           {/* 7. Testimoni Klien Section */}
-          <WorkflowIntegritas />
+          <WorkflowIntegritas locale="id" />
 
         {/* 7. Pertanyaan yang Sering Diajukan (FAQ Section) */}
-        <TestimoniSection />
+        <TestimoniSection locale="id" />
 
         {/* 8. Pre-Footer High-Converting CTA Banner */}
-        <CtaBanner />
+        <CtaBanner locale="id" />
 
         {/* 9. Dynamic Scroll-Triggered Full-Width Trust-Badge Banner */}
       </main>
 
       {/* 10. Comprehensive Footer with Multi-Column Nav, Offices, and Trust Badges */}
-      <Footer />
+      <Footer locale="id" />
 
       {/* 11. Persistent Floating WhatsApp Conversion Trigger */}
       <FloatingWhatsApp />

@@ -12,7 +12,8 @@ import {
   SearchX,
   X,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import * as contentData from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 
 type UsedModule = {
   title: string;
@@ -33,17 +34,49 @@ type ClientProfile = {
   usedModules: UsedModule[];
 };
 
-// Semua teks halaman ini diatur di lib/content-data.ts (blok `pelangganList`)
-const labels = siteConfig.pelangganList;
+type SiteConfigShape = typeof contentData.siteConfig;
 
-// Teks khusus pagination (tidak ada di content-data, jadi didefinisikan di sini)
-const PAGINATION = {
-  navLabel: "Navigasi halaman",
-  prevLabel: "Halaman sebelumnya",
-  nextLabel: "Halaman berikutnya",
-  pageLabel: "Halaman",
-  showing: "Menampilkan",
-  of: "dari",
+function resolveSiteConfig(locale: Locale): SiteConfigShape {
+  const maybeGetSiteConfig = (
+    contentData as unknown as {
+      getSiteConfig?: (loc: Locale) => SiteConfigShape | undefined;
+    }
+  ).getSiteConfig;
+
+  if (typeof maybeGetSiteConfig === "function") {
+    return maybeGetSiteConfig(locale) ?? contentData.siteConfig;
+  }
+
+  return contentData.siteConfig;
+}
+
+const PAGINATION_COPY: Record<
+  Locale,
+  {
+    navLabel: string;
+    prevLabel: string;
+    nextLabel: string;
+    pageLabel: string;
+    showing: string;
+    of: string;
+  }
+> = {
+  id: {
+    navLabel: "Navigasi halaman",
+    prevLabel: "Halaman sebelumnya",
+    nextLabel: "Halaman berikutnya",
+    pageLabel: "Halaman",
+    showing: "Menampilkan",
+    of: "dari",
+  },
+  en: {
+    navLabel: "Page navigation",
+    prevLabel: "Previous page",
+    nextLabel: "Next page",
+    pageLabel: "Page",
+    showing: "Showing",
+    of: "of",
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -66,19 +99,7 @@ const GRID_COLUMNS_CLASS: Record<number, string> = {
 
 const ALL_INDUSTRIES = "__all__";
 
-const profiles: ClientProfile[] = Object.values(
-  siteConfig.clientProfiles.items as unknown as Record<
-    string,
-    ClientProfile | undefined
-  >
-).filter((item): item is ClientProfile => Boolean(item));
-
-// Daftar bidang industri unik, sesuai urutan kemunculan
-const industries: string[] = Array.from(
-  new Set(profiles.map((profile) => profile.industry))
-);
-
-function countByIndustry(industry: string): number {
+function countByIndustry(profiles: ClientProfile[], industry: string): number {
   return profiles.filter((profile) => profile.industry === industry).length;
 }
 
@@ -135,10 +156,23 @@ function jumpToTop() {
 /*  Kartu pelanggan (minimalis, bentuk lebih panjang)                         */
 /* -------------------------------------------------------------------------- */
 
-function PelangganCard({ profile }: { profile: ClientProfile }) {
+function PelangganCard({
+  profile,
+  detailBasePath,
+  detailButton,
+  locale,
+}: {
+  profile: ClientProfile;
+  detailBasePath: string;
+  detailButton: string;
+  locale: Locale;
+}) {
+  const cleanBase = detailBasePath.replace(/\/+$/, "") || "/pelanggan";
+  const href = localizePath(`${cleanBase}/${profile.slug}`, locale);
+
   return (
     <Link
-      href={`${labels.detailBasePath}/${profile.slug}`}
+      href={href}
       scroll={false}
       onClick={jumpToTop}
       className="group relative flex h-full min-h-[272px] cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
@@ -173,7 +207,7 @@ function PelangganCard({ profile }: { profile: ClientProfile }) {
       </div>
 
       {/* Nama perusahaan */}
-      <h3 className="mt-5 text-base font-extrabold sm:text-[17px] leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
+      <h3 className="mt-5 text-base font-extrabold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-blue-700 sm:text-[17px]">
         {profile.companyName}
       </h3>
 
@@ -190,7 +224,7 @@ function PelangganCard({ profile }: { profile: ClientProfile }) {
 
       {/* Tautan */}
       <span className="mt-auto inline-flex items-center gap-1.5 border-t border-slate-100 pt-4 text-[13px] font-semibold text-blue-600 transition-colors group-hover:text-blue-700">
-        {labels.detailButton}
+        {detailButton}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       </span>
     </Link>
@@ -201,7 +235,22 @@ function PelangganCard({ profile }: { profile: ClientProfile }) {
 /*  Halaman daftar semua pelanggan                                            */
 /* -------------------------------------------------------------------------- */
 
-export function PelangganList() {
+export function PelangganList({ locale = "id" }: { locale?: Locale }) {
+  const activeConfig = resolveSiteConfig(locale);
+  const labels = activeConfig.pelangganList;
+  const pagination = PAGINATION_COPY[locale];
+
+  const profiles: ClientProfile[] = Object.values(
+    activeConfig.clientProfiles.items as unknown as Record<
+      string,
+      ClientProfile | undefined
+    >
+  ).filter((item): item is ClientProfile => Boolean(item));
+
+  const industries: string[] = Array.from(
+    new Set(profiles.map((profile) => profile.industry))
+  );
+
   const [query, setQuery] = useState<string>("");
   const [activeIndustry, setActiveIndustry] = useState<string>(ALL_INDUSTRIES);
   const [page, setPage] = useState<number>(1);
@@ -226,9 +275,9 @@ export function PelangganList() {
   const visible = filtered.slice(startIndex, startIndex + PAGE_SIZE);
   const pageItems = getPageItems(currentPage, totalPages);
 
-  const rangeText = `${PAGINATION.showing} ${startIndex + 1}–${
+  const rangeText = `${pagination.showing} ${startIndex + 1}–${
     startIndex + visible.length
-  } ${PAGINATION.of} ${filtered.length}`;
+  } ${pagination.of} ${filtered.length}`;
 
   const goToPage = (next: number) => {
     const clamped = Math.min(Math.max(1, next), totalPages);
@@ -339,7 +388,9 @@ export function PelangganList() {
             {labels.allIndustriesLabel}
             <span
               className={`ml-1.5 ${
-                activeIndustry === ALL_INDUSTRIES ? "text-blue-100" : "text-slate-400"
+                activeIndustry === ALL_INDUSTRIES
+                  ? "text-blue-100"
+                  : "text-slate-400"
               }`}
             >
               {profiles.length}
@@ -362,15 +413,19 @@ export function PelangganList() {
                 }`}
               >
                 {industry}
-                <span className={`ml-1.5 ${isActive ? "text-blue-100" : "text-slate-400"}`}>
-                  {countByIndustry(industry)}
+                <span
+                  className={`ml-1.5 ${
+                    isActive ? "text-blue-100" : "text-slate-400"
+                  }`}
+                >
+                  {countByIndustry(profiles, industry)}
                 </span>
               </button>
             );
           })}
         </div>
 
-        {/* Grid kartu (maks. 10 per halaman) */}
+        {/* Grid kartu (maks. 9 per halaman) */}
         {filtered.length > 0 ? (
           <>
             <div
@@ -380,14 +435,20 @@ export function PelangganList() {
               }`}
             >
               {visible.map((profile) => (
-                <PelangganCard key={profile.slug} profile={profile} />
+                <PelangganCard
+                  key={profile.slug}
+                  profile={profile}
+                  detailBasePath={labels.detailBasePath}
+                  detailButton={labels.detailButton}
+                  locale={locale}
+                />
               ))}
             </div>
 
             {/* Pagination */}
             {totalPages > 1 && (
               <nav
-                aria-label={PAGINATION.navLabel}
+                aria-label={pagination.navLabel}
                 className="mt-8 flex flex-col items-center gap-3"
               >
                 <ul className="flex flex-wrap items-center justify-center gap-1.5">
@@ -396,7 +457,7 @@ export function PelangganList() {
                       type="button"
                       onClick={() => goToPage(currentPage - 1)}
                       disabled={currentPage === 1}
-                      aria-label={PAGINATION.prevLabel}
+                      aria-label={pagination.prevLabel}
                       className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-600"
                     >
                       <ChevronLeft className="h-4 w-4" />
@@ -422,7 +483,7 @@ export function PelangganList() {
                         <button
                           type="button"
                           onClick={() => goToPage(item)}
-                          aria-label={`${PAGINATION.pageLabel} ${item}`}
+                          aria-label={`${pagination.pageLabel} ${item}`}
                           aria-current={isCurrent ? "page" : undefined}
                           className={`flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 ${
                             isCurrent
@@ -441,7 +502,7 @@ export function PelangganList() {
                       type="button"
                       onClick={() => goToPage(currentPage + 1)}
                       disabled={currentPage === totalPages}
-                      aria-label={PAGINATION.nextLabel}
+                      aria-label={pagination.nextLabel}
                       className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-600"
                     >
                       <ChevronRight className="h-4 w-4" />

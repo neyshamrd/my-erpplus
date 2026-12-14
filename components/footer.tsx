@@ -2,14 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import * as Lucide from "lucide-react";
 import { MyErpLogo } from "./myerp-logo";
 import { useDemoModal } from "./demo-modal";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { getLocaleFromPathname, localizePath, type Locale } from "@/lib/i18n";
 
 type FooterProps = {
   // Dipanggil saat "Jadwalkan Live Demo" diklik (opsional, fallback ke useDemoModal)
   onOpenDemo?: () => void;
+  locale?: Locale;
 };
 
 type SocialLink = {
@@ -27,13 +30,16 @@ const SocialIcon = ({ name, className }: { name: string; className?: string }) =
   return <Comp className={className} />;
 };
 
-export function Footer({ onOpenDemo }: FooterProps) {
+export function Footer({ onOpenDemo, locale: propLocale }: FooterProps) {
+  const pathname = usePathname();
+  const locale = propLocale ?? getLocaleFromPathname(pathname);
+  const currentSiteConfig = getSiteConfig(locale);
   const { openDemo } = useDemoModal();
-  const data = siteConfig.footer;
+  const data = currentSiteConfig.footer;
   const socials = data.social as SocialLink[];
 
   // Label tautan pelanggan: "{count}" diganti jumlah profil yang ada di clients-profile.ts
-  const profileCount = Object.keys(siteConfig.clientProfiles.items).length;
+  const profileCount = Object.keys(currentSiteConfig.clientProfiles.items).length;
   const customersLabel = data.customersLink.label.replace(
     "{count}",
     String(profileCount)
@@ -55,7 +61,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
           {/* Kolom brand: logo, deskripsi, alamat, media sosial */}
           <div className="col-span-2 max-w-sm lg:col-span-4">
             <Link
-              href="/"
+              href={localizePath("/", locale)}
               className="inline-flex rounded-xl bg-white px-4 py-2.5"
               aria-label="MyERP Plus"
             >
@@ -70,9 +76,9 @@ export function Footer({ onOpenDemo }: FooterProps) {
 
             <p className="mt-5 text-[13px] leading-snug text-slate-300">
               <Link
-                href="/kontak"
+                href={localizePath("/kontak", locale)}
                 className="transition-colors hover:text-white"
-                title="Kunjungi Kantor Kami"
+                title={locale === "en" ? "Visit Our Office" : "Kunjungi Kantor Kami"}
               >
                 {data.address}
               </Link>
@@ -104,7 +110,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
 
           {/* Kolom tautan: Modul ERP, Solusi Industri, Resource */}
           {data.columns.map((col) => {
-            const isResourceCol = col.title.trim().toLowerCase() === "resource";
+            const isResourceCol = col.title.trim().toLowerCase().startsWith("resource");
 
             return (
               <div key={col.title} className="col-span-1 lg:col-span-2">
@@ -115,7 +121,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
                   {col.links.map((link) => (
                     <li key={link.title}>
                       <Link
-                        href={link.href}
+                        href={localizePath(link.href, locale)}
                         className="text-[13px] text-slate-300 transition-colors hover:text-white"
                       >
                         {link.title}
@@ -125,7 +131,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
                   {isResourceCol && (
                     <li>
                       <Link
-                        href={data.customersLink.href}
+                        href={localizePath(data.customersLink.href, locale)}
                         className="text-[13px] font-semibold text-blue-400 transition-colors hover:text-blue-300"
                       >
                         {customersLabel}
@@ -146,7 +152,7 @@ export function Footer({ onOpenDemo }: FooterProps) {
               {data.companyLinks.map((link) => (
                 <li key={link.title}>
                   <Link
-                    href={link.href}
+                    href={localizePath(link.href, locale)}
                     className="text-[13px] text-slate-300 transition-colors hover:text-white"
                   >
                     {link.title}

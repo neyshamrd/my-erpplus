@@ -7,7 +7,14 @@ import { usePathname } from "next/navigation";
 import * as LucideIcons from "lucide-react";
 import { ArrowRight, Box, ChevronDown, Menu, X } from "lucide-react";
 import { MyErpLogo } from "./myerp-logo";
-import { siteConfig } from "@/lib/content-data";
+import { LanguageSwitcher } from "./language-switcher";
+import { getSiteConfig } from "@/lib/content-data";
+import {
+  getLocaleFromPathname,
+  localizePath,
+  stripLocalePrefix,
+  type Locale,
+} from "@/lib/i18n";
 
 /* -------------------------------------------------------------------------- */
 /*  TIPE DATA NAVIGASI (mengikuti siteConfig.nav.mainNav)                      */
@@ -30,8 +37,6 @@ type NavMainItem = {
   items?: NavSubItem[];
 };
 
-const mainNav = siteConfig.nav.mainNav as unknown as NavMainItem[];
-
 /* -------------------------------------------------------------------------- */
 /*  PENGELOMPOKAN BAGIAN DI DALAM MENU                                         */
 /* -------------------------------------------------------------------------- */
@@ -46,30 +51,53 @@ type GroupConfig = {
   prefixes?: string[];
 };
 
-const MENU_GROUPS: Record<string, GroupConfig[]> = {
-  Resource: [
-    {
-      label: "Panduan & Literasi",
-      iconName: "BookOpen",
-      hrefs: ["/panduan", "/dokumen", "/faq"],
-    },
-    {
-      // Daftar Pelanggan + satu entri "Studi Kasus" (alamatnya ke studi kasus pertama)
-      label: "Pelanggan",
-      iconName: "Users",
-      hrefs: ["/pelanggan/"],
-      prefixes: ["/studi-kasus/"],
-    },
-    {
-      label: "Tentang MyERP Plus",
-      iconName: "Building2",
-      hrefs: ["/tentang-myerpplus", "/mengapa-myerpplus", "/hubungi-kami"],
-    },
-  ],
+const MENU_GROUPS_BY_LOCALE: Record<Locale, Record<string, GroupConfig[]>> = {
+  id: {
+    Resource: [
+      {
+        label: "Panduan & Literasi",
+        iconName: "BookOpen",
+        hrefs: ["/panduan", "/dokumen", "/faq"],
+      },
+      {
+        label: "Pelanggan",
+        iconName: "Users",
+        hrefs: ["/pelanggan/"],
+        prefixes: ["/studi-kasus/"],
+      },
+      {
+        label: "Tentang MyERP Plus",
+        iconName: "Building2",
+        hrefs: ["/tentang-myerpplus", "/mengapa-myerpplus", "/hubungi-kami"],
+      },
+    ],
+  },
+  en: {
+    Resources: [
+      {
+        label: "Guides & Literacy",
+        iconName: "BookOpen",
+        hrefs: ["/panduan", "/dokumen", "/faq"],
+      },
+      {
+        label: "Customers",
+        iconName: "Users",
+        hrefs: ["/pelanggan/"],
+        prefixes: ["/studi-kasus/"],
+      },
+      {
+        label: "About MyERP Plus",
+        iconName: "Building2",
+        hrefs: ["/tentang-myerpplus", "/mengapa-myerpplus", "/hubungi-kami"],
+      },
+    ],
+  },
 };
 
-// Menu yang menampilkan judul kelompok ([judul] ———) di area konten.
-const MENUS_WITH_HEADINGS: string[] = ["Resource"];
+const MENUS_WITH_HEADINGS_BY_LOCALE: Record<Locale, string[]> = {
+  id: ["Resource"],
+  en: ["Resources"],
+};
 
 /* -------------------------------------------------------------------------- */
 /*  TEKS PENDAMPING DI BAGIAN BAWAH SIDEBAR (opsional per menu)                */
@@ -82,22 +110,42 @@ type MenuMeta = {
   iconName?: string;
 };
 
-const MENU_META: Record<string, MenuMeta> = {
-  "Modul ERP": {
-    caption:
-      "Modul terintegrasi untuk keuangan, produksi, pembelian, penjualan, inventaris, dan aset tetap.",
-    footerLabel: "Lihat semua modul",
-    iconName: "LayoutGrid",
+const MENU_META_BY_LOCALE: Record<Locale, Record<string, MenuMeta>> = {
+  id: {
+    "Modul ERP": {
+      caption:
+        "Modul terintegrasi untuk keuangan, produksi, pembelian, penjualan, inventaris, dan aset tetap.",
+      footerLabel: "Lihat semua modul",
+      iconName: "LayoutGrid",
+    },
+    "Solusi Industri": {
+      caption: "Solusi untuk industri manufaktur, distribusi, dan jasa.",
+      footerLabel: "Lihat semua solusi",
+      iconName: "Layers",
+    },
+    Resource: {
+      caption:
+        "Panduan, dokumen, pelanggan, studi kasus, serta informasi dan kontak MyERP Plus.",
+      footerLabel: "Lihat semua resource",
+    },
   },
-  "Solusi Industri": {
-    caption: "Solusi untuk industri manufaktur, distribusi, dan jasa.",
-    footerLabel: "Lihat semua solusi",
-    iconName: "Layers",
-  },
-  Resource: {
-    caption:
-      "Panduan, dokumen, pelanggan, studi kasus, serta informasi dan kontak MyERP Plus.",
-    footerLabel: "Lihat semua resource",
+  en: {
+    "ERP Modules": {
+      caption:
+        "Integrated modules for finance, production, purchasing, sales, inventory, and fixed assets.",
+      footerLabel: "View all modules",
+      iconName: "LayoutGrid",
+    },
+    "Industry Solutions": {
+      caption: "Solutions for manufacturing, distribution, and services.",
+      footerLabel: "View all solutions",
+      iconName: "Layers",
+    },
+    Resources: {
+      caption:
+        "Guides, docs, customers, case studies, and MyERP Plus info & contact.",
+      footerLabel: "View all resources",
+    },
   },
 };
 
@@ -109,20 +157,22 @@ type MegaGroup = {
   items: NavSubItem[];
 };
 
-function buildGroups(item: NavMainItem): MegaGroup[] {
+function buildGroups(item: NavMainItem, locale: Locale): MegaGroup[] {
   const items = item.items ?? [];
+  const menuMeta = MENU_META_BY_LOCALE[locale];
+  const menuGroups = MENU_GROUPS_BY_LOCALE[locale];
 
   const singleGroup: MegaGroup[] = [
     {
       id: "group-0",
       label: item.title,
-      iconName: MENU_META[item.title]?.iconName,
+      iconName: menuMeta[item.title]?.iconName,
       heading: item.sectionTitle || item.title,
       items,
     },
   ];
 
-  const config = MENU_GROUPS[item.title];
+  const config = menuGroups[item.title];
   if (!config) return singleGroup;
 
   const used = new Set<string>();
@@ -131,9 +181,12 @@ function buildGroups(item: NavMainItem): MegaGroup[] {
   config.forEach((group, index) => {
     const matched: NavSubItem[] = [];
 
-    // 1. Alamat yang dicocokkan persis, sesuai urutan di konfigurasi
+    // 1. Alamat yang dicocokkan persis (setelah strip /en), sesuai urutan di konfigurasi
     group.hrefs?.forEach((href) => {
-      const found = items.find((sub) => sub.href === href);
+      const targetHref = stripLocalePrefix(href);
+      const found = items.find(
+        (sub) => stripLocalePrefix(sub.href) === targetHref
+      );
       if (found && !used.has(found.href)) {
         matched.push(found);
         used.add(found.href);
@@ -144,8 +197,9 @@ function buildGroups(item: NavMainItem): MegaGroup[] {
     if (group.prefixes && group.prefixes.length > 0) {
       items.forEach((sub) => {
         if (used.has(sub.href)) return;
+        const subPath = stripLocalePrefix(sub.href);
         const isMatch = group.prefixes?.some((prefix) =>
-          sub.href.startsWith(prefix)
+          subPath.startsWith(stripLocalePrefix(prefix))
         );
         if (isMatch) {
           matched.push(sub);
@@ -168,10 +222,11 @@ function buildGroups(item: NavMainItem): MegaGroup[] {
   // Item baru yang belum terdaftar di konfigurasi tetap tampil
   const rest = items.filter((sub) => !used.has(sub.href));
   if (rest.length > 0) {
+    const otherLabel = locale === "en" ? "Other" : "Lainnya";
     groups.push({
       id: "group-other",
-      label: "Lainnya",
-      heading: "Lainnya",
+      label: otherLabel,
+      heading: otherLabel,
       items: rest,
     });
   }
@@ -184,7 +239,8 @@ const normalizePath = (href?: string) => {
   const withoutHash = href.split("#")[0] ?? "";
   const clean = withoutHash.split("?")[0] ?? "";
   if (!clean) return "";
-  return clean === "/" ? "/" : clean.replace(/\/+$/, "");
+  const stripped = stripLocalePrefix(clean);
+  return stripped === "/" ? "/" : stripped.replace(/\/+$/, "");
 };
 
 /* -------------------------------------------------------------------------- */
@@ -216,16 +272,25 @@ function NavIcon({ name, className }: { name?: string; className?: string }) {
 
 type MegaPanelProps = {
   item: NavMainItem;
+  locale: Locale;
   visible: boolean;
   checkSubActive: (sub: NavSubItem) => boolean;
   onNavigate: () => void;
 };
 
-function MegaPanel({ item, visible, checkSubActive, onNavigate }: MegaPanelProps) {
-  const groups = useMemo(() => buildGroups(item), [item]);
-  const meta = MENU_META[item.title];
+function MegaPanel({
+  item,
+  locale,
+  visible,
+  checkSubActive,
+  onNavigate,
+}: MegaPanelProps) {
+  const groups = useMemo(() => buildGroups(item, locale), [item, locale]);
+  const meta = MENU_META_BY_LOCALE[locale][item.title];
   const isMulti = groups.length > 1;
-  const showHeadings = MENUS_WITH_HEADINGS.includes(item.title);
+  const showHeadings = MENUS_WITH_HEADINGS_BY_LOCALE[locale].includes(
+    item.title
+  );
 
   const [activeId, setActiveId] = useState<string>(groups[0]?.id ?? "");
   const [spacer, setSpacer] = useState<number>(0);
@@ -327,6 +392,11 @@ function MegaPanel({ item, visible, checkSubActive, onNavigate }: MegaPanelProps
     });
   };
 
+  const categoryAriaLabel =
+    locale === "en" ? `Category ${item.title}` : `Kategori ${item.title}`;
+  const defaultFooterLabel =
+    locale === "en" ? `View all ${item.title}` : `Lihat semua ${item.title}`;
+
   return (
     <div
       aria-hidden={!visible}
@@ -339,7 +409,7 @@ function MegaPanel({ item, visible, checkSubActive, onNavigate }: MegaPanelProps
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[292px_minmax(0,1fr)]">
           <aside
-            aria-label={`Kategori ${item.title}`}
+            aria-label={categoryAriaLabel}
             className="flex flex-col bg-slate-50 px-4 pb-5 pt-6"
           >
             <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
@@ -386,11 +456,11 @@ function MegaPanel({ item, visible, checkSubActive, onNavigate }: MegaPanelProps
                   </p>
                 )}
                 <Link
-                  href={item.href || "#"}
+                  href={localizePath(item.href || "#", locale)}
                   onClick={onNavigate}
                   className="group/link inline-flex items-center gap-1.5 px-1 text-xs font-bold text-slate-900 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-blue-600 hover:decoration-blue-600"
                 >
-                  <span>{meta?.footerLabel ?? `Lihat semua ${item.title}`}</span>
+                  <span>{meta?.footerLabel ?? defaultFooterLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5 text-blue-600 transition-transform duration-150 group-hover/link:translate-x-0.5" />
                 </Link>
               </div>
@@ -432,7 +502,10 @@ function MegaPanel({ item, visible, checkSubActive, onNavigate }: MegaPanelProps
                     >
                       {group.heading}
                     </h3>
-                    <span aria-hidden="true" className="h-px flex-1 bg-slate-300" />
+                    <span
+                      aria-hidden="true"
+                      className="h-px flex-1 bg-slate-300"
+                    />
                   </div>
                 )}
 
@@ -442,7 +515,7 @@ function MegaPanel({ item, visible, checkSubActive, onNavigate }: MegaPanelProps
                     return (
                       <Link
                         key={sub.href + sub.title}
-                        href={sub.href}
+                        href={localizePath(sub.href, locale)}
                         onClick={onNavigate}
                         aria-current={isSubActive ? "page" : undefined}
                         className="group flex items-start gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
@@ -504,7 +577,14 @@ function MegaPanel({ item, visible, checkSubActive, onNavigate }: MegaPanelProps
 /* -------------------------------------------------------------------------- */
 
 export function Navbar() {
-  const pathname = normalizePath(usePathname());
+  const rawPathname = usePathname();
+  const locale = getLocaleFromPathname(rawPathname);
+  const config = getSiteConfig(locale);
+  const mainNav = useMemo(
+    () => config.nav.mainNav as unknown as NavMainItem[],
+    [config]
+  );
+  const pathname = normalizePath(rawPathname);
 
   // -1 = semua tertutup, >=0 = mega menu desktop terbuka, -2 = menu mobile terbuka
   const [open, setOpen] = useState<number>(-1);
@@ -524,13 +604,13 @@ export function Navbar() {
   // Tutup menu saat rute berubah
   useEffect(() => {
     setOpen(-1);
-  }, [pathname]);
+  }, [rawPathname]);
 
   useEffect(() => {
     if (open >= 0 && open < mainNav.length) {
       setPanelIdx(open);
     }
-  }, [open]);
+  }, [open, mainNav.length]);
 
   useEffect(() => {
     if (open === -1) return;
@@ -570,9 +650,11 @@ export function Navbar() {
     panelItem && panelItem.items && panelItem.items.length > 0
   );
 
+  const ctaHref = localizePath(config.nav.ctaButton.href || "/demo", locale);
+
   const BrandLogo = (
     <Link
-      href="/"
+      href={localizePath("/", locale)}
       onClick={closeAll}
       onMouseEnter={closeDesktopOnly}
       className="group flex shrink-0 items-center py-1"
@@ -603,7 +685,7 @@ export function Navbar() {
           >
             {hasDropdown ? (
               <Link
-                href={item.href || "#"}
+                href={localizePath(item.href || "#", locale)}
                 onClick={closeAll}
                 aria-haspopup="true"
                 aria-expanded={isOpen}
@@ -625,7 +707,7 @@ export function Navbar() {
               </Link>
             ) : (
               <Link
-                href={item.href || "#"}
+                href={localizePath(item.href || "#", locale)}
                 onClick={closeAll}
                 aria-current={isItemActive ? "page" : undefined}
                 className={`flex h-full items-center whitespace-nowrap px-0.5 transition-colors duration-150 ${
@@ -664,7 +746,7 @@ export function Navbar() {
                 className="border-b border-slate-100/80 py-2.5"
               >
                 <Link
-                  href={item.href || "#"}
+                  href={localizePath(item.href || "#", locale)}
                   onClick={closeAll}
                   aria-current={isItemActive ? "page" : undefined}
                   className={`block rounded-lg px-2 py-1 text-sm font-bold transition-colors ${
@@ -685,7 +767,7 @@ export function Navbar() {
               className="border-b border-slate-100/80 py-2.5 last:border-b-0"
             >
               <Link
-                href={item.href || "#"}
+                href={localizePath(item.href || "#", locale)}
                 onClick={closeAll}
                 className={`mb-1.5 block text-[10.5px] font-bold uppercase tracking-wider transition-colors ${
                   isItemActive
@@ -701,7 +783,7 @@ export function Navbar() {
                   return (
                     <li key={sub.title}>
                       <Link
-                        href={sub.href}
+                        href={localizePath(sub.href, locale)}
                         onClick={closeAll}
                         aria-current={isSubActive ? "page" : undefined}
                         className={`block rounded-lg py-1.5 pl-2 pr-2 text-[13px] font-bold transition-colors ${
@@ -770,6 +852,7 @@ export function Navbar() {
             <MegaPanel
               key={safePanelIdx}
               item={panelItem}
+              locale={locale}
               visible={isDesktopOpen}
               checkSubActive={isSubItemActive}
               onNavigate={closeAll}
@@ -781,16 +864,16 @@ export function Navbar() {
           className="flex shrink-0 items-center gap-2.5"
           onMouseEnter={closeDesktopOnly}
         >
-          <a
-            href={siteConfig.trial.formUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <LanguageSwitcher onSwitch={closeAll} />
+
+          <Link
+            href={ctaHref}
             onClick={closeAll}
             className="shadow-xs inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-bold text-white transition-colors duration-150 hover:bg-blue-700"
           >
-            <span>{siteConfig.nav.ctaButton.text}</span>
+            <span>{config.nav.ctaButton.text}</span>
             <ArrowRight className="h-3.5 w-3.5 stroke-[2.3]" />
-          </a>
+          </Link>
 
           <button
             type="button"

@@ -46,7 +46,7 @@ async function ProfilKlienContent({ params }: PageProps) {
 
   if (!clientItems[slug]) notFound();
 
-  return <ProfilKlienDetail slug={slug} />;
+  return <ProfilKlienDetail slug={slug} locale="id"/>;
 }
 
 export default function ProfilKlienPage({ params }: PageProps) {

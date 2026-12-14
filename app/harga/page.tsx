@@ -15,13 +15,13 @@ export const metadata: Metadata = {
 export default function HargaPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
-      <Navbar />
+      <Navbar/>
 
       <main className="flex-1">
-        <HargaKalkulator />
+        <HargaKalkulator locale="id" />
       </main>
 
-      <Footer />
+      <Footer locale="id" />
 
       <FloatingWhatsApp />
     </div>

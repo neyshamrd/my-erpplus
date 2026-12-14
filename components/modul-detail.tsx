@@ -19,7 +19,8 @@ import {
   Repeat,
   X,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 
 type IntegrationPart = { text: string; highlight?: boolean };
 
@@ -58,9 +59,76 @@ type ModulDetailData = {
   flowchartId?: string;
 };
 
-// Data detail semua modul, dicari berdasarkan slug
-const detailItems: Record<string, ModulDetailData | undefined> =
-  siteConfig.modulDetail.items;
+type ModulDetailConfig = {
+  subNavLabel: string;
+  featuresTitle: string;
+  featuresSubtitle: string;
+  workflowTitle: string;
+  items: Record<string, ModulDetailData | undefined>;
+};
+
+type ModulListItem = { id: string; title: string; href: string };
+
+type ModulDetailProps = {
+  slug: string;
+  locale?: Locale;
+};
+
+/* -------------------------------------------------------------------------- */
+/*  Teks UI yang tidak berasal dari siteConfig (per bahasa)                   */
+/* -------------------------------------------------------------------------- */
+
+type UiText = {
+  close: string;
+  previewDialogLabel: string;
+  prevImage: string;
+  nextImage: string;
+  selectImage: string;
+  showImage: (n: number) => string;
+  previewTitle: string;
+  zoom: string;
+  zoomImageAria: string;
+  videoTitle: string;
+  clickToPlay: string;
+  playVideoAria: (title: string) => string;
+  videoFallbackTitle: (moduleTitle: string) => string;
+  zoomDiagramAria: string;
+};
+
+const UI_TEXT: Record<Locale, UiText> = {
+  id: {
+    close: "Tutup",
+    previewDialogLabel: "Contoh tampilan modul",
+    prevImage: "Gambar sebelumnya",
+    nextImage: "Gambar berikutnya",
+    selectImage: "Pilih gambar",
+    showImage: (n) => `Tampilkan gambar ${n}`,
+    previewTitle: "Contoh Tampilan",
+    zoom: "Perbesar",
+    zoomImageAria: "Perbesar gambar",
+    videoTitle: "Video Presentasi",
+    clickToPlay: "Klik untuk memutar video",
+    playVideoAria: (title) => `Putar ${title}`,
+    videoFallbackTitle: (moduleTitle) => `Video presentasi ${moduleTitle}`,
+    zoomDiagramAria: "Perbesar diagram flowchart",
+  },
+  en: {
+    close: "Close",
+    previewDialogLabel: "Module preview",
+    prevImage: "Previous image",
+    nextImage: "Next image",
+    selectImage: "Select image",
+    showImage: (n) => `Show image ${n}`,
+    previewTitle: "Interface Preview",
+    zoom: "Enlarge",
+    zoomImageAria: "Enlarge image",
+    videoTitle: "Presentation Video",
+    clickToPlay: "Click to play video",
+    playVideoAria: (title) => `Play ${title}`,
+    videoFallbackTitle: (moduleTitle) => `${moduleTitle} presentation video`,
+    zoomDiagramAria: "Enlarge flowchart diagram",
+  },
+};
 
 // Lebar sama dengan navbar agar tepi kiri-kanan sejajar
 const containerClass = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
@@ -104,8 +172,6 @@ type FlowchartConfig = {
   modules: FlowchartModule[];
 };
 
-const flowchartConfig = siteConfig.flowchart as unknown as FlowchartConfig;
-
 // Kata kunci (Indonesia dan Inggris) untuk mencocokkan modul dengan flowchart-nya
 const FLOWCHART_KEYWORDS: Record<string, string[]> = {
   purchasing: ["purchasing", "purchase", "pembelian", "pengadaan"],
@@ -130,7 +196,8 @@ const FLOWCHART_KEYWORDS: Record<string, string[]> = {
  */
 function findFlowchart(
   slug: string,
-  detail: ModulDetailData
+  detail: ModulDetailData,
+  flowchartConfig: FlowchartConfig
 ): FlowchartModule | null {
   const list = flowchartConfig?.modules ?? [];
   if (list.length === 0) return null;
@@ -177,10 +244,12 @@ function stripNumbering(text: string): string {
 function Overlay({
   onClose,
   label,
+  closeLabel,
   children,
 }: {
   onClose: () => void;
   label: string;
+  closeLabel: string;
   children: React.ReactNode;
 }) {
   // Kunci scroll halaman selama popup terbuka
@@ -214,7 +283,7 @@ function Overlay({
       <button
         type="button"
         onClick={onClose}
-        aria-label="Tutup"
+        aria-label={closeLabel}
         className="absolute right-4 top-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30 sm:right-6 sm:top-6"
       >
         <X className="h-5 w-5" />
@@ -234,11 +303,13 @@ function PreviewLightbox({
   index,
   onChangeIndex,
   onClose,
+  t,
 }: {
   items: ModulPreview[];
   index: number;
   onChangeIndex: (next: number) => void;
   onClose: () => void;
+  t: UiText;
 }) {
   const total = items.length;
   const [dragX, setDragX] = useState<number>(0);
@@ -293,7 +364,11 @@ function PreviewLightbox({
   const current = items[Math.min(index, total - 1)];
 
   return (
-    <Overlay onClose={onClose} label="Contoh tampilan modul">
+    <Overlay
+      onClose={onClose}
+      label={t.previewDialogLabel}
+      closeLabel={t.close}
+    >
       <div className="flex w-full max-w-5xl flex-col items-center">
         <div className="relative w-full">
           {/* Area geser */}
@@ -319,7 +394,7 @@ function PreviewLightbox({
                 >
                   <Image
                     src={item.src}
-                    alt={item.alt ?? item.caption ?? "Contoh tampilan modul"}
+                    alt={item.alt ?? item.caption ?? t.previewDialogLabel}
                     fill
                     sizes="(min-width: 1024px) 1024px, 100vw"
                     draggable={false}
@@ -335,7 +410,7 @@ function PreviewLightbox({
               <button
                 type="button"
                 onClick={() => goTo(index - 1)}
-                aria-label="Gambar sebelumnya"
+                aria-label={t.prevImage}
                 className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition-colors hover:bg-white hover:text-blue-600"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -343,7 +418,7 @@ function PreviewLightbox({
               <button
                 type="button"
                 onClick={() => goTo(index + 1)}
-                aria-label="Gambar berikutnya"
+                aria-label={t.nextImage}
                 className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition-colors hover:bg-white hover:text-blue-600"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -368,7 +443,7 @@ function PreviewLightbox({
             <div
               className="flex items-center gap-2"
               role="tablist"
-              aria-label="Pilih gambar"
+              aria-label={t.selectImage}
             >
               {items.map((item, dotIndex) => {
                 const isActive = dotIndex === index;
@@ -378,7 +453,7 @@ function PreviewLightbox({
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    aria-label={`Tampilkan gambar ${dotIndex + 1}`}
+                    aria-label={t.showImage(dotIndex + 1)}
                     onClick={() => goTo(dotIndex)}
                     className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
                       isActive
@@ -403,16 +478,18 @@ function PreviewLightbox({
 function VideoModal({
   video,
   fallbackTitle,
+  closeLabel,
   onClose,
 }: {
   video: ModulVideo;
   fallbackTitle: string;
+  closeLabel: string;
   onClose: () => void;
 }) {
   const title = video.title ?? fallbackTitle;
 
   return (
-    <Overlay onClose={onClose} label={title}>
+    <Overlay onClose={onClose} label={title} closeLabel={closeLabel}>
       <div className="w-full max-w-5xl">
         <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black shadow-2xl">
           <iframe
@@ -437,10 +514,12 @@ function ModulMedia({
   previews,
   video,
   moduleTitle,
+  t,
 }: {
   previews: ModulPreview[];
   video?: ModulVideo;
   moduleTitle: string;
+  t: UiText;
 }) {
   const [index, setIndex] = useState<number>(0);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
@@ -470,7 +549,7 @@ function ModulMedia({
       {hasPreview && current && (
         <div className="flex flex-col">
           <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
-            Contoh Tampilan
+            {t.previewTitle}
           </h2>
 
           <div className="group/preview mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_18px_40px_-16px_rgba(37,99,235,0.35)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
@@ -478,7 +557,7 @@ function ModulMedia({
               <Image
                 key={current.src}
                 src={current.src}
-                alt={current.alt ?? current.caption ?? "Contoh tampilan modul"}
+                alt={current.alt ?? current.caption ?? t.previewDialogLabel}
                 fill
                 sizes="(min-width: 1024px) 560px, 100vw"
                 className="object-contain transition-transform duration-500 ease-out group-hover/preview:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover/preview:scale-100"
@@ -488,12 +567,12 @@ function ModulMedia({
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                aria-label="Perbesar gambar"
+                aria-label={t.zoomImageAria}
                 className="group absolute inset-0 cursor-zoom-in"
               >
                 <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white opacity-90 transition-all duration-200 group-hover:scale-105 group-hover:bg-blue-600 group-hover:opacity-100">
                   <Maximize2 className="h-3 w-3" />
-                  Perbesar
+                  {t.zoom}
                 </span>
               </button>
 
@@ -502,7 +581,7 @@ function ModulMedia({
                   <button
                     type="button"
                     onClick={() => goTo(safeIndex - 1)}
-                    aria-label="Gambar sebelumnya"
+                    aria-label={t.prevImage}
                     className="absolute left-2.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -510,7 +589,7 @@ function ModulMedia({
                   <button
                     type="button"
                     onClick={() => goTo(safeIndex + 1)}
-                    aria-label="Gambar berikutnya"
+                    aria-label={t.nextImage}
                     className="absolute right-2.5 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
                   >
                     <ChevronRight className="h-4 w-4" />
@@ -530,7 +609,7 @@ function ModulMedia({
                 <div
                   className="flex items-center gap-1.5"
                   role="tablist"
-                  aria-label="Pilih gambar"
+                  aria-label={t.selectImage}
                 >
                   {previews.map((item, dotIndex) => {
                     const isActive = dotIndex === safeIndex;
@@ -540,7 +619,7 @@ function ModulMedia({
                         type="button"
                         role="tab"
                         aria-selected={isActive}
-                        aria-label={`Tampilkan gambar ${dotIndex + 1}`}
+                        aria-label={t.showImage(dotIndex + 1)}
                         onClick={() => goTo(dotIndex)}
                         className={`h-1.5 cursor-pointer rounded-full transition-all duration-200 ${
                           isActive
@@ -561,14 +640,16 @@ function ModulMedia({
       {hasVideo && video && (
         <div className="flex flex-col">
           <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
-            Video Presentasi
+            {t.videoTitle}
           </h2>
 
           <div className="group/video mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_18px_40px_-16px_rgba(37,99,235,0.35)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
             <button
               type="button"
               onClick={() => setVideoOpen(true)}
-              aria-label={`Putar ${video.title ?? `video presentasi ${moduleTitle}`}`}
+              aria-label={t.playVideoAria(
+                video.title ?? t.videoFallbackTitle(moduleTitle)
+              )}
               className="group relative aspect-video w-full cursor-pointer bg-slate-900"
               style={{
                 backgroundImage: `url(https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg)`,
@@ -584,7 +665,7 @@ function ModulMedia({
 
             <div className="flex flex-1 items-center justify-center px-4 py-3">
               <p className="text-center text-[11px] text-slate-400 transition-colors duration-200 group-hover/video:text-blue-600">
-                Klik untuk memutar video
+                {t.clickToPlay}
               </p>
             </div>
           </div>
@@ -598,13 +679,15 @@ function ModulMedia({
           index={safeIndex}
           onChangeIndex={setIndex}
           onClose={() => setLightboxOpen(false)}
+          t={t}
         />
       )}
 
       {videoOpen && hasVideo && video && (
         <VideoModal
           video={video}
-          fallbackTitle={`Video presentasi ${moduleTitle}`}
+          fallbackTitle={t.videoFallbackTitle(moduleTitle)}
+          closeLabel={t.close}
           onClose={() => setVideoOpen(false)}
         />
       )}
@@ -621,11 +704,13 @@ function ModulFlowchart({
   badge,
   downloadLabel,
   downloadHref,
+  t,
 }: {
   flowchart: FlowchartModule;
   badge?: string;
   downloadLabel?: string;
   downloadHref?: string;
+  t: UiText;
 }) {
   const [zoomOpen, setZoomOpen] = useState<boolean>(false);
 
@@ -673,7 +758,7 @@ function ModulFlowchart({
         <button
           type="button"
           onClick={() => setZoomOpen(true)}
-          aria-label="Perbesar diagram flowchart"
+          aria-label={t.zoomDiagramAria}
           className="group relative block w-full cursor-zoom-in bg-white p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500/40 sm:p-5"
         >
           <Image
@@ -686,7 +771,7 @@ function ModulFlowchart({
           />
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white opacity-90 transition-all duration-200 group-hover:bg-blue-600 group-hover:opacity-100">
             <Maximize2 className="h-3 w-3" />
-            Perbesar
+            {t.zoom}
           </span>
         </button>
       </div>
@@ -726,6 +811,7 @@ function ModulFlowchart({
           index={0}
           onChangeIndex={noopChangeIndex}
           onClose={() => setZoomOpen(false)}
+          t={t}
         />
       )}
     </section>
@@ -897,9 +983,21 @@ function Reveal({
 /*  Halaman detail modul                                                      */
 /* -------------------------------------------------------------------------- */
 
-export function ModulDetail({ slug }: { slug: string }) {
-  const labels = siteConfig.modulDetail;
-  const modules = siteConfig.modul.items;
+export function ModulDetail({ slug, locale = "id" }: ModulDetailProps) {
+  const t = UI_TEXT[locale];
+  const config = getSiteConfig(locale) as unknown as {
+    modulDetail: ModulDetailConfig;
+    modul: { items: ModulListItem[] };
+    flowchart: FlowchartConfig;
+  };
+  const labels = config.modulDetail;
+  const detailItems = labels.items;
+  const flowchartConfig = config.flowchart;
+  const modules: SubNavModule[] = config.modul.items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    href: localizePath(item.href, locale),
+  }));
   const detail = detailItems[slug];
 
   if (!detail) return null;
@@ -908,7 +1006,7 @@ export function ModulDetail({ slug }: { slug: string }) {
   const previews = detail.previews ?? [];
   const video = detail.video;
   const hasMedia = previews.length > 0 || Boolean(video && video.youtubeId);
-  const flowchart = findFlowchart(slug, detail);
+  const flowchart = findFlowchart(slug, detail, flowchartConfig);
 
   return (
     <main className="relative isolate w-full overflow-x-clip bg-[#f8fbff] pt-16 sm:pt-20">
@@ -1059,6 +1157,7 @@ export function ModulDetail({ slug }: { slug: string }) {
               previews={previews}
               video={video}
               moduleTitle={detail.title}
+              t={t}
             />
           </Reveal>
         )}
@@ -1071,6 +1170,7 @@ export function ModulDetail({ slug }: { slug: string }) {
               badge={flowchartConfig.moduleBadge}
               downloadLabel={flowchartConfig.downloadLabel}
               downloadHref={flowchartConfig.downloadHref}
+              t={t}
             />
           </Reveal>
         )}

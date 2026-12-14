@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
@@ -12,8 +12,9 @@ import {
   Video,
   X,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
 import { CtaBanner } from "./cta-banner";
+import type { Locale } from "@/lib/i18n";
 
 /* -------------------------------------------------------------------------- */
 /*  Tipe data                                                                 */
@@ -35,6 +36,18 @@ type FlowModule = {
   height: number;
   alt: string;
   steps: FlowStep[];
+};
+
+type FlowConfig = {
+  badge?: string;
+  title: string;
+  subtitle: string;
+  downloadLabel: string;
+  downloadHref: string;
+  moduleBadge: string;
+  tablistLabel: string;
+  closeLabel: string;
+  modules: FlowModule[];
 };
 
 type TutorialVideoInput = {
@@ -95,10 +108,9 @@ type DokumenConfig = {
 
 type DocsSectionFilter = "all" | "flowchart" | "video";
 
-const docsConfig = (siteConfig as unknown as { dokumen: DokumenConfig }).dokumen;
-const flow = siteConfig.flowchart;
-const flowModules = (flow.modules ?? []) as FlowModule[];
-const videoConfig = siteConfig.videoTutorial as unknown as VideoTutorialConfig;
+type DokumenPageProps = {
+  locale?: Locale;
+};
 
 const ALL_MODULES = "__all__";
 
@@ -143,9 +155,8 @@ function getYoutubeId(input: string): string | null {
   return null;
 }
 
-// Video dengan link tidak valid otomatis dilewati agar halaman tidak error
-const videos: TutorialVideo[] = (videoConfig.items ?? []).flatMap(
-  (item): TutorialVideo[] => {
+function buildVideos(videoConfig: VideoTutorialConfig): TutorialVideo[] {
+  return (videoConfig.items ?? []).flatMap((item): TutorialVideo[] => {
     const youtubeId = getYoutubeId(item.url);
     if (!youtubeId) return [];
     return [
@@ -158,15 +169,10 @@ const videos: TutorialVideo[] = (videoConfig.items ?? []).flatMap(
         duration: item.duration,
       },
     ];
-  }
-);
+  });
+}
 
-// Daftar modul unik, sesuai urutan kemunculan
-const videoModules: string[] = Array.from(
-  new Set(videos.map((video) => video.module))
-);
-
-function countByModule(moduleName: string): number {
+function countByModule(videos: TutorialVideo[], moduleName: string): number {
   return videos.filter((video) => video.module === moduleName).length;
 }
 
@@ -303,16 +309,18 @@ function VideoModal({
 
 function VideoCard({
   video,
+  playLabel,
   onPlay,
 }: {
   video: TutorialVideo;
+  playLabel: string;
   onPlay: (video: TutorialVideo) => void;
 }) {
   return (
     <button
       type="button"
       onClick={() => onPlay(video)}
-      aria-label={`${videoConfig.playLabel}: ${video.title}`}
+      aria-label={`${playLabel}: ${video.title}`}
       className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
     >
       <span
@@ -354,7 +362,25 @@ function VideoCard({
 /*  Halaman terpadu Docs (/dokumen)                                          */
 /* -------------------------------------------------------------------------- */
 
-export function DokumenPage() {
+export function DokumenPage({ locale = "id" }: DokumenPageProps) {
+  const config = getSiteConfig(locale) as unknown as {
+    dokumen: DokumenConfig;
+    flowchart: FlowConfig;
+    videoTutorial: VideoTutorialConfig;
+    trial?: { formUrl?: string };
+  };
+
+  const docsConfig = config.dokumen;
+  const flow = config.flowchart;
+  const flowModules = useMemo(() => (flow.modules ?? []) as FlowModule[], [flow]);
+  const videoConfig = config.videoTutorial;
+
+  const videos = useMemo(() => buildVideos(videoConfig), [videoConfig]);
+  const videoModules = useMemo(
+    () => Array.from(new Set(videos.map((video) => video.module))),
+    [videos]
+  );
+
   const [sectionFilter, setSectionFilter] = useState<DocsSectionFilter>("all");
   const [activeFlowId, setActiveFlowId] = useState<string>(
     flowModules[0]?.id ?? ""
@@ -363,6 +389,21 @@ export function DokumenPage() {
   const [activeVideoModule, setActiveVideoModule] =
     useState<string>(ALL_MODULES);
   const [playing, setPlaying] = useState<TutorialVideo | null>(null);
+
+  useEffect(() => {
+    if (!flowModules.some((item) => item.id === activeFlowId)) {
+      setActiveFlowId(flowModules[0]?.id ?? "");
+    }
+  }, [flowModules, activeFlowId]);
+
+  useEffect(() => {
+    if (
+      activeVideoModule !== ALL_MODULES &&
+      !videoModules.includes(activeVideoModule)
+    ) {
+      setActiveVideoModule(ALL_MODULES);
+    }
+  }, [videoModules, activeVideoModule]);
 
   const activeFlow =
     flowModules.find((item) => item.id === activeFlowId) ?? flowModules[0];
@@ -380,6 +421,9 @@ export function DokumenPage() {
   const countText = videoConfig.countText
     .replace("{shown}", String(filteredVideos.length))
     .replace("{total}", String(videos.length));
+
+  const primaryCtaHref =
+    config.trial?.formUrl ?? (locale === "en" ? "/en/demo" : "/demo");
 
   return (
     <main className="w-full bg-[#f8f9fd]">
@@ -680,7 +724,7 @@ export function DokumenPage() {
                                 isActive ? "text-blue-100" : "text-slate-400"
                               }`}
                             >
-                              {countByModule(moduleName)}
+                              {countByModule(videos, moduleName)}
                             </span>
                           </button>
                         );
@@ -707,6 +751,7 @@ export function DokumenPage() {
                     <VideoCard
                       key={video.id}
                       video={video}
+                      playLabel={videoConfig.playLabel}
                       onPlay={setPlaying}
                     />
                   ))}
@@ -727,15 +772,15 @@ export function DokumenPage() {
             )}
           </section>
         )}
-
       </div>
 
       {/* Banner ajakan diskusi */}
       <CtaBanner
+        locale={locale}
         title={videoConfig.ctaTitle}
         description={videoConfig.ctaText}
         primaryLabel={videoConfig.ctaButton}
-        primaryHref={siteConfig.trial.formUrl}
+        primaryHref={primaryCtaHref}
         showExtraActions={false}
       />
 

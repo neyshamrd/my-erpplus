@@ -20,7 +20,7 @@ export default function FinansialPage() {
 
       {/* Isi halaman modul */}
       <div className="flex-1">
-        <ModulDetail slug="finansial" />
+        <ModulDetail slug="finansial" locale="id"/>
       </div>
 
       <CtaBanner />

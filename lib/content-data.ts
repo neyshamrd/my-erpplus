@@ -6,11 +6,8 @@ import {
   getArtikelBySlug,
   getAdjacentArtikel,
 } from "./content/artikel";
-import type {
-  ArticleItem,
-  ArticleSection,
-  ArtikelCategory,
-} from "./content/artikel";
+import { siteConfigEn } from "./content/site-config-en";
+import type { Locale } from "./i18n";
 
 export const siteConfig = {
   nav: {
@@ -2417,3 +2414,12 @@ articles: {
     items: ARTIKEL_DATA,
   },
 };
+
+export type SiteConfig = typeof siteConfig;
+
+export function getSiteConfig(locale: Locale): SiteConfig {
+  if (locale === "en") {
+    return siteConfigEn as unknown as SiteConfig;
+  }
+  return siteConfig;
+}

@@ -15,7 +15,8 @@ import {
   Truck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 
 type SolusiDetailData = {
   eyebrow: string;
@@ -30,8 +31,21 @@ type SolusiDetailData = {
   features: { title: string; description: string }[];
 };
 
-const detailItems: Record<string, SolusiDetailData | undefined> =
-  siteConfig.solusiDetail.items;
+type SolusiDetailConfig = {
+  subNavLabel: string;
+  challengesTitle: string;
+  workflowTitle: string;
+  capabilitiesTitle: string;
+  capabilitiesSubtitle: string;
+  items: Record<string, SolusiDetailData | undefined>;
+};
+
+type IndustryGroup = { id: string; title: string; href: string };
+
+type SolusiDetailProps = {
+  slug: string;
+  locale?: Locale;
+};
 
 const iconMap: Record<string, LucideIcon> = {
   manufaktur: Factory,
@@ -195,9 +209,18 @@ function Reveal({
   );
 }
 
-export function SolusiDetail({ slug }: { slug: string }) {
-  const labels = siteConfig.solusiDetail;
-  const groups = siteConfig.industry.items;
+export function SolusiDetail({ slug, locale = "id" }: SolusiDetailProps) {
+  const config = getSiteConfig(locale) as unknown as {
+    solusiDetail: SolusiDetailConfig;
+    industry: { items: IndustryGroup[] };
+  };
+  const labels = config.solusiDetail;
+  const detailItems = labels.items;
+  const groups: SubNavSolusi[] = config.industry.items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    href: localizePath(item.href, locale),
+  }));
   const detail = detailItems[slug];
 
   if (!detail) return null;

@@ -1,41 +1,133 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { clientProfilesEn } from "@/lib/content/client-profiles-en";
+import type { Locale } from "@/lib/i18n";
 
 type ClientRow = "top" | "bottom";
 
 type Client = {
-  id: string;
+  id?: string;
   slug: string;
-  name: string;
+  name?: string;
+  companyName?: string;
   industry: string;
   logoSrc?: string;
   location?: string;
+  shortLocation?: string;
   /** Paragraf profil perusahaan (dari `aboutCompany` di client-profiles.ts) */
   aboutCompany?: string[];
   /** Opsional: paksa klien tampil di baris tertentu. Jika kosong, dibagi otomatis. */
   row?: ClientRow;
 };
 
+type NormalizedClient = {
+  id: string;
+  slug: string;
+  name: string;
+  industry: string;
+  logoSrc?: string;
+  location?: string;
+  aboutCompany?: string[];
+  row?: ClientRow;
+};
+
 type ActivePopupState = {
-  client: Client;
+  client: NormalizedClient;
   /** Kunci unik kartu yang sedang aktif (karena kartu diulang untuk efek loop) */
   cardKey: string;
   rect: DOMRect;
   pinnedByClick: boolean;
 };
 
-const { title: trustTitle } = siteConfig.trust;
-const clients: Client[] = siteConfig.trust.clients as Client[];
+type TrustConfig = {
+  title: string;
+  clients: Client[];
+};
+
+type TrustSectionProps = {
+  locale?: Locale;
+};
+
+/* -------------------------------------------------------------------------- */
+/*  Teks UI yang tidak berasal dari siteConfig (per bahasa)                   */
+/* -------------------------------------------------------------------------- */
+
+type UiText = {
+  allClientsLabel: string;
+  viewProfile: string;
+  profileAriaLabel: (name: string) => string;
+  nptSublabel: string;
+};
+
+const UI_TEXT: Record<Locale, UiText> = {
+  id: {
+    allClientsLabel: "Selengkapnya",
+    viewProfile: "Lihat profil perusahaan",
+    profileAriaLabel: (name) => `Profil ${name}`,
+    nptSublabel: "EKSPEDISI DARAT",
+  },
+  en: {
+    allClientsLabel: "View all",
+    viewProfile: "View company profile",
+    profileAriaLabel: (name) => `${name} profile`,
+    nptSublabel: "LAND FREIGHT",
+  },
+};
+
+/**
+ * Menambahkan awalan /en untuk link internal saat bahasa Inggris.
+ * Link eksternal, anchor, dan link yang sudah berawalan /en dibiarkan.
+ */
+function localizeHref(href: string, locale: Locale): string {
+  if (locale !== "en") return href;
+  if (!href.startsWith("/")) return href;
+  if (href === "/en" || href.startsWith("/en/")) return href;
+  return href === "/" ? "/en" : `/en${href}`;
+}
+
+/**
+ * Menormalkan data klien dan memastikan saat locale === "en"
+ * data tetap memakai terjemahan dari `clientProfilesEn.items` bila tersedia.
+ */
+function resolveClients(rawClients: Client[], locale: Locale): NormalizedClient[] {
+  const enItems =
+    (clientProfilesEn.items as unknown as Record<string, Partial<Client> | undefined>) ??
+    {};
+
+  return rawClients.map((client, idx) => {
+    const enMatch = locale === "en" ? enItems[client.slug] : undefined;
+    const resolvedName =
+      enMatch?.companyName ??
+      enMatch?.name ??
+      client.companyName ??
+      client.name ??
+      client.slug;
+
+    return {
+      id: client.id ?? enMatch?.id ?? `${client.slug}-${idx}`,
+      slug: client.slug,
+      name: resolvedName,
+      industry: enMatch?.industry ?? client.industry,
+      logoSrc: enMatch?.logoSrc ?? client.logoSrc,
+      location:
+        enMatch?.shortLocation ??
+        enMatch?.location ??
+        client.shortLocation ??
+        client.location,
+      aboutCompany: enMatch?.aboutCompany ?? client.aboutCompany,
+      row: enMatch?.row ?? client.row,
+    };
+  });
+}
 
 // Tujuan tombol "Lihat selengkapnya" (halaman daftar semua pelanggan).
-const ALL_CLIENTS_HREF = "/pelanggan/";
-const ALL_CLIENTS_LABEL = "Selengkapnya";
+const ALL_CLIENTS_PATH = "/pelanggan/";
 
 // Jumlah paragraf aboutCompany yang ditampilkan di popup (tiap paragraf dipotong 6 baris)
 const POPUP_ABOUT_PARAGRAPHS = 1;
@@ -43,20 +135,18 @@ const POPUP_ABOUT_PARAGRAPHS = 1;
 // Jumlah kartu minimal dalam satu set agar marquee tidak punya celah di layar lebar
 const MIN_CARDS_PER_SET = 8;
 // Durasi animasi per kartu (detik), supaya kecepatan jalan tetap konstan
-// (disesuaikan dengan ukuran kartu yang lebih kecil)
 const SECONDS_PER_CARD = 4.3;
 
 /**
  * Membagi klien ke baris atas dan bawah.
  * - Klien dengan `row` eksplisit ditempatkan sesuai pilihan.
  * - Sisanya masuk ke baris yang jumlahnya lebih sedikit (seri: baris atas).
- * Diproses sesuai urutan array, sehingga menambah klien di akhir array
- * tidak memindahkan klien yang sudah ada.
- * Satu klien hanya masuk ke satu baris.
  */
-function splitClients(list: Client[]): { top: Client[]; bottom: Client[] } {
-  const top: Client[] = [];
-  const bottom: Client[] = [];
+function splitClients(
+  list: NormalizedClient[]
+): { top: NormalizedClient[]; bottom: NormalizedClient[] } {
+  const top: NormalizedClient[] = [];
+  const bottom: NormalizedClient[] = [];
 
   list.forEach((client) => {
     if (client.row === "top") {
@@ -74,18 +164,16 @@ function splitClients(list: Client[]): { top: Client[]; bottom: Client[] } {
 }
 
 /** Mengulang daftar dalam satu baris sampai minimal MIN_CARDS_PER_SET kartu */
-function buildSet(list: Client[]): Client[] {
+function buildSet(list: NormalizedClient[]): NormalizedClient[] {
   if (list.length === 0) return [];
-  const result: Client[] = [];
+  const result: NormalizedClient[] = [];
   while (result.length < MIN_CARDS_PER_SET) {
     result.push(...list);
   }
   return result;
 }
 
-const { top: topClients, bottom: bottomClients } = splitClients(clients);
-
-function ClientMark({ id }: { id: string }) {
+function ClientMark({ id, nptSublabel }: { id: string; nptSublabel: string }) {
   switch (id) {
     case "kawata":
       return (
@@ -110,7 +198,14 @@ function ClientMark({ id }: { id: string }) {
       return (
         <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
           <circle cx="20" cy="20" r="18" fill="#1D4ED8" />
-          <circle cx="20" cy="20" r="14" fill="none" stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle
+            cx="20"
+            cy="20"
+            r="14"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="1.5"
+          />
           <text
             x="20"
             y="27"
@@ -150,7 +245,12 @@ function ClientMark({ id }: { id: string }) {
       return (
         <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
           <path d="M20 4 C32 8 36 20 20 36 C4 20 8 8 20 4 Z" fill="#16A34A" />
-          <path d="M20 10 L20 30" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
+          <path
+            d="M20 10 L20 30"
+            stroke="#FFFFFF"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
           <path
             d="M20 18 L14 13 M20 23 L26 18"
             stroke="#FFFFFF"
@@ -162,7 +262,14 @@ function ClientMark({ id }: { id: string }) {
     case "narumi":
       return (
         <svg viewBox="0 0 90 36" className="h-8 w-auto" aria-hidden="true">
-          <circle cx="16" cy="18" r="12" fill="none" stroke="#B91C1C" strokeWidth="3" />
+          <circle
+            cx="16"
+            cy="18"
+            r="12"
+            fill="none"
+            stroke="#B91C1C"
+            strokeWidth="3"
+          />
           <circle cx="16" cy="18" r="4" fill="#B91C1C" />
           <text
             x="34"
@@ -186,7 +293,15 @@ function ClientMark({ id }: { id: string }) {
             </linearGradient>
           </defs>
           <rect x="2" y="2" width="36" height="36" rx="2" fill="url(#pciGold)" />
-          <rect x="6" y="6" width="28" height="28" fill="none" stroke="#F5E6D6" strokeWidth="1.5" />
+          <rect
+            x="6"
+            y="6"
+            width="28"
+            height="28"
+            fill="none"
+            stroke="#F5E6D6"
+            strokeWidth="1.5"
+          />
           <text
             x="20"
             y="26"
@@ -203,7 +318,14 @@ function ClientMark({ id }: { id: string }) {
     case "ujs":
       return (
         <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
-          <circle cx="20" cy="20" r="18" fill="#FFFFFF" stroke="#1F2937" strokeWidth="2" />
+          <circle
+            cx="20"
+            cy="20"
+            r="18"
+            fill="#FFFFFF"
+            stroke="#1F2937"
+            strokeWidth="2"
+          />
           <path d="M20 6 L34 20 L20 34 L6 20 Z" fill="#DC2626" />
           <path d="M20 12 L28 20 L20 28 L12 20 Z" fill="#FFFFFF" />
           <path d="M20 16 L24 20 L20 24 L16 20 Z" fill="#DC2626" />
@@ -245,7 +367,7 @@ function ClientMark({ id }: { id: string }) {
             fill="#0F172A"
             fontFamily="Arial, sans-serif"
           >
-            EKSPEDISI DARAT
+            {nptSublabel}
           </text>
         </svg>
       );
@@ -256,16 +378,19 @@ function ClientMark({ id }: { id: string }) {
 
 function ClientPopupCard({
   active,
+  locale,
   onMouseEnter,
   onMouseLeave,
   onClose,
 }: {
   active: ActivePopupState;
+  locale: Locale;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   onClose: () => void;
 }) {
   const { client } = active;
+  const t = UI_TEXT[locale];
   const aboutParagraphs = (client.aboutCompany ?? []).slice(
     0,
     POPUP_ABOUT_PARAGRAPHS
@@ -282,7 +407,6 @@ function ClientPopupCard({
     viewportW - cardWidth - margin
   );
 
-  // Perkiraan tinggi popup: bagian tetap + tinggi tiap paragraf profil
   const estimatedHeight = 200 + aboutParagraphs.length * 130;
   const showAbove = active.rect.top > estimatedHeight + 16;
   const top = showAbove
@@ -292,7 +416,7 @@ function ClientPopupCard({
   return (
     <div
       role="dialog"
-      aria-label={`Profil ${client.name}`}
+      aria-label={t.profileAriaLabel(client.name)}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       style={{ width: cardWidth, left, top }}
@@ -309,7 +433,7 @@ function ClientPopupCard({
             className="h-9 w-auto max-w-[140px] object-contain"
           />
         ) : (
-          <ClientMark id={client.id} />
+          <ClientMark id={client.id} nptSublabel={t.nptSublabel} />
         )}
       </div>
 
@@ -324,7 +448,10 @@ function ClientPopupCard({
         </span>
         {client.location && (
           <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
-            <MapPin className="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
+            <MapPin
+              className="h-3 w-3 shrink-0 text-slate-400"
+              aria-hidden="true"
+            />
             <span>{client.location}</span>
           </span>
         )}
@@ -346,11 +473,11 @@ function ClientPopupCard({
 
       <div className="mt-4 border-t border-slate-100 pt-3">
         <Link
-          href={`/pelanggan/${client.slug}`}
+          href={localizeHref(`/pelanggan/${client.slug}`, locale)}
           onClick={onClose}
           className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-slate-900 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-blue-600 hover:decoration-blue-600"
         >
-          <span>Lihat profil perusahaan</span>
+          <span>{t.viewProfile}</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
@@ -361,12 +488,14 @@ function ClientPopupCard({
 function ClientCard({
   client,
   isActive,
+  nptSublabel,
   onTriggerEnter,
   onTriggerLeave,
   onTriggerClick,
 }: {
-  client: Client;
+  client: NormalizedClient;
   isActive: boolean;
+  nptSublabel: string;
   onTriggerEnter: (el: HTMLDivElement) => void;
   onTriggerLeave: () => void;
   onTriggerClick: (el: HTMLDivElement) => void;
@@ -404,7 +533,7 @@ function ClientCard({
             className="h-8 w-auto object-contain"
           />
         ) : (
-          <ClientMark id={client.id} />
+          <ClientMark id={client.id} nptSublabel={nptSublabel} />
         )}
       </div>
 
@@ -427,18 +556,28 @@ function MarqueeRow({
   reverse,
   paused,
   activeKey,
+  nptSublabel,
   onEnter,
   onLeave,
   onClick,
 }: {
   rowName: ClientRow;
-  items: Client[];
+  items: NormalizedClient[];
   reverse: boolean;
   paused: boolean;
   activeKey: string | null;
-  onEnter: (client: Client, el: HTMLDivElement, cardKey: string) => void;
+  nptSublabel: string;
+  onEnter: (
+    client: NormalizedClient,
+    el: HTMLDivElement,
+    cardKey: string
+  ) => void;
   onLeave: () => void;
-  onClick: (client: Client, el: HTMLDivElement, cardKey: string) => void;
+  onClick: (
+    client: NormalizedClient,
+    el: HTMLDivElement,
+    cardKey: string
+  ) => void;
 }) {
   const setItems = buildSet(items);
 
@@ -468,6 +607,7 @@ function MarqueeRow({
                   key={cardKey}
                   client={client}
                   isActive={activeKey === cardKey}
+                  nptSublabel={nptSublabel}
                   onTriggerEnter={(el) => onEnter(client, el, cardKey)}
                   onTriggerLeave={onLeave}
                   onTriggerClick={(el) => onClick(client, el, cardKey)}
@@ -481,7 +621,24 @@ function MarqueeRow({
   );
 }
 
-export function TrustSection() {
+export function TrustSection({ locale = "id" }: TrustSectionProps) {
+  const t = UI_TEXT[locale];
+  const trust = useMemo(
+    () => (getSiteConfig(locale) as unknown as { trust: TrustConfig }).trust,
+    [locale]
+  );
+  const trustTitle = trust.title;
+
+  const normalizedClients = useMemo(
+    () => resolveClients(trust.clients ?? [], locale),
+    [trust.clients, locale]
+  );
+
+  const { top: topClients, bottom: bottomClients } = useMemo(
+    () => splitClients(normalizedClients),
+    [normalizedClients]
+  );
+
   const [mounted, setMounted] = useState(false);
   const [activePopup, setActivePopup] = useState<ActivePopupState | null>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -523,7 +680,11 @@ export function TrustSection() {
     }, 160);
   };
 
-  const handleCardEnter = (client: Client, el: HTMLDivElement, cardKey: string) => {
+  const handleCardEnter = (
+    client: NormalizedClient,
+    el: HTMLDivElement,
+    cardKey: string
+  ) => {
     cancelClose();
     const rect = el.getBoundingClientRect();
     setActivePopup((prev) =>
@@ -533,7 +694,11 @@ export function TrustSection() {
     );
   };
 
-  const handleCardClick = (client: Client, el: HTMLDivElement, cardKey: string) => {
+  const handleCardClick = (
+    client: NormalizedClient,
+    el: HTMLDivElement,
+    cardKey: string
+  ) => {
     cancelClose();
     const rect = el.getBoundingClientRect();
     setActivePopup((prev) => {
@@ -589,7 +754,10 @@ export function TrustSection() {
       `}</style>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 data-reveal className="mb-7 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:text-xs">
+        <h2
+          data-reveal
+          className="mb-7 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:text-xs"
+        >
           {trustTitle}
         </h2>
 
@@ -601,6 +769,7 @@ export function TrustSection() {
             reverse={false}
             paused={isMarqueePaused}
             activeKey={activeKey}
+            nptSublabel={t.nptSublabel}
             onEnter={handleCardEnter}
             onLeave={scheduleClose}
             onClick={handleCardClick}
@@ -613,19 +782,24 @@ export function TrustSection() {
             reverse={true}
             paused={isMarqueePaused}
             activeKey={activeKey}
+            nptSublabel={t.nptSublabel}
             onEnter={handleCardEnter}
             onLeave={scheduleClose}
             onClick={handleCardClick}
           />
         </div>
 
-        {/* Tautan ke halaman daftar lengkap pelanggan (menggantikan catatan keamanan) */}
-        <div data-reveal data-reveal-delay="1" className="mt-8 flex justify-center">
+        {/* Tautan ke halaman daftar lengkap pelanggan */}
+        <div
+          data-reveal
+          data-reveal-delay="1"
+          className="mt-8 flex justify-center"
+        >
           <Link
-            href={ALL_CLIENTS_HREF}
+            href={localizeHref(ALL_CLIENTS_PATH, locale)}
             className="group inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-900 transition-colors duration-200 hover:border-blue-300 hover:text-blue-600"
           >
-            <span>{ALL_CLIENTS_LABEL}</span>
+            <span>{t.allClientsLabel}</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
@@ -636,6 +810,7 @@ export function TrustSection() {
         createPortal(
           <ClientPopupCard
             active={activePopup}
+            locale={locale}
             onMouseEnter={cancelClose}
             onMouseLeave={scheduleClose}
             onClose={() => setActivePopup(null)}

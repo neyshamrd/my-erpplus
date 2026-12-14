@@ -18,7 +18,8 @@ import {
   Wallet,
   XCircle,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import * as contentData from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 import { CtaBanner } from "./cta-banner";
 import {
   getClientComparisonConfig,
@@ -53,26 +54,81 @@ type ClientProfileItem = {
   usedModules: ClientUsedModule[];
 };
 
-const profileConfig = siteConfig.clientProfiles;
-const profileItems = profileConfig.items as unknown as Record<
-  string,
-  ClientProfileItem | undefined
->;
+type SiteConfigShape = typeof contentData.siteConfig;
+
+function resolveSiteConfig(locale: Locale): SiteConfigShape {
+  const maybeGetSiteConfig = (
+    contentData as unknown as {
+      getSiteConfig?: (loc: Locale) => SiteConfigShape | undefined;
+    }
+  ).getSiteConfig;
+
+  if (typeof maybeGetSiteConfig === "function") {
+    return maybeGetSiteConfig(locale) ?? contentData.siteConfig;
+  }
+
+  return contentData.siteConfig;
+}
+
+function toLocalizedHref(href: string, locale: Locale): string {
+  if (!href) return localizePath("/", locale);
+  if (
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("#")
+  ) {
+    return href;
+  }
+  return localizePath(href, locale);
+}
 
 const monoFont =
   "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
-const RELATED_TITLE = "Baca Profile Pelanggan Kami Lainnya";
-const RELATED_LINK_LABEL = "Baca profil";
+const RELATED_COPY: Record<
+  Locale,
+  {
+    title: string;
+    linkLabel: string;
+    companyLabel: string;
+    locationLabel: string;
+    industryLabel: string;
+    sliderAriaLabel: string;
+  }
+> = {
+  id: {
+    title: "Baca Profile Pelanggan Kami Lainnya",
+    linkLabel: "Baca profil",
+    companyLabel: "Perusahaan",
+    locationLabel: "Lokasi",
+    industryLabel: "Industri",
+    sliderAriaLabel: "Geser untuk membandingkan sebelum dan sesudah",
+  },
+  en: {
+    title: "Read Other Client Profiles",
+    linkLabel: "Read profile",
+    companyLabel: "Company",
+    locationLabel: "Location",
+    industryLabel: "Industry",
+    sliderAriaLabel: "Drag to compare before and after",
+  },
+};
+
 const RELATED_COUNT = 3;
 
-/** BARU: gulir halus ke paling atas halaman (instan jika pengguna memilih kurangi gerakan) */
+/** Gulir halus ke paling atas halaman (instan jika pengguna memilih kurangi gerakan) */
 function scrollToTop() {
   if (typeof window === "undefined") return;
   const reduceMotion =
     typeof window.matchMedia === "function" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: 0, left: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: reduceMotion ? "auto" : "smooth",
+  });
 }
 
 const rowIconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -91,9 +147,11 @@ const rowIconMap: Record<string, React.ComponentType<{ className?: string }>> = 
 function BeforeAfterSlider({
   config,
   rows,
+  sliderAriaLabel,
 }: {
   config: ComparisonConfig;
   rows: ComparisonRow[];
+  sliderAriaLabel: string;
 }) {
   const [pos, setPos] = useState<number>(50);
   const [dragging, setDragging] = useState<boolean>(false);
@@ -228,7 +286,7 @@ function BeforeAfterSlider({
             <div
               role="slider"
               tabIndex={0}
-              aria-label="Geser untuk membandingkan sebelum dan sesudah"
+              aria-label={sliderAriaLabel}
               aria-orientation="horizontal"
               aria-valuemin={5}
               aria-valuemax={95}
@@ -252,10 +310,13 @@ function BeforeAfterSlider({
 function RelatedClients({
   currentSlug,
   profiles,
+  locale,
 }: {
   currentSlug: string;
   profiles: ClientProfileItem[];
+  locale: Locale;
 }) {
+  const copy = RELATED_COPY[locale];
   const currentIndex = profiles.findIndex((item) => item.slug === currentSlug);
   const others = profiles.filter((item) => item.slug !== currentSlug);
 
@@ -269,14 +330,14 @@ function RelatedClients({
   return (
     <section className="mt-10">
       <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-        {RELATED_TITLE}
+        {copy.title}
       </h2>
 
       <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {related.map((item) => (
           <Link
             key={item.slug}
-            href={`/pelanggan/${item.slug}`}
+            href={localizePath(`/pelanggan/${item.slug}`, locale)}
             scroll={false}
             onClick={scrollToTop}
             className="group flex cursor-pointer flex-col rounded-2xl border border-transparent bg-slate-100/70 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-200 hover:bg-white hover:shadow-md"
@@ -317,7 +378,7 @@ function RelatedClients({
 
             {/* Tautan */}
             <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-medium text-blue-600">
-              <span>{RELATED_LINK_LABEL}</span>
+              <span>{copy.linkLabel}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
           </Link>
@@ -331,11 +392,26 @@ function RelatedClients({
 /*  Halaman Detail Profil Klien                                               */
 /* -------------------------------------------------------------------------- */
 
-export function ProfilKlienDetail({ slug }: { slug: string }) {
+export function ProfilKlienDetail({
+  slug,
+  locale = "id",
+}: {
+  slug: string;
+  locale?: Locale;
+}) {
   useDemoModal();
+
+  const activeConfig = resolveSiteConfig(locale);
+  const profileConfig = activeConfig.clientProfiles;
+  const copy = RELATED_COPY[locale];
+
+  const profileItems = profileConfig.items as unknown as Record<
+    string,
+    ClientProfileItem | undefined
+  >;
   const profile = profileItems[slug];
 
-  // BARU: setiap pindah ke profil klien lain, pastikan halaman terbaca dari atas
+  // Setiap pindah ke profil klien lain, pastikan halaman terbaca dari atas
   useEffect(() => {
     scrollToTop();
   }, [slug]);
@@ -357,13 +433,20 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
           },
         ];
 
-  const comparisonConfig: ComparisonConfig = getClientComparisonConfig(profile);
+  const comparisonConfig: ComparisonConfig = getClientComparisonConfig(
+    profile,
+    locale
+  );
+  const leadSummary = profile.aboutCompany?.[0];
 
   return (
     <main className="min-h-screen overflow-x-clip bg-white pb-16 pt-20 sm:pt-24 lg:pt-28">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bagian atas: Judul & ringkasan di kiri; kartu logo di kanan */}
-        <section data-reveal className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-10">
+        <section
+          data-reveal
+          className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-10"
+        >
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-full bg-blue-50/90 px-3 py-1 text-[11px] font-bold text-blue-700">
@@ -375,9 +458,11 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
                 {profile.headline}
               </h1>
 
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {profile.aboutCompany}
-              </p>
+              {leadSummary && (
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  {leadSummary}
+                </p>
+              )}
             </div>
 
             <div className="lg:col-span-5">
@@ -428,10 +513,13 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
         <section className="mt-7 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start">
           {/* Kolom kiri: Metadata perusahaan + Modul yang digunakan di bawahnya */}
           <div className="space-y-6 lg:col-span-4">
-            <aside data-reveal className="space-y-5 rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
+            <aside
+              data-reveal
+              className="space-y-5 rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]"
+            >
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Perusahaan
+                  {copy.companyLabel}
                 </p>
                 <p className="mt-1 text-xs font-bold text-slate-900">
                   {profile.companyName}
@@ -440,7 +528,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
 
               <div className="pt-1">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Lokasi
+                  {copy.locationLabel}
                 </p>
                 <div className="mt-1.5 flex items-start gap-2 text-xs font-semibold leading-relaxed text-slate-700">
                   <MapPin
@@ -454,7 +542,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
 
               <div className="pt-1">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Industri
+                  {copy.industryLabel}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-slate-700">
                   {profile.industry}
@@ -463,7 +551,11 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
             </aside>
 
             {/* Section Modul yang digunakan diletakkan di bawah informasi perusahaan */}
-            <article data-reveal data-reveal-delay="1" className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]">
+            <article
+              data-reveal
+              data-reveal-delay="1"
+              className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]"
+            >
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-blue-600" />
                 <h2 className="text-sm font-extrabold tracking-tight text-slate-900">
@@ -475,7 +567,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
                 {profile.usedModules.map((mod) => (
                   <Link
                     key={mod.title}
-                    href={mod.href}
+                    href={toLocalizedHref(mod.href, locale)}
                     className="group block cursor-pointer rounded-2xl bg-slate-50/75 p-4 transition-all duration-200 hover:bg-blue-50/60"
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -495,10 +587,17 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
 
           {/* Kolom kanan: Konten profil & narasi dinamis + card perbandingan Before/After */}
           <div className="space-y-6 lg:col-span-8">
-            <article data-reveal data-reveal-delay="1" className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-8">
+            <article
+              data-reveal
+              data-reveal-delay="1"
+              className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-8"
+            >
               <div className="space-y-8">
                 {narrativeSections.map((section, sectionIdx) => (
-                  <div key={`${section.title}-${sectionIdx}`} className="space-y-3.5">
+                  <div
+                    key={`${section.title}-${sectionIdx}`}
+                    className="space-y-3.5"
+                  >
                     <h2 className="text-xl font-extrabold tracking-tight text-slate-900">
                       {section.title}
                     </h2>
@@ -536,7 +635,11 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
 
             {/* Card perbandingan Sebelum vs Sesudah memakai MyERP Plus */}
             {comparisonConfig.rows.length > 0 && (
-              <article data-reveal data-reveal-delay="2" className="rounded-3xl bg-white p-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-6">
+              <article
+                data-reveal
+                data-reveal-delay="2"
+                className="rounded-3xl bg-white p-5 shadow-[0_4px_24px_rgba(15,23,42,0.04)] sm:p-6"
+              >
                 <h2 className="text-base font-extrabold tracking-tight text-slate-900">
                   {comparisonConfig.sectionTitle}
                 </h2>
@@ -548,6 +651,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
                   <BeforeAfterSlider
                     config={comparisonConfig}
                     rows={comparisonConfig.rows}
+                    sliderAriaLabel={copy.sliderAriaLabel}
                   />
                 </div>
               </article>
@@ -556,8 +660,11 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
         </section>
 
         {/* Baca profile pelanggan kami lainnya */}
-        <RelatedClients currentSlug={slug} profiles={allProfiles} />
-
+        <RelatedClients
+          currentSlug={slug}
+          profiles={allProfiles}
+          locale={locale}
+        />
       </div>
 
       {/* Card Banner CTA tersendiri di paling bawah */}
@@ -566,7 +673,7 @@ export function ProfilKlienDetail({ slug }: { slug: string }) {
           title={profileConfig.ctaTitle}
           description={profileConfig.ctaText}
           primaryLabel={profileConfig.ctaButton}
-          primaryHref={siteConfig.trial.formUrl}
+          primaryHref={toLocalizedHref(activeConfig.trial.formUrl, locale)}
           showExtraActions={false}
         />
       </div>

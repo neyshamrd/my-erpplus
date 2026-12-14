@@ -1,16 +1,3 @@
-// Sumber data TUNGGAL untuk semua profil pelanggan.
-// Dipakai oleh:
-//  - halaman daftar pelanggan (/pelanggan) dan halaman detail (/pelanggan/[slug])
-//  - marquee & popup di beranda, serta daftar "Pengguna sektor" di studi kasus
-//    (lewat `trustClients` di bagian bawah file ini, dibentuk otomatis dari `items`)
-//
-// Menambah pelanggan baru: cukup tambah SATU entri di `items`.
-// Field khusus marquee/studi kasus (opsional):
-//  - id             : hanya perlu jika memakai logo SVG cadangan di marquee
-//  - shortLocation  : lokasi singkat untuk popup marquee (jika kosong memakai `location`)
-//  - caseStudySlugs : slug studi kasus sektor tempat pelanggan ini ditampilkan
-//  - row            : "top" | "bottom" untuk memaksa baris marquee (kosong = dibagi otomatis)
-
 export const clientProfiles = {
   backLabel: "Kembali ke Daftar Klien",
   modulesSectionTitle: "Modul MyERP yang Digunakan",

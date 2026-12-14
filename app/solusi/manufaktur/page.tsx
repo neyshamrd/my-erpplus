@@ -21,7 +21,7 @@ export default function SolusiManufakturPage() {
       <Navbar />
 
       <div className="flex-1">
-        <SolusiDetail slug="manufaktur" />
+        <SolusiDetail slug="manufaktur" locale="id" />
       </div>
       <CtaBanner />
       <Footer />

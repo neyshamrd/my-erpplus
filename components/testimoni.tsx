@@ -1,7 +1,25 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import type { Locale } from "@/lib/i18n";
+
+type ImpactItem = {
+  id: string | number;
+  accent: string;
+  value: string;
+  label: string;
+};
+
+type ImpactConfig = {
+  badge: string;
+  title: string;
+  items: ImpactItem[];
+};
+
+type TestimoniSectionProps = {
+  locale?: Locale;
+};
 
 // Class ditulis lengkap agar tidak dihapus Tailwind saat build
 const accentMap: Record<string, string> = {
@@ -19,8 +37,9 @@ const monoFont =
 // Jeda antar kartu saat muncul (ms)
 const STAGGER_MS = 80;
 
-export function TestimoniSection() {
-  const data = siteConfig.impact;
+export function TestimoniSection({ locale = "id" }: TestimoniSectionProps) {
+  const config = getSiteConfig(locale) as unknown as { impact: ImpactConfig };
+  const data = config.impact;
   const gridRef = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState<boolean>(false);
 

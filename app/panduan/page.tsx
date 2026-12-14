@@ -26,6 +26,13 @@ export const metadata: Metadata = {
   description:
     articlesConfig?.metaDescription ??
     "Wawasan operasional bisnis, integritas proses, manajemen stok, dan keuangan terintegrasi bersama MyERP Plus.",
+  alternates: {
+    canonical: "/panduan",
+    languages: {
+      id: "/panduan",
+      en: "/en/panduan",
+    },
+  },
 };
 
 export default function PanduanPage() {

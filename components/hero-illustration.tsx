@@ -3,18 +3,54 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Play, User } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import type { Locale } from "@/lib/i18n";
 import { useVideoModal } from "./video-modal";
 
 type HeroIllustrationProps = {
   // Opsional: jika diisi, menggantikan pop up video bawaan
   onPlayVideo?: () => void;
+  locale?: Locale;
 };
 
-const PERSON_PHOTO = {
-  src: "/hero/orang.png",
-  alt: "Pengguna MyERP Plus sedang bekerja",
+type HeroVisualConfig = {
+  videoAria: string;
+  videoLabel: string;
+  videoSub: string;
 };
+
+/* -------------------------------------------------------------------------- */
+/*  Teks UI yang tidak berasal dari siteConfig (per bahasa)                   */
+/* -------------------------------------------------------------------------- */
+
+type UiText = {
+  personAlt: string;
+  /** Alt gambar tiap floating card, berdasarkan id slot */
+  cardAlts: Record<string, string>;
+};
+
+const UI_TEXT: Record<Locale, UiText> = {
+  id: {
+    personAlt: "Pengguna MyERP Plus sedang bekerja",
+    cardAlts: {
+      "card-1": "Grafik 10 hutang perkontak teratas pada MyERP Plus",
+      "card-2": "Grafik order versus pembelian 12 bulan terakhir pada MyERP Plus",
+      "card-3": "Testimoni pelanggan MyERP Plus",
+      "card-4": "Ringkasan peningkatan performa operasional nyata MyERP Plus",
+    },
+  },
+  en: {
+    personAlt: "A MyERP Plus user at work",
+    cardAlts: {
+      "card-1": "Chart of the top 10 payables by contact in MyERP Plus",
+      "card-2": "Chart of orders versus purchases over the last 12 months in MyERP Plus",
+      "card-3": "MyERP Plus customer testimonial",
+      "card-4": "Summary of real operational performance improvements with MyERP Plus",
+    },
+  },
+};
+
+const PERSON_PHOTO_SRC = "/hero/orang.png";
 
 // Ukuran bingkai foto. Foto otomatis muat dan rata tengah di dalam bingkai,
 const PERSON_WIDTH = "w-[85%]";
@@ -43,7 +79,6 @@ const CARD_TILT = 0;
 type CardSlot = {
   id: string;
   src: string;
-  alt: string;
   /** Posisi dan lebar kartu di dalam area ilustrasi (tinggi mengikuti rasio gambar) */
   className: string;
   z: number;
@@ -65,7 +100,6 @@ const CARD_SLOTS: CardSlot[] = [
   {
     id: "card-1",
     src: "/hero/1.png",
-    alt: "Grafik 10 hutang perkontak teratas pada MyERP Plus",
     className: "left-[-4%] top-[5%] w-[57%]",
     z: 20,
     tiltY: 12,
@@ -79,7 +113,6 @@ const CARD_SLOTS: CardSlot[] = [
   {
     id: "card-2",
     src: "/hero/2.png",
-    alt: "Grafik order versus pembelian 12 bulan terakhir pada MyERP Plus",
     className: "right-[-5%] top-[0%] w-[58%]",
     z: 20,
     tiltY: -12,
@@ -93,7 +126,6 @@ const CARD_SLOTS: CardSlot[] = [
   {
     id: "card-3",
     src: "/hero/3.png",
-    alt: "Testimoni pelanggan MyERP Plus",
     className: "left-[5%] bottom-[10%] w-[34%]",
     z: 20,
     tiltY: 12,
@@ -107,7 +139,6 @@ const CARD_SLOTS: CardSlot[] = [
   {
     id: "card-4",
     src: "/hero/4.png",
-    alt: "Ringkasan peningkatan performa operasional nyata MyERP Plus",
     className: "right-[-9%] bottom-[14%] w-[60%]",
     z: 20,
     tiltY: -12,
@@ -190,9 +221,16 @@ function Floater({
   );
 }
 
-export function HeroIllustration({ onPlayVideo }: HeroIllustrationProps) {
+export function HeroIllustration({
+  onPlayVideo,
+  locale = "id",
+}: HeroIllustrationProps) {
   const { openVideo } = useVideoModal();
-  const visual = siteConfig.heroVisual;
+  const t = UI_TEXT[locale];
+  const config = getSiteConfig(locale) as unknown as {
+    heroVisual: HeroVisualConfig;
+  };
+  const visual = config.heroVisual;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [personFailed, setPersonFailed] = useState<boolean>(false);
 
@@ -349,7 +387,7 @@ export function HeroIllustration({ onPlayVideo }: HeroIllustrationProps) {
         >
           <Image
             src={slot.src}
-            alt={slot.alt}
+            alt={t.cardAlts[slot.id] ?? ""}
             width={1200}
             height={800}
             priority={index < 2}
@@ -388,8 +426,8 @@ export function HeroIllustration({ onPlayVideo }: HeroIllustrationProps) {
             ) : (
               <Image
                 data-hero-person
-                src={PERSON_PHOTO.src}
-                alt={PERSON_PHOTO.alt}
+                src={PERSON_PHOTO_SRC}
+                alt={t.personAlt}
                 fill
                 priority
                 sizes="(min-width: 1024px) 40vw, 50vw"

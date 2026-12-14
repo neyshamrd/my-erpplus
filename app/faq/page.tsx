@@ -35,7 +35,7 @@ export default function Faq() {
       />
       <Navbar />
       <div className="flex-1">
-        <FaqPage />
+        <FaqPage locale="id" />
       </div>
       <Footer />
       <FloatingWhatsApp />

@@ -1,27 +1,27 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
-import { KontakSection } from "@/components/kontak-section";
+import { HargaKalkulator } from "@/components/harga-kalkulator";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
-import { siteConfig } from "@/lib/content-data";
 
 export const metadata: Metadata = {
   // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-  title: { absolute: "Hubungi Kami & Kunjungi Kantor" },
-  description: siteConfig.kontak.subtitle,
+  title: { absolute: "Lisensi & Harga" },
+  description:
+    "Hitung estimasi biaya lisensi ERP MyERP Plus: pilih edisi paket, siklus berlangganan, serta tambahan pengguna, gudang, dan ekstensi modul.",
 };
 
-export default function KontakPage() {
+export default function HargaPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
-      <Navbar />
+      <Navbar/>
 
       <main className="flex-1">
-        <KontakSection />
+        <HargaKalkulator locale="en" />
       </main>
 
-      <Footer />
+      <Footer locale="en" />
 
       <FloatingWhatsApp />
     </div>

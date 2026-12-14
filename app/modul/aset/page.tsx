@@ -19,7 +19,7 @@ export default function AsetPage() {
     <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
       <Navbar />
       <div className="flex-1">
-        <ModulDetail slug="aset" />
+        <ModulDetail slug="aset" locale="id"/>
       </div>
       <CtaBanner />
       <Footer />

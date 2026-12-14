@@ -18,7 +18,7 @@ export default function KontakPage() {
       <Navbar />
 
       <main className="flex-1">
-        <KontakSection />
+        <KontakSection locale="id" />
       </main>
 
       <Footer />

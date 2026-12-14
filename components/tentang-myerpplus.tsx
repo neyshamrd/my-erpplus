@@ -10,7 +10,8 @@ import {
   Target,
   Users,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 import { CtaBanner } from "./cta-banner";
 
 type HighlightItem = {
@@ -57,23 +58,44 @@ type TentangPerusahaanData = {
   };
 };
 
-const tentangData = (
-  siteConfig as unknown as { tentangPerusahaan: TentangPerusahaanData }
-).tentangPerusahaan;
+type TentangPerusahaanPageProps = {
+  locale?: Locale;
+};
+
+const UI_TEXT: Record<
+  Locale,
+  {
+    missionPrefix: string;
+    memberAvatarAlt: (name: string) => string;
+  }
+> = {
+  id: {
+    missionPrefix: "MISI",
+    memberAvatarAlt: (name) => `Foto profil ${name}`,
+  },
+  en: {
+    missionPrefix: "MISSION",
+    memberAvatarAlt: (name) => `${name} profile photo`,
+  },
+};
 
 // Pemetaan nama modul ke rute halaman /modul/[slug] yang tersedia
 const MODULE_ROUTE_MAP: Record<string, string> = {
   "Finance & Accounting": "/modul/finansial",
   "Finansial & Akuntansi": "/modul/finansial",
   "Production Management": "/modul/manufaktur",
+  "Manufacturing & Production": "/modul/manufaktur",
   "Manufaktur & Produksi": "/modul/manufaktur",
   "Purchase Management": "/modul/pembelian",
+  "Purchasing & Supply Chain": "/modul/pembelian",
   "Pembelian & Rantai Pasok": "/modul/pembelian",
   "Sales & Distribution Management": "/modul/penjualan",
+  "Sales & Distribution": "/modul/penjualan",
   "Penjualan & Distribusi": "/modul/penjualan",
   "Inventory & Warehouse": "/modul/inventaris",
   "Inventaris & Gudang": "/modul/inventaris",
   "Fixed Asset": "/modul/aset",
+  "Fixed Asset Management": "/modul/aset",
   "Manajemen Aset Tetap": "/modul/aset",
 };
 
@@ -85,10 +107,18 @@ function getModuleHref(moduleName: string): string | null {
   if (normalized.includes("finance") || normalized.includes("finansial")) {
     return "/modul/finansial";
   }
-  if (normalized.includes("production") || normalized.includes("manufaktur")) {
+  if (
+    normalized.includes("production") ||
+    normalized.includes("manufacturing") ||
+    normalized.includes("manufaktur")
+  ) {
     return "/modul/manufaktur";
   }
-  if (normalized.includes("purchase") || normalized.includes("pembelian")) {
+  if (
+    normalized.includes("purchase") ||
+    normalized.includes("purchasing") ||
+    normalized.includes("pembelian")
+  ) {
     return "/modul/pembelian";
   }
   if (normalized.includes("sales") || normalized.includes("penjualan")) {
@@ -101,6 +131,20 @@ function getModuleHref(moduleName: string): string | null {
     return "/modul/aset";
   }
   return null;
+}
+
+function toLocalizedHref(href: string, locale: Locale): string {
+  if (!href) return localizePath("/", locale);
+  if (
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("#")
+  ) {
+    return href;
+  }
+  return localizePath(href, locale);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -168,7 +212,16 @@ function SectionHeading({
 /*  Halaman Tentang Perusahaan                                                */
 /* -------------------------------------------------------------------------- */
 
-export function TentangPerusahaanPage() {
+export function TentangPerusahaanPage({
+  locale = "id",
+}: TentangPerusahaanPageProps) {
+  const activeConfig = getSiteConfig(locale) as unknown as {
+    tentangPerusahaan: TentangPerusahaanData;
+    trial: { formUrl: string };
+  };
+  const tentangData = activeConfig.tentangPerusahaan;
+  const uiText = UI_TEXT[locale];
+
   const sections = tentangData.sections ?? [];
   const [activeId, setActiveId] = useState<string>(sections[0]?.id ?? "");
   const [selectedSubKey, setSelectedSubKey] = useState<string | null>(null);
@@ -437,7 +490,7 @@ export function TentangPerusahaanPage() {
                           <div className="flex items-center gap-2">
                             <CardMarker active={isHighlighted} />
                             <span className="font-mono text-[10px] font-bold text-blue-600">
-                              MISI 0{idx + 1}
+                              {uiText.missionPrefix} 0{idx + 1}
                             </span>
                           </div>
                           <h3
@@ -486,7 +539,7 @@ export function TentangPerusahaanPage() {
                         return (
                           <Link
                             key={modName}
-                            href={modHref}
+                            href={localizePath(modHref, locale)}
                             onClick={() => {
                               setActiveId(s2.id);
                               setSelectedSubKey(modKey);
@@ -572,7 +625,7 @@ export function TentangPerusahaanPage() {
                           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-blue-100 bg-blue-50">
                             <Image
                               src={member.avatar}
-                              alt={`Foto profil ${member.name}`}
+                              alt={uiText.memberAvatarAlt(member.name)}
                               fill
                               sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw"
                               className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -614,9 +667,9 @@ export function TentangPerusahaanPage() {
           title={tentangData.cta.title}
           description={tentangData.cta.description}
           primaryLabel={tentangData.cta.primaryButton}
-          primaryHref={siteConfig.trial.formUrl}
+          primaryHref={toLocalizedHref(activeConfig.trial.formUrl, locale)}
           secondaryLabel={tentangData.cta.secondaryLabel}
-          secondaryHref={tentangData.cta.secondaryHref}
+          secondaryHref={toLocalizedHref(tentangData.cta.secondaryHref, locale)}
           showExtraActions={false}
         />
       </div>

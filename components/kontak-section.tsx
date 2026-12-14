@@ -16,11 +16,67 @@ import {
   PhoneCall,
   SendHorizontal,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 
-type TrustClient = (typeof siteConfig.trust.clients)[number];
+type TrustClient = {
+  id?: string;
+  slug: string;
+  name: string;
+  industry: string;
+  logoSrc?: string;
+  caseStudySlugs?: string[];
+};
+
+type KontakSectionProps = {
+  locale?: Locale;
+};
+
+const UI_TEXT: Record<
+  Locale,
+  {
+    logoAlt: (companyName: string) => string;
+    mapTitle: (companyName: string) => string;
+    waMessage: (params: {
+      companyName: string;
+      name: string;
+      company?: string;
+    }) => string;
+  }
+> = {
+  id: {
+    logoAlt: (companyName) => `Logo ${companyName}`,
+    mapTitle: (companyName) => `Peta Lokasi Kantor ${companyName}`,
+    waMessage: ({ companyName, name, company }) =>
+      `Halo ${companyName}, saya ${name}${
+        company ? ` dari ${company}` : ""
+      } ingin berkonsultasi mengenai solusi sistem MyERP Plus.`,
+  },
+  en: {
+    logoAlt: (companyName) => `${companyName} logo`,
+    mapTitle: (companyName) => `${companyName} Office Location Map`,
+    waMessage: ({ companyName, name, company }) =>
+      `Hello ${companyName}, I am ${name}${
+        company ? ` from ${company}` : ""
+      } and would like to consult about the MyERP Plus system solution.`,
+  },
+};
 
 const INITIAL_VISIBLE = 12;
+
+function toLocalizedHref(href: string, locale: Locale): string {
+  if (!href) return localizePath("/", locale);
+  if (
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("#")
+  ) {
+    return href;
+  }
+  return localizePath(href, locale);
+}
 
 /* -------------------------------------------------------------------------- */
 /*  Kartu logo pelanggan (fallback teks jika file logo tidak ditemukan)       */
@@ -28,16 +84,20 @@ const INITIAL_VISIBLE = 12;
 function ClientLogoCard({
   client,
   basePath,
+  locale,
 }: {
   client: TrustClient;
   basePath: string;
+  locale: Locale;
 }) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(client.logoSrc) && !failed;
+  const ui = UI_TEXT[locale];
+  const href = toLocalizedHref(`${basePath}/${client.slug}`, locale);
 
   return (
     <Link
-      href={`${basePath}/${client.slug}`}
+      href={href}
       title={`${client.name} • ${client.industry}`}
       className="group relative flex h-20 items-center justify-center rounded-xl border border-slate-200/70 bg-white px-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:h-24"
     >
@@ -45,7 +105,7 @@ function ClientLogoCard({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={client.logoSrc}
-          alt={`Logo ${client.name}`}
+          alt={ui.logoAlt(client.name)}
           loading="lazy"
           onError={() => setFailed(true)}
           className="max-h-10 w-auto max-w-full object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:max-h-12"
@@ -59,11 +119,13 @@ function ClientLogoCard({
   );
 }
 
-export function KontakSection() {
-  const data = siteConfig.kontak;
+export function KontakSection({ locale = "id" }: KontakSectionProps) {
+  const activeConfig = getSiteConfig(locale);
+  const data = activeConfig.kontak;
   const clientsText = data.clients;
-  const clients = siteConfig.trust.clients;
-  const detailBasePath = siteConfig.pelangganList.detailBasePath;
+  const clients = (activeConfig.trust.clients ?? []) as TrustClient[];
+  const detailBasePath = activeConfig.pelangganList.detailBasePath;
+  const ui = UI_TEXT[locale];
 
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
@@ -73,7 +135,7 @@ export function KontakSection() {
   /* ----------------------------- Data pelanggan ---------------------------- */
   const totalClients = clients.length;
   const totalSectors = useMemo(
-    () => new Set(clients.flatMap((c) => c.caseStudySlugs)).size,
+    () => new Set(clients.flatMap((c) => c.caseStudySlugs ?? [])).size,
     [clients]
   );
   const visibleClients = showAllClients
@@ -87,13 +149,16 @@ export function KontakSection() {
   /* ------------------------------ Submit form ------------------------------ */
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    const trimmedName = name.trim();
+    if (!trimmedName) return;
 
     setSubmitted(true);
 
-    const waText = `Halo PT You profit Indonesia, saya ${name.trim()}${
-      company.trim() ? ` dari ${company.trim()}` : ""
-    } ingin berkonsultasi mengenai solusi sistem MyERP Plus.`;
+    const waText = ui.waMessage({
+      companyName: data.company.name,
+      name: trimmedName,
+      company: company.trim() || undefined,
+    });
 
     const waUrl = `https://wa.me/${data.company.whatsappRaw}?text=${encodeURIComponent(
       waText
@@ -357,7 +422,7 @@ export function KontakSection() {
               {/* Tampilan Peta Interaktif OpenStreetMap */}
               <div className="relative h-[260px] w-full overflow-hidden rounded-2xl border border-slate-200/70 bg-slate-100 sm:h-[300px]">
                 <iframe
-                  title="Peta Lokasi Kantor PT You profit Indonesia"
+                  title={ui.mapTitle(data.company.name)}
                   src="https://www.openstreetmap.org/export/embed.html?bbox=112.5950%2C-7.9460%2C112.6320%2C-7.9250&layer=mapnik&marker=-7.9355%2C112.6180"
                   className="h-full w-full border-0"
                   loading="lazy"
@@ -401,6 +466,7 @@ export function KontakSection() {
                   key={client.slug}
                   client={client}
                   basePath={detailBasePath}
+                  locale={locale}
                 />
               ))}
             </div>
@@ -427,7 +493,7 @@ export function KontakSection() {
               )}
 
               <Link
-                href={detailBasePath}
+                href={toLocalizedHref(detailBasePath, locale)}
                 className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700"
               >
                 <span>{clientsText.pageLinkText}</span>

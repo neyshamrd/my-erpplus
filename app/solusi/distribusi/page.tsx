@@ -21,7 +21,7 @@ export default function SolusiDistribusiPage() {
       <Navbar />
 
       <div className="flex-1">
-        <SolusiDetail slug="distribusi" />
+        <SolusiDetail slug="distribusi" locale="id"/>
       </div>
       <CtaBanner />
       <Footer />

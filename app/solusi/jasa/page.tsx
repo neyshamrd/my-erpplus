@@ -21,7 +21,7 @@ export default function SolusiJasaPage() {
       <Navbar />
 
       <div className="flex-1">
-        <SolusiDetail slug="jasa" />
+        <SolusiDetail slug="jasa" locale="id" />
       </div>
       <CtaBanner />
       <Footer />

@@ -4,6 +4,7 @@ import "./globals.css";
 import { DemoModalProvider } from "@/components/demo-modal";
 import { VideoModalProvider } from "@/components/video-modal";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { HtmlLangSync } from "@/components/html-lang-sync";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakarta.variable} font-sans h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <HtmlLangSync />
         <ScrollReveal />
         <DemoModalProvider>
           <VideoModalProvider>{children}</VideoModalProvider>

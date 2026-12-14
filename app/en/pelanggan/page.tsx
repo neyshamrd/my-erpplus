@@ -1,0 +1,24 @@
+import type { Metadata } from "next";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
+import { PelangganList } from "@/components/pelanggan-list";
+import { siteConfig } from "@/lib/content-data";
+import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+
+export const metadata: Metadata = {
+  title: siteConfig.pelangganList.metaTitle,
+  description: siteConfig.pelangganList.metaDescription,
+};
+
+export default function PelangganPage() {
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
+      <Navbar />
+      <div className="flex-1">
+        <PelangganList locale="en" />
+      </div>
+      <FloatingWhatsApp />
+      <Footer />
+    </div>
+  );
+}

@@ -12,7 +12,9 @@ import {
   CheckCircle2,
   Factory,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { clientProfilesEn } from "@/lib/content/client-profiles-en";
+import { localizePath, type Locale } from "@/lib/i18n";
 
 type StudiKasusData = {
   sectorName: string;
@@ -30,30 +32,45 @@ type TrustClientItem = {
   id: string;
   slug: string;
   name: string;
+  companyName?: string;
   industry: string;
   logoSrc?: string;
   caseStudySlugs?: string[];
 };
 
-// Data detail semua studi kasus, dicari berdasarkan slug
-const detailItems: Record<string, StudiKasusData | undefined> =
-  siteConfig.studiKasusDetail.items;
+type StudiKasusConfig = {
+  sectorBarLabel: string;
+  challengesTitle: string;
+  solutionsTitle: string;
+  modulesLabel: string;
+  ctaButton: string;
+  items: Record<string, StudiKasusData | undefined>;
+};
 
-// Daftar klien dari siteConfig
-const trustClients = (siteConfig.trust.clients ?? []) as TrustClientItem[];
+type StudiKasusDetailProps = {
+  slug: string;
+  locale?: Locale;
+};
 
-// Daftar 11 sektor untuk topbar, diambil dari dropdown navbar
-const studiNav = siteConfig.nav.mainNav.find(
-  (item) => item.title === "Studi Kasus"
-);
-const sectors: { title: string; href: string }[] = studiNav?.items ?? [];
-const subNavSectors = Object.entries(detailItems)
-  .filter(([, item]) => Boolean(item))
-  .map(([id, item]) => ({
-    id,
-    title: item!.sectorName,
-    href: `/studi-kasus/${id}`,
-  }));
+/* -------------------------------------------------------------------------- */
+/*  Teks UI yang tidak berasal dari siteConfig (per bahasa)                   */
+/* -------------------------------------------------------------------------- */
+
+type UiText = {
+  usersTitle: (sectorName: string) => string;
+  usersCount: (count: number) => string;
+};
+
+const UI_TEXT: Record<Locale, UiText> = {
+  id: {
+    usersTitle: (sectorName) => `Pengguna ${sectorName}`,
+    usersCount: () => "Pengguna",
+  },
+  en: {
+    usersTitle: (sectorName) => `${sectorName} Users`,
+    usersCount: (count) => (count === 1 ? "User" : "Users"),
+  },
+};
 
 // Font monospace untuk angka (sama dengan testimoni.tsx)
 const monoFont =
@@ -75,8 +92,41 @@ const SECONDS_PER_CARD = 5;
 // meluncur dari posisi lama ke posisi baru saat berpindah halaman
 let lastActiveSlug: string | null = null;
 
+/**
+ * Menyesuaikan data klien dengan `locale` aktif (mengambil `industry` & `name`
+ * dari `clientProfilesEn.items` bila `locale === "en"`).
+ */
+function resolveLocalizedClients(
+  clients: TrustClientItem[],
+  locale: Locale
+): TrustClientItem[] {
+  if (locale !== "en") return clients;
+
+  const enItems =
+    (clientProfilesEn.items as unknown as Record<
+      string,
+      Partial<TrustClientItem> | undefined
+    >) ?? {};
+
+  return clients.map((client) => {
+    const enMatch = enItems[client.slug];
+    if (!enMatch) return client;
+
+    return {
+      ...client,
+      name: enMatch.companyName ?? enMatch.name ?? client.name,
+      industry: enMatch.industry ?? client.industry,
+      logoSrc: enMatch.logoSrc ?? client.logoSrc,
+      caseStudySlugs: enMatch.caseStudySlugs ?? client.caseStudySlugs,
+    };
+  });
+}
+
 // Hanya mengambil klien yang eksplisit terdaftar pada caseStudySlugs studi kasus ini
-function getMatchingClients(slug: string): TrustClientItem[] {
+function getMatchingClients(
+  slug: string,
+  trustClients: TrustClientItem[]
+): TrustClientItem[] {
   return trustClients.filter((client) =>
     client.caseStudySlugs?.includes(slug)
   );
@@ -281,13 +331,15 @@ function Reveal({
 function SectorClientCard({
   client,
   focusable,
+  locale,
 }: {
   client: TrustClientItem;
   focusable: boolean;
+  locale: Locale;
 }) {
   return (
     <Link
-      href={`/pelanggan/${client.slug}`}
+      href={localizePath(`/pelanggan/${client.slug}`, locale)}
       tabIndex={focusable ? undefined : -1}
       className="group relative flex h-[116px] w-[208px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
     >
@@ -327,12 +379,15 @@ function SectorClientCard({
 function SectorClientMarquee({
   sectorName,
   clients,
+  locale,
 }: {
   sectorName: string;
   clients: TrustClientItem[];
+  locale: Locale;
 }) {
   if (clients.length === 0) return null;
 
+  const t = UI_TEXT[locale];
   const clientCount = clients.length;
   const useMarquee = clientCount >= MARQUEE_MIN_CLIENTS;
   const setItems = buildSet(clients);
@@ -361,7 +416,7 @@ function SectorClientMarquee({
         <div className="flex items-center gap-2">
           <Building2 className="h-4 w-4 text-blue-600" />
           <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
-            Pengguna {sectorName}
+            {t.usersTitle(sectorName)}
           </h2>
         </div>
 
@@ -372,7 +427,7 @@ function SectorClientMarquee({
           <span className="mr-1 font-bold" style={{ fontFamily: monoFont }}>
             {clientCount}
           </span>
-          {clientCount === 1 ? "Pengguna" : "Pengguna"}
+          {t.usersCount(clientCount)}
         </span>
       </div>
 
@@ -398,6 +453,7 @@ function SectorClientMarquee({
                     key={`${setIndex}-${itemIndex}-${client.id}`}
                     client={client}
                     focusable={setIndex === 0}
+                    locale={locale}
                   />
                 ))}
               </div>
@@ -407,7 +463,12 @@ function SectorClientMarquee({
       ) : (
         <div className="mt-4 flex flex-wrap justify-center gap-4">
           {clients.map((client) => (
-            <SectorClientCard key={client.id} client={client} focusable />
+            <SectorClientCard
+              key={client.id}
+              client={client}
+              focusable
+              locale={locale}
+            />
           ))}
         </div>
       )}
@@ -419,13 +480,34 @@ function SectorClientMarquee({
 /*  Halaman detail studi kasus                                                */
 /* -------------------------------------------------------------------------- */
 
-export function StudiKasusDetail({ slug }: { slug: string }) {
-  const labels = siteConfig.studiKasusDetail;
+export function StudiKasusDetail({ slug, locale = "id" }: StudiKasusDetailProps) {
+  const config = getSiteConfig(locale) as unknown as {
+    studiKasusDetail: StudiKasusConfig;
+    trust: { clients?: TrustClientItem[] };
+    trial: { formUrl: string };
+  };
+  const labels = config.studiKasusDetail;
+  // Data detail semua studi kasus, dicari berdasarkan slug
+  const detailItems = labels.items;
+  // Daftar klien dari siteConfig yang disesuaikan dengan locale aktif
+  const trustClients = resolveLocalizedClients(
+    config.trust.clients ?? [],
+    locale
+  );
   const detail = detailItems[slug];
+
+  // Daftar sektor untuk topbar, diambil dari data detail studi kasus
+  const subNavSectors: SubNavSector[] = Object.entries(detailItems)
+    .filter(([, item]) => Boolean(item))
+    .map(([id, item]) => ({
+      id,
+      title: item!.sectorName,
+      href: localizePath(`/studi-kasus/${id}`, locale),
+    }));
 
   if (!detail) return null;
 
-  const matchingClients = getMatchingClients(slug);
+  const matchingClients = getMatchingClients(slug, trustClients);
   const hasClients = matchingClients.length > 0;
 
   // 4 kartu: 4 kolom di desktop; 3 kartu: 3 kolom
@@ -556,6 +638,7 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
             <SectorClientMarquee
               sectorName={detail.sectorName}
               clients={matchingClients}
+              locale={locale}
             />
           </Reveal>
         )}
@@ -580,12 +663,12 @@ export function StudiKasusDetail({ slug }: { slug: string }) {
             </div>
 
             <a
-              href={siteConfig.trial.formUrl}
+              href={config.trial.formUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_10px_20px_-8px_rgba(37,99,235,0.6)] active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
             >
-              {siteConfig.studiKasusDetail.ctaButton}
+              {labels.ctaButton}
             </a>
           </section>
         </Reveal>

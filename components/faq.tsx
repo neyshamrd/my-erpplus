@@ -13,7 +13,8 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import * as contentData from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 import { CtaBanner } from "./cta-banner";
 
 type FaqCategory = {
@@ -36,10 +37,35 @@ type HelpCard = {
   href: string;
 };
 
-const data = siteConfig.faq;
-const categories = data.categories as FaqCategory[];
-const items = data.items as FaqItem[];
-const helpCards = data.helpCards as HelpCard[];
+type SiteConfigShape = typeof contentData.siteConfig;
+
+function resolveSiteConfig(locale: Locale): SiteConfigShape {
+  const maybeGetSiteConfig = (
+    contentData as unknown as {
+      getSiteConfig?: (loc: Locale) => SiteConfigShape | undefined;
+    }
+  ).getSiteConfig;
+
+  if (typeof maybeGetSiteConfig === "function") {
+    return maybeGetSiteConfig(locale) ?? contentData.siteConfig;
+  }
+
+  return contentData.siteConfig;
+}
+
+function toLocalizedHref(href: string, locale: Locale): string {
+  if (!href) return localizePath("/", locale);
+  if (
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("#")
+  ) {
+    return href;
+  }
+  return localizePath(href, locale);
+}
 
 const ALL_CATEGORIES = "__all__";
 
@@ -49,7 +75,7 @@ const helpIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   contact: MessageCircle,
 };
 
-function countByCategory(categoryId: string): number {
+function countByCategory(items: FaqItem[], categoryId: string): number {
   return items.filter((item) => item.category === categoryId).length;
 }
 
@@ -106,7 +132,9 @@ function FaqRow({
 
           <span
             className={`min-w-0 flex-1 text-sm font-bold leading-snug transition-colors duration-300 ${
-              isOpen ? "text-blue-700" : "text-slate-900 group-hover:text-blue-700"
+              isOpen
+                ? "text-blue-700"
+                : "text-slate-900 group-hover:text-blue-700"
             }`}
           >
             {item.question}
@@ -147,7 +175,13 @@ function FaqRow({
 /*  Halaman FAQ & Pusat Bantuan                                               */
 /* -------------------------------------------------------------------------- */
 
-export function FaqPage() {
+export function FaqPage({ locale = "id" }: { locale?: Locale }) {
+  const activeConfig = resolveSiteConfig(locale);
+  const data = activeConfig.faq;
+  const categories = data.categories as FaqCategory[];
+  const items = data.items as FaqItem[];
+  const helpCards = data.helpCards as HelpCard[];
+
   const [query, setQuery] = useState<string>("");
   const [activeCategory, setActiveCategory] = useState<string>(ALL_CATEGORIES);
   const [openIds, setOpenIds] = useState<string[]>([]);
@@ -173,7 +207,9 @@ export function FaqPage() {
 
   const toggle = (id: string) => {
     setOpenIds((current) =>
-      current.includes(id) ? current.filter((value) => value !== id) : [...current, id]
+      current.includes(id)
+        ? current.filter((value) => value !== id)
+        : [...current, id]
     );
   };
 
@@ -256,7 +292,9 @@ export function FaqPage() {
                 {data.allCategoriesLabel}
                 <span
                   className={`ml-1.5 ${
-                    activeCategory === ALL_CATEGORIES ? "text-blue-100" : "text-slate-400"
+                    activeCategory === ALL_CATEGORIES
+                      ? "text-blue-100"
+                      : "text-slate-400"
                   }`}
                 >
                   {items.length}
@@ -279,8 +317,12 @@ export function FaqPage() {
                     }`}
                   >
                     {category.label}
-                    <span className={`ml-1.5 ${isActive ? "text-blue-100" : "text-slate-400"}`}>
-                      {countByCategory(category.id)}
+                    <span
+                      className={`ml-1.5 ${
+                        isActive ? "text-blue-100" : "text-slate-400"
+                      }`}
+                    >
+                      {countByCategory(items, category.id)}
                     </span>
                   </button>
                 );
@@ -289,7 +331,10 @@ export function FaqPage() {
 
             {/* Jumlah hasil + buka/tutup semua */}
             <div className="mt-3 flex items-center justify-between gap-3">
-              <p className="text-[11px] font-semibold text-slate-500" aria-live="polite">
+              <p
+                className="text-[11px] font-semibold text-slate-500"
+                aria-live="polite"
+              >
                 {countText}
               </p>
               {filtered.length > 1 && (
@@ -344,7 +389,9 @@ export function FaqPage() {
               <h2 className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
                 {data.helpTitle}
               </h2>
-              <p className="mt-1 text-xs text-slate-500">{data.helpDescription}</p>
+              <p className="mt-1 text-xs text-slate-500">
+                {data.helpDescription}
+              </p>
 
               <div className="mt-4 space-y-3">
                 {helpCards.map((card) => {
@@ -352,7 +399,7 @@ export function FaqPage() {
                   return (
                     <Link
                       key={card.id}
-                      href={card.href}
+                      href={toLocalizedHref(card.href, locale)}
                       className="group relative flex cursor-pointer items-start gap-3.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_14px_28px_-14px_rgba(37,99,235,0.3)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                     >
                       <span
@@ -380,7 +427,6 @@ export function FaqPage() {
             </div>
           </aside>
         </div>
-
       </div>
 
       {/* Banner ajakan */}
@@ -389,9 +435,9 @@ export function FaqPage() {
           title={data.ctaTitle}
           description={data.ctaText}
           primaryLabel={data.ctaPrimaryLabel}
-          primaryHref={siteConfig.trial.formUrl}
+          primaryHref={toLocalizedHref(activeConfig.trial.formUrl, locale)}
           secondaryLabel={data.ctaSecondaryLabel}
-          secondaryHref={data.ctaSecondaryHref}
+          secondaryHref={toLocalizedHref(data.ctaSecondaryHref, locale)}
           showExtraActions={false}
         />
       </div>

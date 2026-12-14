@@ -1,3 +1,10 @@
+import {
+  DEFAULT_COMPARISON_META_EN,
+  FALLBACK_COMPARISON_ROWS_EN,
+  INDUSTRY_SOLUTION_ROWS_EN,
+  SIX_MODULE_COMPARISONS_EN,
+} from "./comparison-en";
+
 export type ComparisonRow = {
   icon?: string;
   label: string;
@@ -13,6 +20,8 @@ export type ComparisonConfig = {
   hint: string;
   rows: ComparisonRow[];
 };
+
+export type ComparisonLocale = "id" | "en";
 
 export type IndustrySolutionKey = "manufaktur" | "distribusi" | "jasa";
 
@@ -55,7 +64,7 @@ export const DEFAULT_COMPARISON_META: Omit<ComparisonConfig, "rows"> = {
   hint: "Geser garis tengah untuk membandingkan",
 };
 
-export const SIX_MODULE_COMPARISONS: Record<    // modul yang digunakan 
+export const SIX_MODULE_COMPARISONS: Record<
   ModuleSolutionKey,
   ModuleComparisonSpec
 > = {
@@ -69,6 +78,7 @@ export const SIX_MODULE_COMPARISONS: Record<    // modul yang digunakan
       "/modul/finansial",
       "general ledger",
       "pajak",
+      "tax",
     ],
     baseRow: {
       icon: "finance",
@@ -112,6 +122,7 @@ export const SIX_MODULE_COMPARISONS: Record<    // modul yang digunakan
       "routing",
       "bom",
       "hpp",
+      "cogs",
       "work order",
     ],
     baseRow: {
@@ -139,11 +150,13 @@ export const SIX_MODULE_COMPARISONS: Record<    // modul yang digunakan
       "pengadaan",
       "purchasing",
       "procurement",
+      "supply chain",
       "/modul/pembelian",
       "pr",
       "po",
       "grn",
       "pi",
+      "payables",
     ],
     baseRow: {
       icon: "document",
@@ -175,11 +188,13 @@ export const SIX_MODULE_COMPARISONS: Record<    // modul yang digunakan
       "penjualan",
       "distribusi",
       "sales",
+      "billing",
       "/modul/penjualan",
       "sq",
       "so",
       "do",
       "si",
+      "receivables",
     ],
     baseRow: {
       icon: "team",
@@ -247,7 +262,9 @@ export const SIX_MODULE_COMPARISONS: Record<    // modul yang digunakan
       "/modul/aset",
       "asset register",
       "depresiasi",
+      "depreciation",
       "valuasi",
+      "valuation",
     ],
     baseRow: {
       icon: "report",
@@ -287,7 +304,7 @@ export const FALLBACK_COMPARISON_ROWS: ComparisonRow[] = [
   },
 ];
 
-export const INDUSTRY_SOLUTION_ROWS: Record<IndustrySolutionKey, ComparisonRow> = {      // <5 memakai dari sini
+export const INDUSTRY_SOLUTION_ROWS: Record<IndustrySolutionKey, ComparisonRow> = {
   manufaktur: {
     icon: "report",
     label: "Sinkronisasi Produksi, Stok & Biaya",
@@ -324,8 +341,12 @@ export function resolveIndustrySolution(
     value.includes("jasa") ||
     value.includes("audit") ||
     value.includes("akuntansi") ||
+    value.includes("accounting") ||
     value.includes("konsultan") ||
-    value.includes("kap ")
+    value.includes("consulting") ||
+    value.includes("kap ") ||
+    value.includes("training") ||
+    value.includes("clinic")
   ) {
     return "jasa";
   }
@@ -335,25 +356,42 @@ export function resolveIndustrySolution(
     value.includes("distributor") ||
     value.includes("dagang") ||
     value.includes("perdagangan") ||
+    value.includes("trading") ||
+    value.includes("retail") ||
     value.includes("alat kesehatan") ||
+    value.includes("medical") ||
     value.includes("laboratorium") ||
+    value.includes("laboratory") ||
+    value.includes("spare part") ||
     value.includes("sparepart") ||
     value.includes("ekspedisi") ||
-    value.includes("logistik")
+    value.includes("logistik") ||
+    value.includes("logistics") ||
+    value.includes("freight")
   ) {
     return "distribusi";
   }
 
   if (
     value.includes("manufaktur") ||
+    value.includes("manufacturing") ||
     value.includes("produksi") ||
+    value.includes("production") ||
     value.includes("pabrik") ||
     value.includes("mesin") ||
+    value.includes("machinery") ||
     value.includes("plastik") ||
+    value.includes("plastic") ||
     value.includes("keramik") ||
+    value.includes("ceramic") ||
     value.includes("logam") ||
+    value.includes("metal") ||
+    value.includes("copper") ||
+    value.includes("textile") ||
+    value.includes("tekstil") ||
     value.includes("sepeda") ||
-    value.includes("industri")
+    value.includes("industri") ||
+    value.includes("industrial")
   ) {
     return "manufaktur";
   }
@@ -377,7 +415,7 @@ export function resolveModuleSolution(
 
   for (const [key, spec] of Object.entries(SIX_MODULE_COMPARISONS) as [
     ModuleSolutionKey,
-    ModuleComparisonSpec
+    ModuleComparisonSpec,
   ][]) {
     if (
       normalized === key ||
@@ -393,11 +431,24 @@ export function resolveModuleSolution(
 }
 
 export function getClientComparisonConfig(
-  profile?: ClientComparisonProfileInput
+  profile?: ClientComparisonProfileInput,
+  locale: ComparisonLocale = "id"
 ): ComparisonConfig {
+  const isEn = locale === "en";
+  const meta = isEn ? DEFAULT_COMPARISON_META_EN : DEFAULT_COMPARISON_META;
+  const activeModules = isEn
+    ? SIX_MODULE_COMPARISONS_EN
+    : SIX_MODULE_COMPARISONS;
+  const activeIndustryRows = isEn
+    ? INDUSTRY_SOLUTION_ROWS_EN
+    : INDUSTRY_SOLUTION_ROWS;
+  const activeFallbackRows = isEn
+    ? FALLBACK_COMPARISON_ROWS_EN
+    : FALLBACK_COMPARISON_ROWS;
+
   if (profile?.beforeAfterRows && profile.beforeAfterRows.length > 0) {
     return {
-      ...DEFAULT_COMPARISON_META,
+      ...meta,
       rows: profile.beforeAfterRows,
     };
   }
@@ -414,25 +465,28 @@ export function getClientComparisonConfig(
   }
 
   const rows: ComparisonRow[] = matchedKeys.map((key) => {
-    const spec = SIX_MODULE_COMPARISONS[key];
-    const variant = industryKey ? spec.industryVariants?.[industryKey] : undefined;
+    const baseSpec = SIX_MODULE_COMPARISONS[key];
+    const localizedSpec = activeModules[key];
+    const variant = industryKey
+      ? localizedSpec.industryVariants?.[industryKey]
+      : undefined;
 
     return {
-      icon: spec.baseRow.icon,
-      label: variant?.label ?? spec.baseRow.label,
-      before: variant?.before ?? spec.baseRow.before,
-      after: variant?.after ?? spec.baseRow.after,
+      icon: baseSpec.baseRow.icon,
+      label: variant?.label ?? localizedSpec.baseRow.label,
+      before: variant?.before ?? localizedSpec.baseRow.before,
+      after: variant?.after ?? localizedSpec.baseRow.after,
     };
   });
 
   if (industryKey && rows.length < 5) {
-    const industryRow = INDUSTRY_SOLUTION_ROWS[industryKey];
+    const industryRow = activeIndustryRows[industryKey];
     if (!rows.some((r) => r.label === industryRow.label)) {
       rows.push(industryRow);
     }
   }
 
-  for (const row of FALLBACK_COMPARISON_ROWS) {
+  for (const row of activeFallbackRows) {
     if (rows.length >= 5) break;
     if (!rows.some((r) => r.label === row.label)) {
       rows.push(row);
@@ -440,7 +494,7 @@ export function getClientComparisonConfig(
   }
 
   return {
-    ...DEFAULT_COMPARISON_META,
+    ...meta,
     rows: rows.slice(0, 6),
   };
 }

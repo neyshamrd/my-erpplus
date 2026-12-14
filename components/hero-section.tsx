@@ -2,17 +2,40 @@
 
 import React, { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import type { Locale } from "@/lib/i18n";
 import { HeroIllustration } from "./hero-illustration";
 
-// Pesan sukses setelah form dikirim
-const SUCCESS_MESSAGE =
-  "Terima kasih! Tim konsultan kami akan segera mengirimkan jadwal sesi demonstrasi ke email Anda.";
+type HeroConfig = {
+  badge: string;
+  titleLine1: string;
+  tittleLine2: string;
+  titleHighlight: string;
+  titleLine3: string;
+  description: string;
+  form: {
+    title: string;
+    placeholder: string;
+    buttonText: string;
+    checks: string[];
+  };
+};
 
-export function HeroSection() {
+type HeroSectionProps = {
+  locale?: Locale;
+};
+
+// Pesan sukses setelah form dikirim (per bahasa)
+const SUCCESS_MESSAGE: Record<Locale, string> = {
+  id: "Terima kasih! Tim konsultan kami akan segera mengirimkan jadwal sesi demonstrasi ke email Anda.",
+  en: "Thank you! Our consultant team will soon send the demo session schedule to your email.",
+};
+
+export function HeroSection({ locale = "id" }: HeroSectionProps) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const { hero } = siteConfig;
+  const config = getSiteConfig(locale) as unknown as { hero: HeroConfig };
+  const { hero } = config;
 
   // Setelah dikirim: tampilkan pesan hijau, kosongkan kolom email, tanpa pindah halaman
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -129,7 +152,7 @@ export function HeroSection() {
                   aria-live="polite"
                   className="mt-2 text-xs font-medium leading-relaxed text-emerald-600"
                 >
-                  {SUCCESS_MESSAGE}
+                  {SUCCESS_MESSAGE[locale]}
                 </p>
               )}
 
@@ -149,7 +172,7 @@ export function HeroSection() {
 
           {/* Kolom kanan: digeser ke kanan lewat padding kiri */}
           <div className="lg:col-span-6 lg:pl-8 xl:pl-10 xl:-mr-6 2xl:-mr-12">
-            <HeroIllustration />
+            <HeroIllustration locale={locale} />
           </div>
         </div>
       </div>

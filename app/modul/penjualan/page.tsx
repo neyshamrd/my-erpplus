@@ -19,7 +19,7 @@ export default function PenjualanPage() {
     <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
       <Navbar />
       <div className="flex-1">
-        <ModulDetail slug="penjualan" />
+        <ModulDetail slug="penjualan" locale="id" />
       </div>
       <CtaBanner />
       <Footer />

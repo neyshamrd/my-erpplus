@@ -3,7 +3,26 @@
 import React, { useState } from "react";
 import { FileText, ShieldCheck, SlidersVertical, UserCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import type { Locale } from "@/lib/i18n";
+
+type WorkflowItem = {
+  id: string | number;
+  accent: string;
+  title: string;
+  description: string;
+};
+
+type WorkflowConfig = {
+  badge: string;
+  title: string;
+  subtitle: string;
+  items: WorkflowItem[];
+};
+
+type WorkflowIntegritasProps = {
+  locale?: Locale;
+};
 
 // Ikon tiap pilar
 const iconMap: Record<string, LucideIcon> = {
@@ -21,8 +40,9 @@ const accentMap: Record<string, string> = {
   amber: "bg-amber-600",
 };
 
-export function WorkflowIntegritas() {
-  const data = siteConfig.workflow;
+export function WorkflowIntegritas({ locale = "id" }: WorkflowIntegritasProps) {
+  const config = getSiteConfig(locale) as unknown as { workflow: WorkflowConfig };
+  const data = config.workflow;
   const [activeId, setActiveId] = useState<string | number | null>(null);
 
   return (

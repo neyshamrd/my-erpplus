@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
     <Navbar />
-    <MengapaMyerpPlusPage />
+    <MengapaMyerpPlusPage locale="id" />
     <Footer />
     </>
   );

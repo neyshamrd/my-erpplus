@@ -11,7 +11,47 @@ import {
   Truck,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import type { Locale } from "@/lib/i18n";
+
+type ModulItem = {
+  id: string;
+  accent: string;
+  title: string;
+  description: string;
+  chips: string[];
+  integration: string;
+  href: string;
+};
+
+type ModulConfig = {
+  badge: string;
+  title: string;
+  subtitle: string;
+  ctaText: string;
+  items: ModulItem[];
+};
+
+type ModulSectionProps = {
+  locale?: Locale;
+};
+
+// Label "Modul 01" per bahasa
+const MODULE_WORD: Record<Locale, string> = {
+  id: "Modul",
+  en: "Module",
+};
+
+/**
+ * Menambahkan awalan /en untuk link internal saat bahasa Inggris.
+ * Link eksternal, anchor, dan link yang sudah berawalan /en dibiarkan.
+ */
+function localizeHref(href: string, locale: Locale): string {
+  if (locale !== "en") return href;
+  if (!href.startsWith("/")) return href;
+  if (href === "/en" || href.startsWith("/en/")) return href;
+  return href === "/" ? "/en" : `/en${href}`;
+}
 
 // Ikon tiap modul
 const iconMap: Record<string, LucideIcon> = {
@@ -67,8 +107,9 @@ const accentMap: Record<
   },
 };
 
-export function ModulSection() {
-  const data = siteConfig.modul;
+export function ModulSection({ locale = "id" }: ModulSectionProps) {
+  const config = getSiteConfig(locale) as unknown as { modul: ModulConfig };
+  const data = config.modul;
 
   return (
     <section
@@ -101,7 +142,7 @@ export function ModulSection() {
               // Seluruh kartu adalah link, tanpa efek naik/pop up
               <Link
                 key={item.id}
-                href={item.href}
+                href={localizeHref(item.href, locale)}
                 data-reveal
                 data-reveal-delay={index > 0 ? Math.min(index, 5) : undefined}
                 className={`flex flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] outline-none transition-[border-color,box-shadow] duration-200 sm:p-7 ${accent.highlight}`}
@@ -114,7 +155,7 @@ export function ModulSection() {
                     <Icon className="h-6 w-6" />
                   </span>
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Modul {number}
+                    {MODULE_WORD[locale]} {number}
                   </span>
                 </div>
 

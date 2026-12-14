@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { localizePath, type Locale } from "@/lib/i18n";
 import { FlowchartModal } from "./flowchart-modal";
 
 type CtaBannerProps = {
+  locale?: Locale;
   // Opsional: ikut dipanggil saat tombol "Download Flowchart ERP" diklik.
   // Pop up flowchart sudah ditangani langsung oleh komponen ini.
   onOpenFlowchart?: () => void;
@@ -21,6 +23,7 @@ type CtaBannerProps = {
 };
 
 export function CtaBanner({
+  locale = "id",
   onOpenFlowchart,
   title,
   description,
@@ -31,14 +34,34 @@ export function CtaBanner({
   secondaryHref,
   showExtraActions = true,
 }: CtaBannerProps) {
-  const data = siteConfig.cta;
+  const config = getSiteConfig(locale) as unknown as {
+    cta: {
+      badge: string;
+      title: string;
+      description: string;
+      demoText: string;
+      flowchartText: string;
+    };
+    trial?: { formUrl?: string };
+  };
+
+  const data = config.cta;
   const [flowchartOpen, setFlowchartOpen] = useState(false);
+
+  const fallbackTrialHref =
+    config.trial?.formUrl ?? (locale === "en" ? "/en/demo" : "/demo");
 
   const displayTitle = title ?? data.title;
   const displayDescription = description ?? data.description;
   const displayPrimaryLabel = primaryLabel ?? data.demoText;
-  const resolvedPrimaryHref =
-    primaryHref ?? (onPrimaryClick ? undefined : siteConfig.trial.formUrl);
+  const rawPrimaryHref =
+    primaryHref ?? (onPrimaryClick ? undefined : fallbackTrialHref);
+  const resolvedPrimaryHref = rawPrimaryHref
+    ? localizePath(rawPrimaryHref, locale)
+    : undefined;
+  const resolvedSecondaryHref = secondaryHref
+    ? localizePath(secondaryHref, locale)
+    : undefined;
 
   const handleOpenFlowchart = () => {
     setFlowchartOpen(true);
@@ -68,29 +91,50 @@ export function CtaBanner({
           <div className="flex flex-col gap-8 px-6 py-8 sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-12">
             {/* Kiri: teks */}
             <div className="max-w-xl">
-              <span data-reveal className="mb-3 inline-flex items-center rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[11px] font-bold text-white">
+              <span
+                data-reveal
+                className="mb-3 inline-flex items-center rounded-full border border-white/10 bg-white/10 px-3 py-1 text-[11px] font-bold text-white"
+              >
                 {data.badge}
               </span>
-              <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[34px]">
+              <h2
+                data-reveal
+                data-reveal-delay="1"
+                className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[34px]"
+              >
                 {displayTitle}
               </h2>
-              <p data-reveal data-reveal-delay="2" className="mt-3 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm">
+              <p
+                data-reveal
+                data-reveal-delay="2"
+                className="mt-3 max-w-lg text-xs leading-relaxed text-slate-300 sm:text-sm"
+              >
                 {displayDescription}
               </p>
             </div>
 
             {/* Kanan: tombol utama & opsional sekunder / flowchart */}
-            <div data-reveal data-reveal-delay="3" className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+            <div
+              data-reveal
+              data-reveal-delay="3"
+              className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row"
+            >
               {resolvedPrimaryHref ? (
-                <a
-                  href={resolvedPrimaryHref}
-                  {...(resolvedPrimaryHref.startsWith("http")
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className={primaryClassName}
-                >
-                  {displayPrimaryLabel}
-                </a>
+                resolvedPrimaryHref.startsWith("/") ? (
+                  <Link href={resolvedPrimaryHref} className={primaryClassName}>
+                    {displayPrimaryLabel}
+                  </Link>
+                ) : (
+                  <a
+                    href={resolvedPrimaryHref}
+                    {...(resolvedPrimaryHref.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className={primaryClassName}
+                  >
+                    {displayPrimaryLabel}
+                  </a>
+                )
               ) : (
                 <button
                   type="button"
@@ -101,9 +145,9 @@ export function CtaBanner({
                 </button>
               )}
 
-              {secondaryLabel && secondaryHref ? (
+              {secondaryLabel && resolvedSecondaryHref ? (
                 <Link
-                  href={secondaryHref}
+                  href={resolvedSecondaryHref}
                   className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-colors duration-200 hover:border-white/25 hover:bg-white/10"
                 >
                   {secondaryLabel}
