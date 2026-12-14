@@ -30,30 +30,21 @@ type SolusiDetailData = {
   features: { title: string; description: string }[];
 };
 
-// Data detail semua solusi industri, dicari berdasarkan slug
 const detailItems: Record<string, SolusiDetailData | undefined> =
   siteConfig.solusiDetail.items;
 
-// Ikon kecil di baris konfigurasi pada hero
 const iconMap: Record<string, LucideIcon> = {
   manufaktur: Factory,
   distribusi: Truck,
   jasa: Briefcase,
 };
 
-// Lebar sama dengan navbar agar tepi kiri-kanan sejajar
 const containerClass = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 
-// Menyimpan solusi yang terakhir aktif, supaya indikator menu bisa
-// meluncur dari posisi lama ke posisi baru saat berpindah halaman
 let lastActiveSlug: string | null = null;
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-/* -------------------------------------------------------------------------- */
-/*  Navigasi antar solusi (indikator meluncur + auto-center)                  */
-/* -------------------------------------------------------------------------- */
 
 type SubNavSolusi = { id: string; title: string; href: string };
 
@@ -79,7 +70,6 @@ function SolusiSubNav({
     return { left: el.offsetLeft, width: el.offsetWidth };
   }, []);
 
-  // Geser daftar menu agar tab aktif berada di tengah
   const centerTab = useCallback((id: string, smooth: boolean) => {
     const box = scrollRef.current;
     const el = tabRefs.current[id];
@@ -91,7 +81,6 @@ function SolusiSubNav({
     });
   }, []);
 
-  // Luncurkan indikator secara mulus sebelum browser melukis frame berikutnya
   useIsomorphicLayoutEffect(() => {
     const previousId = lastActiveSlug;
     const to = measure(activeId);
@@ -122,7 +111,6 @@ function SolusiSubNav({
     lastActiveSlug = activeId;
   }, [activeId, measure, centerTab]);
 
-  // Hitung ulang posisi indikator saat ukuran layar berubah
   useEffect(() => {
     const handleResize = () => {
       const box = measure(activeId);
@@ -150,7 +138,6 @@ function SolusiSubNav({
           style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}
         >
           <div className="relative flex w-max items-center gap-1 px-5 py-1">
-            {/* Indikator aktif yang meluncur mulus antar tab */}
             {indicator && (
               <span
                 aria-hidden="true"
@@ -193,10 +180,6 @@ function SolusiSubNav({
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Pembungkus animasi masuk (hanya saat halaman/solusi berganti)             */
-/* -------------------------------------------------------------------------- */
-
 function Reveal({
   delay = 0,
   children,
@@ -212,10 +195,6 @@ function Reveal({
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Halaman detail solusi industri                                            */
-/* -------------------------------------------------------------------------- */
-
 export function SolusiDetail({ slug }: { slug: string }) {
   const labels = siteConfig.solusiDetail;
   const groups = siteConfig.industry.items;
@@ -228,7 +207,6 @@ export function SolusiDetail({ slug }: { slug: string }) {
   return (
     <main className="relative isolate w-full overflow-x-clip bg-[#f8fbff] pt-16 sm:pt-20">
       <style>{`
-        /* Animasi masuk lembut saat berpindah solusi */
         @keyframes myerp-modul-reveal {
           from { opacity: 0; transform: translate3d(0, 10px, 0); }
           to { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -241,19 +219,16 @@ export function SolusiDetail({ slug }: { slug: string }) {
         }
       `}</style>
 
-      {/* Navigasi antar kelompok industri */}
       <SolusiSubNav
         items={groups}
         activeId={slug}
         label={labels.subNavLabel}
       />
 
-      {/* key={slug} memastikan animasi masuk berjalan ulang di tiap solusi */}
       <div
         key={slug}
         className={`${containerClass} space-y-10 pb-16 pt-5 sm:space-y-12 sm:pt-6`}
       >
-        {/* Hero */}
         <Reveal>
           <section className="group/hero grid overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(15,23,42,0.25)] motion-reduce:transition-none lg:grid-cols-[58fr_42fr]">
             <div className="flex flex-col justify-center p-6 sm:p-8">
@@ -279,7 +254,6 @@ export function SolusiDetail({ slug }: { slug: string }) {
               </div>
             </div>
 
-            {/* Foto dengan keterangan di bawah */}
             <div className="relative min-h-[220px] overflow-hidden bg-slate-100">
               <Image
                 src={detail.image}
@@ -296,21 +270,27 @@ export function SolusiDetail({ slug }: { slug: string }) {
           </section>
         </Reveal>
 
-        {/* Tantangan operasional dan alur proses bisnis */}
         <Reveal delay={60}>
           <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-rose-200 hover:shadow-[0_18px_40px_-24px_rgba(244,63,94,0.3)] motion-reduce:transition-none sm:p-7">
               <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
                 {labels.challengesTitle}
               </h2>
-              <ul className="mt-5 space-y-4">
+              <ul className="mt-5 space-y-3">
                 {detail.challenges.map((challenge, index) => (
-                  <li key={index} className="flex gap-3">
-                    <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-rose-500">
-                      {String(index + 1).padStart(2, "0")}.
+                  <li
+                    key={index}
+                    className="group relative flex cursor-default gap-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-rose-300 hover:bg-white hover:shadow-[0_12px_24px_-12px_rgba(244,63,94,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-rose-500 transition-transform duration-500 ease-out group-hover:scale-y-100 motion-reduce:transition-none"
+                    />
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-rose-200 bg-white font-mono text-[10px] font-bold text-rose-500 transition-all duration-300 group-hover:scale-110 group-hover:border-rose-500 group-hover:bg-rose-500 group-hover:text-white">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                    <p className="text-xs leading-relaxed text-slate-600">
+                    <p className="text-xs leading-relaxed text-slate-600 transition-colors duration-300 group-hover:text-slate-900">
                       {challenge}
                     </p>
                   </li>
@@ -318,7 +298,7 @@ export function SolusiDetail({ slug }: { slug: string }) {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-blue-200 hover:shadow-[0_18px_40px_-24px_rgba(37,99,235,0.3)] motion-reduce:transition-none sm:p-7">
               <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
                 {labels.workflowTitle}
@@ -327,14 +307,18 @@ export function SolusiDetail({ slug }: { slug: string }) {
                 {detail.workflow.map((step, index) => (
                   <div
                     key={step}
-                    className="group flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:shadow-[0_12px_24px_-12px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                    className="group relative flex cursor-default items-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:shadow-[0_12px_24px_-12px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white font-mono text-[11px] font-bold text-slate-600 transition-all duration-300 group-hover:scale-110 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
-                      {index + 1}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-blue-600 transition-transform duration-500 ease-out group-hover:scale-y-100 motion-reduce:transition-none"
+                    />
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-blue-200 bg-white font-mono text-[10px] font-bold text-blue-600 transition-all duration-300 group-hover:scale-110 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-xs font-semibold leading-snug text-slate-800 transition-colors duration-300 group-hover:text-blue-700">
+                    <p className="text-xs font-semibold leading-snug text-slate-800 transition-colors duration-300 group-hover:text-blue-700">
                       {step}
-                    </span>
+                    </p>
                   </div>
                 ))}
               </div>
@@ -342,7 +326,6 @@ export function SolusiDetail({ slug }: { slug: string }) {
           </section>
         </Reveal>
 
-        {/* Kapabilitas utama */}
         <Reveal delay={120}>
           <section>
             <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
