@@ -189,7 +189,7 @@ export const siteConfig = {
     },
   },
   trust: {
-    title: "Dipercaya oleh 44+ Perusahaan Di Indonesia",
+    title: "Dipercaya oleh 35+ Perusahaan Di Indonesia",
     clients: trustClients,
   },
   clientProfiles,
@@ -604,7 +604,7 @@ export const siteConfig = {
     address: "Ruko Modern Kav A16-A17, Lowokwaru, Kota Malang 65143",
     // Tulis "{count}" jika ingin angkanya otomatis mengikuti jumlah profil di clients-profile.ts
     customersLink: {
-      label: "Lihat 44 profil pelanggan",
+      label: "Lihat 35+ profil pelanggan",
       href: "/pelanggan",
     },
     socialTitle: "Ikuti Kami",

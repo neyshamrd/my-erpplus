@@ -252,7 +252,7 @@ export const ARTIKEL_DATA: ArticleItem[] = [
       {
         heading: 'Memulai Transisi Secara Terukur',
         paragraphs: [
-          'Beralih ke sistem ERP yang terintegrasi tidak harus dilakukan secara mendadak untuk seluruh lini sekaligus. Pendekatan yang paling efektif adalah memetakan alur inti perusahaan terlebih dahulu—mulai dari pembelian, pengelolaan stok, penjualan, hingga pencatatan keuangan—lalu memastikan setiap tahapannya saling terhubung.',
+          'Beralih ke sistem ERP yang terintegrasi tidak harus dilakukan secara mendadak untuk seluruh lini sekaligus. Pendekatan yang paling efektif adalah memetakan alur inti perusahaan terlebih dahulu mulai dari pembelian, pengelolaan stok, penjualan, hingga pencatatan keuangan lalu memastikan setiap tahapannya saling terhubung.',
           'Dengan fondasi integritas proses bisnis yang rapi sejak awal, perusahaan dapat berekspansi membuka cabang baru atau menambah lini produk tanpa kehilangan kendali operasional.',
         ],
       },
