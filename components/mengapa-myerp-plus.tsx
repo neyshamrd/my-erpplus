@@ -80,7 +80,7 @@ export function MengapaMyerpPlusPage({
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* 1. Header Pembuka Terpusat */}
         <section className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.06] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#005FB1]">
             <Sparkles className="h-3 w-3" />
             {data.badge}
           </span>
@@ -98,7 +98,7 @@ export function MengapaMyerpPlusPage({
               href={activeConfig.trial.formUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#005FB1] px-4 py-2.5 text-[13px] font-bold text-white shadow-sm transition-colors hover:bg-[#004c91]"
             >
               <span>{data.primaryCtaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -122,11 +122,11 @@ export function MengapaMyerpPlusPage({
                     isImageLeft ? "lg:order-2" : "lg:order-1"
                   }`}
                 >
-                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#005FB1]/15 bg-[#005FB1]/[0.06] text-[#005FB1]">
                     <Layers className="h-4 w-4" />
                   </div>
 
-                  <p className="pt-1 text-[11px] font-bold uppercase tracking-widest text-blue-600">
+                  <p className="pt-1 text-[11px] font-bold uppercase tracking-widest text-[#005FB1]">
                     {item.tag}
                   </p>
 
@@ -175,7 +175,7 @@ export function MengapaMyerpPlusPage({
               href={activeConfig.trial.formUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-blue-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#005FB1] px-4 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-[#004c91]"
             >
               <span>{data.cta.primaryButton}</span>
               <ArrowRight className="h-3.5 w-3.5" />

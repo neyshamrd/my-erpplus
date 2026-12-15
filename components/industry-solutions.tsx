@@ -55,19 +55,19 @@ const iconMap: Record<string, LucideIcon> = {
 // Palet minimalis bernuansa biru & slate yang konsisten
 const accentMap: Record<string, { icon: string; tag: string; button: string }> = {
   indigo: {
-    icon: "bg-blue-600",
-    tag: "text-blue-200",
-    button: "bg-blue-600 hover:bg-blue-700",
+    icon: "bg-[#005FB1]",
+    tag: "text-[#b5d9fa]",
+    button: "bg-[#005FB1] hover:bg-[#004c91]",
   },
   cyan: {
     icon: "bg-sky-600",
     tag: "text-sky-200",
-    button: "bg-blue-600 hover:bg-blue-700",
+    button: "bg-[#005FB1] hover:bg-[#004c91]",
   },
   emerald: {
-    icon: "bg-blue-700",
-    tag: "text-blue-200",
-    button: "bg-blue-600 hover:bg-blue-700",
+    icon: "bg-[#004c91]",
+    tag: "text-[#b5d9fa]",
+    button: "bg-[#005FB1] hover:bg-[#004c91]",
   },
 };
 
@@ -87,7 +87,7 @@ export function IndustrySolutions({ locale = "id" }: IndustrySolutionsProps) {
           <div>
             <span
               data-reveal
-              className="mb-3 inline-flex items-center rounded-full border border-blue-200/80 bg-blue-50/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-700 sm:text-[11px]"
+              className="mb-3 inline-flex items-center rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.07] px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#005FB1] sm:text-[11px]"
             >
               {data.badge}
             </span>
@@ -143,8 +143,8 @@ export function IndustrySolutions({ locale = "id" }: IndustrySolutionsProps) {
                 onKeyDown={handleKeyDown}
                 className={`group relative overflow-hidden rounded-2xl border bg-[#0B132B] transition-[flex-grow,height,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isActive
-                    ? "h-[560px] border-blue-200/40 shadow-lg shadow-slate-900/10 sm:h-[500px] lg:h-[430px] lg:flex-[10_1_0%]"
-                    : "h-[76px] cursor-pointer border-slate-200/70 shadow-none hover:border-blue-300/70 lg:h-[430px] lg:min-w-[88px] lg:flex-[1_1_0%]"
+                    ? "h-[560px] border-[#005FB1]/20 shadow-lg shadow-slate-900/10 sm:h-[500px] lg:h-[430px] lg:flex-[10_1_0%]"
+                    : "h-[76px] cursor-pointer border-slate-200/70 shadow-none hover:border-[#005FB1]/40/70 lg:h-[430px] lg:min-w-[88px] lg:flex-[1_1_0%]"
                 }`}
               >
                 {/* Gambar: zoom out saat aktif, zoom in saat tidak aktif */}
@@ -186,7 +186,7 @@ export function IndustrySolutions({ locale = "id" }: IndustrySolutionsProps) {
                       : "opacity-100 delay-300"
                   }`}
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors group-hover:border-blue-300/40 group-hover:bg-blue-600/25">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-colors group-hover:border-[#005FB1]/40/40 group-hover:bg-[#005FB1]/25">
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="flex lg:flex-1 lg:items-center">

@@ -41,7 +41,7 @@ export function LanguageSwitcher({ onSwitch }: LanguageSwitcherProps) {
         aria-pressed={currentLocale === "id"}
         className={`cursor-pointer rounded-md px-2 py-1 transition-colors ${
           currentLocale === "id"
-            ? "bg-white text-blue-600 shadow-xs"
+            ? "bg-white text-[#005FB1] shadow-xs"
             : "text-slate-600 hover:text-slate-900"
         }`}
       >
@@ -53,7 +53,7 @@ export function LanguageSwitcher({ onSwitch }: LanguageSwitcherProps) {
         aria-pressed={currentLocale === "en"}
         className={`cursor-pointer rounded-md px-2 py-1 transition-colors ${
           currentLocale === "en"
-            ? "bg-white text-blue-600 shadow-xs"
+            ? "bg-white text-[#005FB1] shadow-xs"
             : "text-slate-600 hover:text-slate-900"
         }`}
       >

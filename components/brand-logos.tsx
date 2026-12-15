@@ -9,10 +9,10 @@ export function MyErpPlusLogo({ className = "h-8" }: { className?: string }) {
     <div className={`flex items-center gap-2 select-none group ${className}`}>
       {/* MyERP Plus Brand Icon / Mark */}
       <div className="flex items-center tracking-tight font-sans">
-        <span className="text-2xl font-black tracking-tighter text-slate-900 group-hover:text-blue-600 transition-colors">
+        <span className="text-2xl font-black tracking-tighter text-slate-900 group-hover:text-[#005FB1] transition-colors">
           MYERP
         </span>
-        <span className="text-2xl font-black text-blue-600 ml-0.5 flex items-center">
+        <span className="text-2xl font-black text-[#005FB1] ml-0.5 flex items-center">
           +
         </span>
       </div>
@@ -46,7 +46,7 @@ export function SecurityCertBadges({ className = "h-5" }: { className?: string }
 
       {/* Cloud SOC 2 & 256-bit SSL */}
       <div className="flex items-center gap-1 text-slate-300">
-        <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-blue-400" stroke="currentColor">
+        <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-[#4ea3ef]" stroke="currentColor">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2" strokeWidth="1.8" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" strokeWidth="1.8" />
         </svg>
@@ -176,7 +176,7 @@ export function SastroBogaLogo({ className = "h-8" }: { className?: string }) {
 export function NusantaraMedikaLogo({ className = "h-7" }: { className?: string }) {
   return (
     <div className={`flex items-center gap-1.5 text-slate-800 font-sans ${className}`}>
-      <span className="text-xl font-black text-blue-700 tracking-tight">NM</span>
+      <span className="text-xl font-black text-[#005FB1] tracking-tight">NM</span>
       <div className="flex flex-col leading-none">
         <span className="text-xs font-bold text-slate-900 tracking-tight">NUSANTARA</span>
         <span className="text-[9px] font-medium text-slate-500">MEDIKA FARMA</span>

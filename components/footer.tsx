@@ -132,7 +132,7 @@ export function Footer({ onOpenDemo, locale: propLocale }: FooterProps) {
                     <li>
                       <Link
                         href={localizePath(data.customersLink.href, locale)}
-                        className="text-[13px] font-semibold text-blue-400 transition-colors hover:text-blue-300"
+                        className="text-[13px] font-semibold text-[#4ea3ef] transition-colors hover:text-[#7cbcf5]"
                       >
                         {customersLabel}
                       </Link>
@@ -163,7 +163,7 @@ export function Footer({ onOpenDemo, locale: propLocale }: FooterProps) {
                 <button
                   type="button"
                   onClick={handleOpenDemo}
-                  className="cursor-pointer text-left text-[13px] font-semibold text-blue-400 transition-colors hover:text-blue-300"
+                  className="cursor-pointer text-left text-[13px] font-semibold text-[#4ea3ef] transition-colors hover:text-[#7cbcf5]"
                 >
                   {data.demoText}
                 </button>

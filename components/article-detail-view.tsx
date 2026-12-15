@@ -91,7 +91,7 @@ export function ArticleDetailView({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           href={localizedDetailBase}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-[#005FB1]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {ui.backLabel}
@@ -105,7 +105,7 @@ export function ArticleDetailView({
 
       <header className="mt-8">
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="rounded-lg bg-blue-600 px-3.5 py-1.5 font-semibold text-white">
+          <span className="rounded-lg bg-[#005FB1] px-3.5 py-1.5 font-semibold text-white">
             {loc.categoryLabel}
           </span>
           <span className="inline-flex items-center gap-1.5 text-slate-500">
@@ -129,7 +129,7 @@ export function ArticleDetailView({
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-slate-200/80 py-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#005FB1]/10 text-xs font-bold text-[#005FB1]">
               ME
             </span>
             <span className="text-sm font-medium text-slate-700">
@@ -160,9 +160,9 @@ export function ArticleDetailView({
 
       <section
         aria-label={ui.keyTakeawaysAria}
-        className="mt-10 rounded-2xl border border-blue-100 bg-blue-50/60 p-7 sm:p-9"
+        className="mt-10 rounded-2xl border border-[#005FB1]/15 bg-[#005FB1]/[0.06] p-7 sm:p-9"
       >
-        <h2 className="text-sm font-bold tracking-wide text-blue-950 uppercase">
+        <h2 className="text-sm font-bold tracking-wide text-[#002344] uppercase">
           {ui.keyTakeawaysTitle}
         </h2>
         <ul className="mt-4 space-y-3.5">
@@ -172,7 +172,7 @@ export function ArticleDetailView({
               className="flex items-start gap-3 text-sm leading-relaxed text-slate-700 sm:text-[15px]"
             >
               <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[#005FB1]"
                 aria-hidden="true"
               />
               <span>{point}</span>
@@ -220,7 +220,7 @@ export function ArticleDetailView({
             )}
 
             {sec.callout && (
-              <div className="mt-6 rounded-xl border-l-4 border-blue-600 bg-blue-50/40 p-5 sm:p-6">
+              <div className="mt-6 rounded-xl border-l-4 border-[#005FB1] bg-[#005FB1]/[0.04] p-5 sm:p-6">
                 <p className="text-sm font-bold text-slate-900">
                   {sec.callout.title}
                 </p>
@@ -244,7 +244,7 @@ export function ArticleDetailView({
 
           <Link
             href={localizePath("/mengapa-myerpplus", locale)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#005FB1] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#004c91]"
           >
             {ui.pillarCta}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -259,13 +259,13 @@ export function ArticleDetailView({
         {prev && prevLoc ? (
           <Link
             href={`${localizedDetailBase}/${prev.slug}`}
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-blue-300 hover:shadow-xs"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-[#005FB1]/40 hover:shadow-xs"
           >
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 group-hover:text-blue-600">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 group-hover:text-[#005FB1]">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {ui.prevLabel}
             </span>
-            <span className="mt-2.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-blue-600">
+            <span className="mt-2.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-[#005FB1]">
               {prevLoc.title}
             </span>
           </Link>
@@ -276,13 +276,13 @@ export function ArticleDetailView({
         {next && nextLoc ? (
           <Link
             href={`${localizedDetailBase}/${next.slug}`}
-            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-left transition-all hover:border-blue-300 hover:shadow-xs sm:text-right"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-left transition-all hover:border-[#005FB1]/40 hover:shadow-xs sm:text-right"
           >
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 group-hover:text-blue-600 sm:justify-end">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 group-hover:text-[#005FB1] sm:justify-end">
               {ui.nextLabel}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="mt-2.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-blue-600">
+            <span className="mt-2.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-[#005FB1]">
               {nextLoc.title}
             </span>
           </Link>
@@ -293,7 +293,7 @@ export function ArticleDetailView({
 
       <section aria-label={ui.moreAria} className="mt-16">
         <div className="flex items-center gap-2">
-          <BookOpen className="h-4 w-4 text-blue-600" aria-hidden="true" />
+          <BookOpen className="h-4 w-4 text-[#005FB1]" aria-hidden="true" />
           <h2 className="text-lg font-bold text-slate-900">{ui.moreTitle}</h2>
         </div>
 
@@ -304,7 +304,7 @@ export function ArticleDetailView({
               <Link
                 key={item.id}
                 href={`${localizedDetailBase}/${item.slug}`}
-                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-all hover:border-blue-200 hover:shadow-xs"
+                className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-all hover:border-[#005FB1]/25 hover:shadow-xs"
               >
                 <div>
                   <img
@@ -313,10 +313,10 @@ export function ArticleDetailView({
                     className="aspect-16/9 w-full object-cover"
                   />
                   <div className="p-5">
-                    <span className="text-[11px] font-semibold text-blue-600">
+                    <span className="text-[11px] font-semibold text-[#005FB1]">
                       {itemLoc.categoryLabel}
                     </span>
-                    <h3 className="mt-1.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-blue-600">
+                    <h3 className="mt-1.5 line-clamp-2 text-sm font-bold text-slate-900 group-hover:text-[#005FB1]">
                       {itemLoc.title}
                     </h3>
                   </div>

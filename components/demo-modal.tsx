@@ -47,7 +47,7 @@ export function DemoModalProvider({ children }: { children: React.ReactNode }) {
 }
 
 const inputClass =
-  "w-full rounded-2xl border border-[#c7d3e3] bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/25";
+  "w-full rounded-2xl border border-[#c7d3e3] bg-white px-4 py-3 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition-colors focus:border-[#005FB1] focus:ring-2 focus:ring-[#005FB1]/25";
 
 const labelClass = "mb-1.5 block text-xs font-bold text-slate-900";
 
@@ -147,7 +147,7 @@ function DemoModal({ onClose }: { onClose: () => void }) {
         {status === "form" ? (
           <>
             {/* Badge */}
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700">
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#005FB1]/[0.06] px-3 py-1.5 text-xs font-bold text-[#005FB1]">
               <CalendarDays className="h-3.5 w-3.5" />
               {data.badge}
             </span>
@@ -235,7 +235,7 @@ function DemoModal({ onClose }: { onClose: () => void }) {
 
               <button
                 type="submit"
-                className="w-full rounded-2xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-colors hover:bg-blue-700"
+                className="w-full rounded-2xl bg-[#005FB1] px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#005FB1]/25 transition-colors hover:bg-[#004c91]"
               >
                 {data.submitText}
               </button>
@@ -258,7 +258,7 @@ function DemoModal({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className="mt-6 w-full rounded-2xl bg-blue-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition-colors hover:bg-blue-700"
+              className="mt-6 w-full rounded-2xl bg-[#005FB1] px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#005FB1]/25 transition-colors hover:bg-[#004c91]"
             >
               {data.closeText}
             </button>

@@ -155,7 +155,7 @@ function SolusiSubNav({
             {indicator && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-1 left-0 rounded-lg bg-blue-600 shadow-sm shadow-blue-600/25 will-change-transform"
+                className="pointer-events-none absolute inset-y-1 left-0 rounded-lg bg-[#005FB1] shadow-sm shadow-[#005FB1]/25 will-change-transform"
                 style={{
                   width: indicator.width,
                   transform: `translate3d(${indicator.left}px, 0, 0)`,
@@ -179,8 +179,8 @@ function SolusiSubNav({
                   aria-current={isActive ? "page" : undefined}
                   className={`relative z-10 shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[11px] font-semibold transition-colors duration-200 ${
                     isActive
-                      ? `text-white ${indicator ? "" : "bg-blue-600"}`
-                      : "text-slate-600 hover:bg-blue-600/[0.07] hover:text-blue-700"
+                      ? `text-white ${indicator ? "" : "bg-[#005FB1]"}`
+                      : "text-slate-600 hover:bg-[#005FB1]/[0.07] hover:text-[#004c91]"
                   }`}
                 >
                   {index + 1}. {group.title}
@@ -256,7 +256,7 @@ export function SolusiDetail({ slug, locale = "id" }: SolusiDetailProps) {
           <section className="group/hero grid overflow-hidden rounded-2xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(15,23,42,0.25)] motion-reduce:transition-none lg:grid-cols-[58fr_42fr]">
             <div className="flex flex-col justify-center p-6 sm:p-8">
               <p className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#005FB1]" />
                 {detail.eyebrow}
               </p>
               <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl">
@@ -267,7 +267,7 @@ export function SolusiDetail({ slug, locale = "id" }: SolusiDetailProps) {
               </p>
 
               <div className="mt-6 flex items-center gap-2.5 border-t border-slate-100 pt-5 text-xs">
-                <ConfigIcon className="h-4 w-4 shrink-0 text-blue-600" />
+                <ConfigIcon className="h-4 w-4 shrink-0 text-[#005FB1]" />
                 <p className="leading-relaxed text-slate-500">
                   {detail.configText}{" "}
                   <span className="font-bold text-slate-900">
@@ -321,25 +321,25 @@ export function SolusiDetail({ slug, locale = "id" }: SolusiDetailProps) {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-blue-200 hover:shadow-[0_18px_40px_-24px_rgba(37,99,235,0.3)] motion-reduce:transition-none sm:p-7">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-[#005FB1]/25 hover:shadow-[0_18px_40px_-24px_rgba(0,95,177,0.3)] motion-reduce:transition-none sm:p-7">
               <h2 className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#005FB1]" />
                 {labels.workflowTitle}
               </h2>
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {detail.workflow.map((step, index) => (
                   <div
                     key={step}
-                    className="group relative flex cursor-default items-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:shadow-[0_12px_24px_-12px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                    className="group relative flex cursor-default items-center gap-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#005FB1]/40 hover:bg-white hover:shadow-[0_12px_24px_-12px_rgba(0,95,177,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                   >
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-blue-600 transition-transform duration-500 ease-out group-hover:scale-y-100 motion-reduce:transition-none"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-[#005FB1] transition-transform duration-500 ease-out group-hover:scale-y-100 motion-reduce:transition-none"
                     />
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-blue-200 bg-white font-mono text-[10px] font-bold text-blue-600 transition-all duration-300 group-hover:scale-110 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#005FB1]/25 bg-white font-mono text-[10px] font-bold text-[#005FB1] transition-all duration-300 group-hover:scale-110 group-hover:border-[#005FB1] group-hover:bg-[#005FB1] group-hover:text-white">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <p className="text-xs font-semibold leading-snug text-slate-800 transition-colors duration-300 group-hover:text-blue-700">
+                    <p className="text-xs font-semibold leading-snug text-slate-800 transition-colors duration-300 group-hover:text-[#004c91]">
                       {step}
                     </p>
                   </div>
@@ -362,18 +362,18 @@ export function SolusiDetail({ slug, locale = "id" }: SolusiDetailProps) {
               {detail.features.map((feature, index) => (
                 <div
                   key={feature.title}
-                  className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                  className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#005FB1]/40 hover:shadow-[0_16px_32px_-14px_rgba(0,95,177,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#005FB1] to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
                   />
                   <div className="flex gap-3">
-                    <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-slate-400 transition-colors duration-300 group-hover:text-blue-600">
+                    <span className="mt-0.5 shrink-0 font-mono text-[10px] font-bold text-slate-400 transition-colors duration-300 group-hover:text-[#005FB1]">
                       {String(index + 1).padStart(2, "0")}.
                     </span>
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900 transition-colors duration-300 group-hover:text-blue-700">
+                      <h3 className="text-sm font-bold text-slate-900 transition-colors duration-300 group-hover:text-[#004c91]">
                         {feature.title}
                       </h3>
                       <p className="mt-1.5 text-xs leading-relaxed text-slate-500">

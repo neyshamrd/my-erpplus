@@ -16,7 +16,7 @@ export default function PanduanNotFound() {
         </p>
         <Link
           href="/panduan"
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#005FB1] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#004c91]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Kembali ke Daftar Panduan &amp; Artikel

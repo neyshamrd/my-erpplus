@@ -392,7 +392,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
         <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-28">
           {/* Judul */}
           <div className="mx-auto max-w-2xl text-center">
-            <span data-reveal className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
+            <span data-reveal className="inline-flex items-center rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.06] px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#005FB1] sm:text-[11px]">
               {data.badge}
             </span>
             <h1 data-reveal data-reveal-delay="1" className="mt-4 text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl lg:text-[44px]">
@@ -422,7 +422,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                       aria-pressed={active}
                       className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${
                         active
-                          ? "bg-blue-600 text-white"
+                          ? "bg-[#005FB1] text-white"
                           : "text-slate-600 hover:bg-slate-50"
                       }`}
                     >
@@ -453,7 +453,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                 {/* Langkah 1: paket dasar */}
                 <div className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
                   <div className="flex items-center gap-3">
-                    <span className="rounded-md bg-blue-600 px-2 py-1 text-[10px] font-bold text-white">
+                    <span className="rounded-md bg-[#005FB1] px-2 py-1 text-[10px] font-bold text-white">
                       {data.step1Badge}
                     </span>
                     <h2 className="text-base font-extrabold tracking-tight text-[#0B132B]">
@@ -476,13 +476,13 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                           aria-pressed={selected}
                           className={`flex flex-col rounded-xl border p-3 text-left ${
                             selected
-                              ? "border-blue-600 bg-blue-600 text-white shadow-lg shadow-blue-600/25"
-                              : "border-slate-200 bg-white text-slate-900 hover:border-blue-300"
+                              ? "border-[#005FB1] bg-[#005FB1] text-white shadow-lg shadow-[#005FB1]/25"
+                              : "border-slate-200 bg-white text-slate-900 hover:border-[#005FB1]/40"
                           }`}
                         >
                           <span
                             className={`block min-h-[12px] text-[9px] font-bold uppercase tracking-wide ${
-                              selected ? "text-blue-100" : "text-blue-600"
+                              selected ? "text-[#d8ecfd]" : "text-[#005FB1]"
                             }`}
                           >
                             {p.tag}
@@ -503,7 +503,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                             </span>
                             <span
                               className={`block text-[10px] ${
-                                selected ? "text-blue-100" : "text-slate-400"
+                                selected ? "text-[#d8ecfd]" : "text-slate-400"
                               }`}
                             >
                               {p.seatLabel}
@@ -559,7 +559,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                                 included
                                   ? "border-emerald-300 bg-emerald-50/60"
                                   : checked
-                                  ? "border-blue-500 bg-blue-50/70"
+                                  ? "border-[#005FB1] bg-[#005FB1]/[0.06]"
                                   : "border-slate-200 bg-white"
                               }`}
                             >
@@ -568,7 +568,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                                 checked={checked}
                                 disabled={disabled}
                                 onChange={() => toggleMenu(menu.id)}
-                                className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
+                                className="mt-0.5 h-4 w-4 shrink-0 accent-[#005FB1]"
                               />
                               <span className="flex min-w-0 flex-1 flex-col">
                                 <span className="flex items-start justify-between gap-2">
@@ -577,7 +577,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                                   </span>
                                   <span
                                     className={`shrink-0 text-[10px] ${
-                                      included ? "text-emerald-600" : "text-blue-600"
+                                      included ? "text-emerald-600" : "text-[#005FB1]"
                                     }`}
                                     style={monoStyle}
                                   >
@@ -646,7 +646,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                             <Minus className="h-4 w-4" />
                           </button>
                           <span
-                            className="min-w-[78px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-center text-xs font-bold text-blue-600"
+                            className="min-w-[78px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-center text-xs font-bold text-[#005FB1]"
                             style={monoStyle}
                             aria-live="polite"
                           >
@@ -659,7 +659,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                             }
                             disabled={!addOnsOn || extraUsers >= userAddOn.max}
                             aria-label={t.increaseUserLabel}
-                            className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#005FB1] text-white hover:bg-[#004c91] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             <Plus className="h-4 w-4" />
                           </button>
@@ -691,7 +691,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                                 included
                                   ? "border-emerald-300 bg-emerald-50/60"
                                   : checked
-                                  ? "border-blue-500 bg-blue-50/70"
+                                  ? "border-[#005FB1] bg-[#005FB1]/[0.06]"
                                   : "border-slate-200 bg-white"
                               }`}
                             >
@@ -700,7 +700,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                                 checked={checked}
                                 disabled={disabled}
                                 onChange={() => toggleService(service.id)}
-                                className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
+                                className="mt-0.5 h-4 w-4 shrink-0 accent-[#005FB1]"
                               />
                               <span className="flex min-w-0 flex-col">
                                 <span className="text-xs font-semibold text-slate-900">
@@ -711,7 +711,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                                 </span>
                                 <span
                                   className={`mt-1.5 text-[10px] ${
-                                    included ? "text-emerald-600" : "text-blue-600"
+                                    included ? "text-emerald-600" : "text-[#005FB1]"
                                   }`}
                                   style={monoStyle}
                                 >
@@ -736,7 +736,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-[9px] font-bold uppercase tracking-wider text-blue-400">
+                    <p className="text-[9px] font-bold uppercase tracking-wider text-[#4ea3ef]">
                       {summaryText.label}
                     </p>
                     <p className="mt-1 text-lg font-extrabold leading-tight">
@@ -826,7 +826,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                     {summaryText.estimateLabel}
                   </p>
                   <p
-                    className="mt-1 break-words text-3xl font-bold text-blue-400"
+                    className="mt-1 break-words text-3xl font-bold text-[#4ea3ef]"
                     style={monoStyle}
                     aria-live="polite"
                   >
@@ -926,17 +926,17 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                   data-reveal-delay={index > 0 ? Math.min(index, 5) : undefined}
                   className={`flex flex-col rounded-3xl border p-6 ${
                     dark
-                      ? "border-blue-500 bg-[#0B132B] text-white shadow-2xl shadow-blue-900/20"
+                      ? "border-[#005FB1] bg-[#0B132B] text-white shadow-2xl shadow-[#005FB1]/20"
                       : "border-slate-200 bg-white text-slate-900"
-                  } ${selected ? "ring-2 ring-blue-500 ring-offset-2" : ""}`}
+                  } ${selected ? "ring-2 ring-[#005FB1] ring-offset-2" : ""}`}
                 >
                   <div className="min-h-[24px]">
                     {p.tag && (
                       <span
                         className={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${
                           dark
-                            ? "bg-blue-600 text-white"
-                            : "bg-slate-100 text-blue-700"
+                            ? "bg-[#005FB1] text-white"
+                            : "bg-slate-100 text-[#005FB1]"
                         }`}
                       >
                         {p.tag}
@@ -971,7 +971,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                         </p>
                         <p
                           className={`text-2xl font-bold ${
-                            dark ? "text-blue-400" : "text-[#0B132B]"
+                            dark ? "text-[#4ea3ef]" : "text-[#0B132B]"
                           }`}
                           style={monoStyle}
                         >
@@ -1048,7 +1048,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                           <li key={feature} className="flex items-start gap-2.5">
                             <CheckCircle2
                               className={`mt-0.5 h-4 w-4 shrink-0 ${
-                                dark ? "text-emerald-400" : "text-blue-600"
+                                dark ? "text-emerald-400" : "text-[#005FB1]"
                               }`}
                             />
                             <span
@@ -1070,7 +1070,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
                     aria-pressed={selected}
                     className={`mt-6 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold ${
                       dark
-                        ? "bg-blue-600 text-white hover:bg-blue-700"
+                        ? "bg-[#005FB1] text-white hover:bg-[#004c91]"
                         : "bg-slate-100 text-slate-900 hover:bg-slate-200"
                     }`}
                   >
@@ -1095,7 +1095,7 @@ export function HargaKalkulator({ locale = "id" }: HargaKalkulatorProps) {
       >
         <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <span data-reveal className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
+            <span data-reveal className="inline-flex items-center rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.06] px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#005FB1] sm:text-[11px]">
               {faq.badge}
             </span>
             <h2 data-reveal data-reveal-delay="1" className="mt-4 text-2xl font-extrabold tracking-tight text-[#0B132B] sm:text-3xl">

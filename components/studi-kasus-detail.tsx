@@ -261,7 +261,7 @@ function StudiKasusSubNav({
             {indicator && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-0 rounded-lg bg-blue-600 shadow-sm shadow-blue-600/25 will-change-transform"
+                className="pointer-events-none absolute left-0 top-0 rounded-lg bg-[#005FB1] shadow-sm shadow-[#005FB1]/25 will-change-transform"
                 style={{
                   width: indicator.width,
                   height: indicator.height,
@@ -288,8 +288,8 @@ function StudiKasusSubNav({
                       aria-current={isActive ? "page" : undefined}
                       className={`relative z-10 shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[11px] font-semibold transition-colors duration-200 ${
                         isActive
-                          ? `text-white ${indicator ? "" : "bg-blue-600"}`
-                          : "text-slate-600 hover:bg-blue-600/[0.07] hover:text-blue-700"
+                          ? `text-white ${indicator ? "" : "bg-[#005FB1]"}`
+                          : "text-slate-600 hover:bg-[#005FB1]/[0.07] hover:text-[#004c91]"
                       }`}
                     >
                       {sector.title}
@@ -341,9 +341,9 @@ function SectorClientCard({
     <Link
       href={localizePath(`/pelanggan/${client.slug}`, locale)}
       tabIndex={focusable ? undefined : -1}
-      className="group relative flex h-[116px] w-[208px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+      className="group relative flex h-[116px] w-[208px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 shadow-[0_1px_4px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#005FB1]/40 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40"
     >
-      <ArrowUpRight className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-slate-300 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600" />
+      <ArrowUpRight className="absolute right-2.5 top-2.5 h-3.5 w-3.5 text-slate-300 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#005FB1]" />
 
       <div className="flex h-9 items-center justify-center">
         {client.logoSrc ? (
@@ -361,11 +361,11 @@ function SectorClientCard({
         )}
       </div>
 
-      <span className="w-full truncate text-center text-[11px] font-semibold text-slate-800 group-hover:text-blue-700">
+      <span className="w-full truncate text-center text-[11px] font-semibold text-slate-800 group-hover:text-[#004c91]">
         {client.name}
       </span>
 
-      <span className="inline-flex max-w-full items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium text-slate-600 transition-colors group-hover:bg-blue-50 group-hover:text-blue-700">
+      <span className="inline-flex max-w-full items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium text-slate-600 transition-colors group-hover:bg-[#005FB1]/10 group-hover:text-[#004c91]">
         <span className="truncate">{client.industry}</span>
       </span>
     </Link>
@@ -414,7 +414,7 @@ function SectorClientMarquee({
 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Building2 className="h-4 w-4 text-blue-600" />
+          <Building2 className="h-4 w-4 text-[#005FB1]" />
           <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
             {t.usersTitle(sectorName)}
           </h2>
@@ -422,7 +422,7 @@ function SectorClientMarquee({
 
         <span
           aria-live="polite"
-          className="inline-flex items-center rounded-full border border-blue-200/80 bg-blue-50/80 px-3 py-1 text-[11px] font-semibold text-blue-700"
+          className="inline-flex items-center rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.07] px-3 py-1 text-[11px] font-semibold text-[#005FB1]"
         >
           <span className="mr-1 font-bold" style={{ fontFamily: monoFont }}>
             {clientCount}
@@ -547,7 +547,7 @@ export function StudiKasusDetail({ slug, locale = "id" }: StudiKasusDetailProps)
         {/* Hero gelap */}
         <Reveal>
           <section className="rounded-2xl bg-[#0B132B] p-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-20px_rgba(15,23,42,0.25)] motion-reduce:transition-none sm:p-10">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-[11px] font-semibold text-blue-200">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4ea3ef]/30 bg-[#005FB1]/10 px-3 py-1 text-[11px] font-semibold text-[#b5d9fa]">
               <Factory className="h-3 w-3" />
               {detail.badge}
             </span>
@@ -573,19 +573,19 @@ export function StudiKasusDetail({ slug, locale = "id" }: StudiKasusDetailProps)
             {detail.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                className="group relative flex flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#005FB1]/40 hover:shadow-[0_16px_32px_-14px_rgba(0,95,177,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#005FB1] to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
                 />
                 <p
-                  className={`font-bold tracking-tight text-blue-600 ${statSize}`}
+                  className={`font-bold tracking-tight text-[#005FB1] ${statSize}`}
                   style={{ fontFamily: monoFont }}
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-[11px] font-semibold text-slate-800 transition-colors duration-300 group-hover:text-blue-700">
+                <p className="mt-2 text-[11px] font-semibold text-slate-800 transition-colors duration-300 group-hover:text-[#004c91]">
                   {stat.label}
                 </p>
               </div>
@@ -645,7 +645,7 @@ export function StudiKasusDetail({ slug, locale = "id" }: StudiKasusDetailProps)
 
         {/* Modul inti dan ajakan diskusi */}
         <Reveal delay={hasClients ? 240 : 180}>
-          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-blue-200 hover:shadow-[0_18px_40px_-20px_rgba(37,99,235,0.3)] motion-reduce:transition-none sm:p-7 md:flex-row md:items-center md:justify-between">
+          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-[#005FB1]/25 hover:shadow-[0_18px_40px_-20px_rgba(0,95,177,0.3)] motion-reduce:transition-none sm:p-7 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
                 {labels.modulesLabel}
@@ -654,7 +654,7 @@ export function StudiKasusDetail({ slug, locale = "id" }: StudiKasusDetailProps)
                 {detail.modules.map((mod) => (
                   <span
                     key={mod}
-                    className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-700"
+                    className="rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.06] px-3 py-1 text-[11px] font-semibold text-[#005FB1]"
                   >
                     {mod}
                   </span>
@@ -666,7 +666,7 @@ export function StudiKasusDetail({ slug, locale = "id" }: StudiKasusDetailProps)
               href={config.trial.formUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_10px_20px_-8px_rgba(37,99,235,0.6)] active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#005FB1] px-5 py-3 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#004c91] hover:shadow-[0_10px_20px_-8px_rgba(0,95,177,0.6)] active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
             >
               {labels.ctaButton}
             </a>

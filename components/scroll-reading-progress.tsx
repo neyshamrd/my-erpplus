@@ -78,7 +78,7 @@ export default function ScrollReadingProgress() {
       className="pointer-events-none fixed right-0 left-0 z-40 h-1 w-full bg-slate-200/50"
     >
       <div
-        className="h-full bg-blue-600 transition-[width] duration-75 ease-out"
+        className="h-full bg-[#005FB1] transition-[width] duration-75 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

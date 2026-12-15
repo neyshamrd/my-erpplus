@@ -76,7 +76,7 @@ export function HeroSection({ locale = "id" }: HeroSectionProps) {
       {/* Lapisan latar (di belakang konten) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         {/* Cahaya biru bergerak (versi tipis) */}
-        <div className="myerp-hero-blob-1 absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full bg-blue-500/15 blur-3xl sm:h-[520px] sm:w-[520px]" />
+        <div className="myerp-hero-blob-1 absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full bg-[#005FB1]/15 blur-3xl sm:h-[520px] sm:w-[520px]" />
         <div className="myerp-hero-blob-2 absolute -right-28 -top-16 h-[380px] w-[380px] rounded-full bg-sky-400/15 blur-3xl sm:h-[480px] sm:w-[480px]" />
         <div className="myerp-hero-blob-3 absolute -bottom-40 left-1/3 h-[360px] w-[360px] rounded-full bg-indigo-400/10 blur-3xl sm:h-[460px] sm:w-[460px]" />
 
@@ -91,7 +91,7 @@ export function HeroSection({ locale = "id" }: HeroSectionProps) {
           <div className="lg:col-span-6 flex flex-col items-start text-left">
             {/* Badge */}
             <div data-reveal className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm mb-5">
-              <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#005FB1]" />
               <span className="text-[11px] sm:text-xs font-semibold text-slate-800">
                 {hero.badge}
               </span>
@@ -101,7 +101,7 @@ export function HeroSection({ locale = "id" }: HeroSectionProps) {
             <h1 data-reveal data-reveal-delay="1" className="text-3xl sm:text-4xl xl:text-[50px] font-extrabold text-[#0B132B] tracking-tight leading-[1.1] mb-5">
               <span className="block">{hero.titleLine1}</span>
               <span className="block">{hero.tittleLine2}</span>
-              <span className="block text-blue-600">{hero.titleHighlight}</span>
+              <span className="block text-[#005FB1]">{hero.titleHighlight}</span>
               <span className="block">{hero.titleLine3}</span>
             </h1>
 
@@ -134,11 +134,11 @@ export function HeroSection({ locale = "id" }: HeroSectionProps) {
                     if (submitted) setSubmitted(false);
                   }}
                   placeholder={hero.form.placeholder}
-                  className="h-9 min-w-0 flex-1 rounded-md border border-slate-200/90 bg-white px-3 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15"
+                  className="h-9 min-w-0 flex-1 rounded-md border border-slate-200/90 bg-white px-3 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#005FB1] focus:ring-2 focus:ring-[#005FB1]/15"
                 />
                 <button
                   type="submit"
-                  className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-blue-600 px-3.5 text-xs font-semibold text-white transition hover:bg-blue-700"
+                  className="inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-[#005FB1] px-3.5 text-xs font-semibold text-white transition hover:bg-[#004c91]"
                 >
                   <span>{hero.form.buttonText}</span>
                   <ArrowRight className="h-3.5 w-3.5" />

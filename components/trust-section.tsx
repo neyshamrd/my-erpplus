@@ -443,7 +443,7 @@ function ClientPopupCard({
       </p>
 
       <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-semibold text-blue-700">
+        <span className="inline-flex items-center rounded-full bg-[#005FB1]/[0.06] px-2.5 py-0.5 text-[10px] font-semibold text-[#005FB1]">
           {client.industry}
         </span>
         {client.location && (
@@ -475,7 +475,7 @@ function ClientPopupCard({
         <Link
           href={localizeHref(`/pelanggan/${client.slug}`, locale)}
           onClick={onClose}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-slate-900 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-blue-600 hover:decoration-blue-600"
+          className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-slate-900 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-[#005FB1] hover:decoration-[#005FB1]"
         >
           <span>{t.viewProfile}</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -517,9 +517,9 @@ function ClientCard({
           onTriggerClick(cardRef.current);
         }
       }}
-      className={`group flex h-[100px] w-[176px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border bg-white px-3 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${
+      className={`group flex h-[100px] w-[176px] shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border bg-white px-3 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#005FB1]/40 ${
         isActive
-          ? "-translate-y-0.5 border-blue-300 shadow-md"
+          ? "-translate-y-0.5 border-[#005FB1]/35 shadow-md"
           : "border-slate-200 shadow-[0_1px_4px_rgba(15,23,42,0.04)] hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
       }`}
     >
@@ -542,7 +542,7 @@ function ClientCard({
       </span>
 
       {/* Bidang industri perusahaan tepat di bawah nama */}
-      <span className="inline-flex max-w-full items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium text-slate-600 transition-colors group-hover:bg-blue-50 group-hover:text-blue-700">
+      <span className="inline-flex max-w-full items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-medium text-slate-600 transition-colors group-hover:bg-[#005FB1]/10 group-hover:text-[#004c91]">
         <span className="truncate">{client.industry}</span>
       </span>
     </div>
@@ -797,7 +797,7 @@ export function TrustSection({ locale = "id" }: TrustSectionProps) {
         >
           <Link
             href={localizeHref(ALL_CLIENTS_PATH, locale)}
-            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-900 transition-colors duration-200 hover:border-blue-300 hover:text-blue-600"
+            className="group inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-900 transition-colors duration-200 hover:border-[#005FB1]/40 hover:text-[#005FB1]"
           >
             <span>{t.allClientsLabel}</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />

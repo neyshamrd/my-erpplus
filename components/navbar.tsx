@@ -427,7 +427,7 @@ function MegaPanel({
                       aria-current={isActive ? "true" : undefined}
                       className={`group/label flex w-full cursor-pointer items-center gap-2.5 border-l-2 py-2.5 pl-3 pr-2 text-left text-[13px] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/50 ${
                         isActive
-                          ? "border-blue-600 font-bold text-slate-900"
+                          ? "border-[#005FB1] font-bold text-slate-900"
                           : "border-transparent font-semibold text-slate-600 hover:border-slate-300 hover:text-slate-900"
                       }`}
                     >
@@ -458,10 +458,10 @@ function MegaPanel({
                 <Link
                   href={localizePath(item.href || "#", locale)}
                   onClick={onNavigate}
-                  className="group/link inline-flex items-center gap-1.5 px-1 text-xs font-bold text-slate-900 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-blue-600 hover:decoration-blue-600"
+                  className="group/link inline-flex items-center gap-1.5 px-1 text-xs font-bold text-slate-900 underline decoration-slate-400 underline-offset-4 transition-colors hover:text-[#005FB1] hover:decoration-[#005FB1]"
                 >
                   <span>{meta?.footerLabel ?? defaultFooterLabel}</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-blue-600 transition-transform duration-150 group-hover/link:translate-x-0.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#005FB1] transition-transform duration-150 group-hover/link:translate-x-0.5" />
                 </Link>
               </div>
             </div>
@@ -518,7 +518,7 @@ function MegaPanel({
                         href={localizePath(sub.href, locale)}
                         onClick={onNavigate}
                         aria-current={isSubActive ? "page" : undefined}
-                        className="group flex items-start gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+                        className="group flex items-start gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40"
                       >
                         {SHOW_ITEM_ICONS && (
                           <NavIcon
@@ -534,8 +534,8 @@ function MegaPanel({
                           <span
                             className={`block text-[13px] font-bold leading-snug transition-colors ${
                               isSubActive
-                                ? "text-blue-600"
-                                : "text-slate-900 group-hover:text-blue-600"
+                                ? "text-[#005FB1]"
+                                : "text-slate-900 group-hover:text-[#005FB1]"
                             }`}
                           >
                             {sub.title}
@@ -543,7 +543,7 @@ function MegaPanel({
                           {sub.description && (
                             <span
                               className={`mt-1 block text-[12.5px] leading-relaxed ${
-                                isSubActive ? "text-blue-700/80" : "text-slate-600"
+                                isSubActive ? "text-[#004c91]/80" : "text-slate-600"
                               }`}
                             >
                               {sub.description}
@@ -692,16 +692,16 @@ export function Navbar() {
                 aria-current={isRouteActive(item.href) ? "page" : undefined}
                 className={`flex h-full items-center gap-1 whitespace-nowrap px-0.5 transition-colors duration-150 ${
                   isItemActive
-                    ? "font-extrabold text-blue-600"
+                    ? "font-extrabold text-[#005FB1]"
                     : isOpen
-                    ? "text-blue-600"
-                    : "text-slate-700 hover:text-blue-600"
+                    ? "text-[#005FB1]"
+                    : "text-slate-700 hover:text-[#005FB1]"
                 }`}
               >
                 <span>{item.title}</span>
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    isItemActive || isOpen ? "text-blue-600" : "text-slate-400"
+                    isItemActive || isOpen ? "text-[#005FB1]" : "text-slate-400"
                   } ${isOpen ? "rotate-180" : ""}`}
                 />
               </Link>
@@ -712,8 +712,8 @@ export function Navbar() {
                 aria-current={isItemActive ? "page" : undefined}
                 className={`flex h-full items-center whitespace-nowrap px-0.5 transition-colors duration-150 ${
                   isItemActive
-                    ? "font-extrabold text-blue-600"
-                    : "text-slate-700 hover:text-blue-600"
+                    ? "font-extrabold text-[#005FB1]"
+                    : "text-slate-700 hover:text-[#005FB1]"
                 }`}
               >
                 <span>{item.title}</span>
@@ -751,8 +751,8 @@ export function Navbar() {
                   aria-current={isItemActive ? "page" : undefined}
                   className={`block rounded-lg px-2 py-1 text-sm font-bold transition-colors ${
                     isItemActive
-                      ? "font-extrabold text-blue-600"
-                      : "text-slate-800 hover:text-blue-600"
+                      ? "font-extrabold text-[#005FB1]"
+                      : "text-slate-800 hover:text-[#005FB1]"
                   }`}
                 >
                   {item.title}
@@ -771,8 +771,8 @@ export function Navbar() {
                 onClick={closeAll}
                 className={`mb-1.5 block text-[10.5px] font-bold uppercase tracking-wider transition-colors ${
                   isItemActive
-                    ? "text-blue-600"
-                    : "text-slate-400 hover:text-blue-600"
+                    ? "text-[#005FB1]"
+                    : "text-slate-400 hover:text-[#005FB1]"
                 }`}
               >
                 {item.sectionTitle || item.title}
@@ -788,8 +788,8 @@ export function Navbar() {
                         aria-current={isSubActive ? "page" : undefined}
                         className={`block rounded-lg py-1.5 pl-2 pr-2 text-[13px] font-bold transition-colors ${
                           isSubActive
-                            ? "font-extrabold text-blue-600"
-                            : "text-slate-700 hover:text-blue-600"
+                            ? "font-extrabold text-[#005FB1]"
+                            : "text-slate-700 hover:text-[#005FB1]"
                         }`}
                       >
                         {sub.title}
@@ -869,7 +869,7 @@ export function Navbar() {
           <Link
             href={ctaHref}
             onClick={closeAll}
-            className="shadow-xs inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-bold text-white transition-colors duration-150 hover:bg-blue-700"
+            className="shadow-xs inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#005FB1] px-3.5 py-2 text-xs font-bold text-white transition-colors duration-150 hover:bg-[#004c91]"
           >
             <span>{config.nav.ctaButton.text}</span>
             <ArrowRight className="h-3.5 w-3.5 stroke-[2.3]" />
@@ -877,7 +877,7 @@ export function Navbar() {
 
           <button
             type="button"
-            className="flex h-10 min-h-[44px] w-10 min-w-[44px] cursor-pointer items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-blue-50/60 hover:text-blue-600 active:bg-blue-100 lg:hidden"
+            className="flex h-10 min-h-[44px] w-10 min-w-[44px] cursor-pointer items-center justify-center rounded-lg text-slate-700 transition-colors hover:bg-[#005FB1]/[0.06] hover:text-[#005FB1] active:bg-[#005FB1]/10 lg:hidden"
             onClick={() => setOpen(isMobileOpen ? -1 : -2)}
             aria-label={
               isMobileOpen ? "Close navigation menu" : "Open navigation menu"

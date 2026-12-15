@@ -219,8 +219,8 @@ function BeforeAfterSlider({
           {config.hint}
         </span>
 
-        <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-blue-700">
-          <span className="h-1 w-1 rounded-full bg-blue-600" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-bold text-[#005FB1]">
+          <span className="h-1 w-1 rounded-full bg-[#005FB1]" />
           {config.afterBadge}
         </span>
       </div>
@@ -280,7 +280,7 @@ function BeforeAfterSlider({
 
           {/* Garis pembagi + handle */}
           <div
-            className="pointer-events-none absolute -bottom-1.5 -top-1.5 w-px -translate-x-1/2 bg-blue-600"
+            className="pointer-events-none absolute -bottom-1.5 -top-1.5 w-px -translate-x-1/2 bg-[#005FB1]"
             style={{ left: `${pos}%` }}
           >
             <div
@@ -292,7 +292,7 @@ function BeforeAfterSlider({
               aria-valuemax={95}
               aria-valuenow={Math.round(pos)}
               onKeyDown={handleKeyDown}
-              className="pointer-events-auto absolute left-1/2 top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-white bg-blue-600 text-white shadow-md outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-blue-300"
+              className="pointer-events-auto absolute left-1/2 top-1/2 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-white bg-[#005FB1] text-white shadow-md outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-[#7cbcf5]"
             >
               <ArrowLeftRight className="h-3 w-3" />
             </div>
@@ -343,7 +343,7 @@ function RelatedClients({
             className="group flex cursor-pointer flex-col rounded-2xl border border-transparent bg-slate-100/70 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-200 hover:bg-white hover:shadow-md"
           >
             {/* Panel gambar (logo perusahaan) */}
-            <div className="flex h-40 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-white via-slate-50 to-blue-50 px-6">
+            <div className="flex h-40 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-white via-slate-50 to-[#005FB1]/[0.06] px-6">
               {item.logoSrc ? (
                 <Image
                   src={item.logoSrc}
@@ -377,7 +377,7 @@ function RelatedClients({
             </h3>
 
             {/* Tautan */}
-            <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-medium text-blue-600">
+            <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-medium text-[#005FB1]">
               <span>{copy.linkLabel}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
@@ -449,7 +449,7 @@ export function ProfilKlienDetail({
         >
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full bg-blue-50/90 px-3 py-1 text-[11px] font-bold text-blue-700">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#005FB1]/[0.08] px-3 py-1 text-[11px] font-bold text-[#005FB1]">
                 <Building2 className="h-3.5 w-3.5" />
                 <span>{profile.industry}</span>
               </div>
@@ -496,7 +496,7 @@ export function ProfilKlienDetail({
                 className="rounded-2xl bg-slate-50/70 p-5 text-center"
               >
                 <p
-                  className="text-2xl font-bold text-blue-600 sm:text-3xl"
+                  className="text-2xl font-bold text-[#005FB1] sm:text-3xl"
                   style={{ fontFamily: monoFont }}
                 >
                   {item.value}
@@ -532,7 +532,7 @@ export function ProfilKlienDetail({
                 </p>
                 <div className="mt-1.5 flex items-start gap-2 text-xs font-semibold leading-relaxed text-slate-700">
                   <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#005FB1]"
                     strokeWidth={2.25}
                     aria-hidden="true"
                   />
@@ -557,7 +557,7 @@ export function ProfilKlienDetail({
               className="rounded-3xl bg-white p-6 shadow-[0_4px_24px_rgba(15,23,42,0.04)]"
             >
               <div className="flex items-center gap-2">
-                <Layers className="h-4 w-4 text-blue-600" />
+                <Layers className="h-4 w-4 text-[#005FB1]" />
                 <h2 className="text-sm font-extrabold tracking-tight text-slate-900">
                   {profileConfig.modulesSectionTitle}
                 </h2>
@@ -568,13 +568,13 @@ export function ProfilKlienDetail({
                   <Link
                     key={mod.title}
                     href={toLocalizedHref(mod.href, locale)}
-                    className="group block cursor-pointer rounded-2xl bg-slate-50/75 p-4 transition-all duration-200 hover:bg-blue-50/60"
+                    className="group block cursor-pointer rounded-2xl bg-slate-50/75 p-4 transition-all duration-200 hover:bg-[#005FB1]/[0.06]"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-xs font-extrabold text-slate-900 group-hover:text-blue-700">
+                      <h3 className="text-xs font-extrabold text-slate-900 group-hover:text-[#004c91]">
                         {mod.title}
                       </h3>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#005FB1]" />
                     </div>
                     <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                       {mod.description}
@@ -622,7 +622,7 @@ export function ProfilKlienDetail({
                             key={bIdx}
                             className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600"
                           >
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#005FB1]" />
                             <span>{bullet}</span>
                           </li>
                         ))}

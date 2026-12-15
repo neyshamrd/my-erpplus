@@ -94,10 +94,10 @@ const accentMap: Record<
       "hover:border-cyan-300 active:border-cyan-300 focus-visible:border-cyan-300 hover:shadow-lg hover:shadow-cyan-500/10 active:shadow-lg active:shadow-cyan-500/10 focus-visible:shadow-lg focus-visible:shadow-cyan-500/10",
   },
   blue: {
-    iconBox: "bg-blue-50 text-blue-600",
-    link: "text-blue-600",
+    iconBox: "bg-[#005FB1]/[0.06] text-[#005FB1]",
+    link: "text-[#005FB1]",
     highlight:
-      "hover:border-blue-300 active:border-blue-300 focus-visible:border-blue-300 hover:shadow-lg hover:shadow-blue-500/10 active:shadow-lg active:shadow-blue-500/10 focus-visible:shadow-lg focus-visible:shadow-blue-500/10",
+      "hover:border-[#005FB1]/40 active:border-[#005FB1]/35 focus-visible:border-[#005FB1]/35 hover:shadow-lg hover:shadow-[#005FB1]/10 active:shadow-lg active:shadow-[#005FB1]/10 focus-visible:shadow-lg focus-visible:shadow-[#005FB1]/10",
   },
   purple: {
     iconBox: "bg-purple-50 text-purple-600",
@@ -120,7 +120,7 @@ export function ModulSection({ locale = "id" }: ModulSectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
-          <span data-reveal className="mb-4 inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
+          <span data-reveal className="mb-4 inline-flex items-center rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.06] px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#005FB1] sm:text-[11px]">
             {data.badge}
           </span>
           <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-4xl">

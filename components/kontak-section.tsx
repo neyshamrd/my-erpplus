@@ -99,7 +99,7 @@ function ClientLogoCard({
     <Link
       href={href}
       title={`${client.name} • ${client.industry}`}
-      className="group relative flex h-20 items-center justify-center rounded-xl border border-slate-200/70 bg-white px-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md sm:h-24"
+      className="group relative flex h-20 items-center justify-center rounded-xl border border-slate-200/70 bg-white px-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#005FB1]/25 hover:shadow-md sm:h-24"
     >
       {showImage ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -111,7 +111,7 @@ function ClientLogoCard({
           className="max-h-10 w-auto max-w-full object-contain opacity-80 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:max-h-12"
         />
       ) : (
-        <span className="line-clamp-2 text-center text-[11px] font-bold leading-snug text-slate-500 transition-colors group-hover:text-blue-600">
+        <span className="line-clamp-2 text-center text-[11px] font-bold leading-snug text-slate-500 transition-colors group-hover:text-[#005FB1]">
           {client.name}
         </span>
       )}
@@ -173,11 +173,11 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
       {/* Dekorasi latar belakang */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-blue-50/80 via-white to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-[#005FB1]/[0.07] via-white to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-blue-200/30 blur-3xl"
+        className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-[#005FB1]/10 blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -189,7 +189,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
         <div className="text-center">
           <span
             data-reveal
-            className="inline-flex items-center rounded-full border border-blue-200/70 bg-blue-50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-600"
+            className="inline-flex items-center rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.06] px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#005FB1]"
           >
             {data.badge}
           </span>
@@ -199,7 +199,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
             className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl lg:text-[44px]"
           >
             {data.titleLine1} <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-blue-600 to-emerald-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#005FB1] to-emerald-500 bg-clip-text text-transparent">
               {data.titleLine2}
             </span>
           </h1>
@@ -218,7 +218,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
             className="mt-6 flex flex-wrap items-center justify-center gap-3"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm">
-              <Building2 className="h-4 w-4 text-blue-600" />
+              <Building2 className="h-4 w-4 text-[#005FB1]" />
               {totalClients}+ {clientsText.companiesChip}
             </span>
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm">
@@ -241,7 +241,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-blue-500/20 blur-2xl"
+              className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[#005FB1]/20 blur-2xl"
             />
             <div
               aria-hidden="true"
@@ -267,7 +267,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
               <div className="space-y-5">
                 {/* 1. Alamat Kantor */}
                 <div className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-300">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#005FB1]/20 text-[#7cbcf5]">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
@@ -352,7 +352,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
             <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-8">
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-blue-400 to-emerald-400"
+                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#005FB1] via-[#4ea3ef] to-emerald-400"
               />
 
               <div className="flex flex-col justify-between gap-2 pb-4 sm:flex-row sm:items-center">
@@ -373,20 +373,20 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
                     onChange={(e) => setName(e.target.value)}
                     placeholder={data.form.namePlaceholder}
                     required
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-xs text-slate-800 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-xs text-slate-800 placeholder:text-slate-400 transition-colors focus:border-[#005FB1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#005FB1]/20"
                   />
                   <input
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder={data.form.companyPlaceholder}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-xs text-slate-800 placeholder:text-slate-400 transition-colors focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3 text-xs text-slate-800 placeholder:text-slate-400 transition-colors focus:border-[#005FB1] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#005FB1]/20"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700 hover:shadow-md"
+                  className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#005FB1] px-6 py-3 text-xs font-semibold text-white shadow-sm shadow-[#005FB1]/20 transition-all hover:bg-[#004c91] hover:shadow-md"
                 >
                   <span>{data.form.buttonText}</span>
                   <SendHorizontal className="h-3.5 w-3.5" />
@@ -412,7 +412,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
                   href={data.map.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700"
+                  className="flex items-center gap-1 text-xs font-semibold text-[#005FB1] transition-colors hover:text-[#004c91]"
                 >
                   <span>{data.map.routeText}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -433,7 +433,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
                   href={data.map.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-600"
+                  className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-md backdrop-blur-sm transition-colors hover:bg-white hover:text-[#005FB1]"
                 >
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-rose-500" />
                   <span>{data.map.pinLabel}</span>
@@ -477,7 +477,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
                 <button
                   type="button"
                   onClick={() => setShowAllClients((v) => !v)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition-all hover:border-blue-200 hover:text-blue-600"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition-all hover:border-[#005FB1]/25 hover:text-[#005FB1]"
                 >
                   <span>
                     {showAllClients
@@ -494,7 +494,7 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
 
               <Link
                 href={toLocalizedHref(detailBasePath, locale)}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:bg-blue-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#005FB1] px-5 py-2.5 text-xs font-semibold text-white shadow-sm shadow-[#005FB1]/20 transition-all hover:bg-[#004c91]"
               >
                 <span>{clientsText.pageLinkText}</span>
                 <ArrowRight className="h-4 w-4" />

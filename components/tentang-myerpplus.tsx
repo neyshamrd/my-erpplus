@@ -152,22 +152,22 @@ function toLocalizedHref(href: string, locale: Locale): string {
 /* -------------------------------------------------------------------------- */
 
 const CARD_BASE =
-  "group relative cursor-pointer overflow-hidden rounded-xl border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100";
+  "group relative cursor-pointer overflow-hidden rounded-xl border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40 active:scale-[0.99] motion-reduce:transition-none motion-reduce:active:scale-100";
 
 const CARD_SELECTED =
-  "border-blue-600 bg-blue-50/75 shadow-[0_0_0_1px_rgba(37,99,235,0.25)]";
+  "border-[#005FB1] bg-[#005FB1]/[0.07] shadow-[0_0_0_1px_rgba(0,95,177,0.25)]";
 
 function cardState(isHighlighted: boolean): string {
   return isHighlighted
     ? CARD_SELECTED
-    : "border-slate-200 bg-white hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] motion-reduce:hover:translate-y-0";
+    : "border-slate-200 bg-white hover:-translate-y-1 hover:border-[#005FB1]/40 hover:shadow-[0_16px_32px_-14px_rgba(0,95,177,0.3)] motion-reduce:hover:translate-y-0";
 }
 
 function CardTopLine({ active }: { active: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-500 ease-out motion-reduce:transition-none ${
+      className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-[#005FB1] to-sky-400 transition-transform duration-500 ease-out motion-reduce:transition-none ${
         active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
       }`}
     />
@@ -179,7 +179,7 @@ function CardMarker({ active }: { active: boolean }) {
     <span
       aria-hidden="true"
       className={`h-3.5 w-1 shrink-0 rounded-full transition-colors ${
-        active ? "bg-blue-600" : "bg-blue-200 group-hover:bg-blue-500"
+        active ? "bg-[#005FB1]" : "bg-[#005FB1]/15 group-hover:bg-[#005FB1]/100"
       }`}
     />
   );
@@ -194,7 +194,7 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-blue-600 px-2 font-mono text-[11px] font-bold text-white">
+      <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-lg bg-[#005FB1] px-2 font-mono text-[11px] font-bold text-white">
         {number}
       </span>
       <h2 className="text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl">
@@ -322,21 +322,21 @@ export function TentangPerusahaanPage({
                     aria-current={isActive ? "location" : undefined}
                     className={`group relative flex shrink-0 cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs transition-all duration-200 max-lg:border max-lg:bg-white lg:w-full ${
                       isActive
-                        ? "bg-blue-600/[0.08] font-bold text-blue-700 max-lg:border-blue-300"
-                        : "font-medium text-slate-600 hover:bg-blue-600/[0.05] hover:text-slate-900 max-lg:border-slate-200"
+                        ? "bg-[#005FB1]/[0.08] font-bold text-[#005FB1] max-lg:border-[#005FB1]/35"
+                        : "font-medium text-slate-600 hover:bg-[#005FB1]/[0.05] hover:text-slate-900 max-lg:border-slate-200"
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`absolute left-0 top-1/2 hidden h-4 w-1 -translate-y-1/2 rounded-r-full bg-blue-600 transition-transform duration-300 lg:block ${
+                      className={`absolute left-0 top-1/2 hidden h-4 w-1 -translate-y-1/2 rounded-r-full bg-[#005FB1] transition-transform duration-300 lg:block ${
                         isActive ? "scale-y-100" : "scale-y-0"
                       }`}
                     />
                     <span
                       className={`font-mono text-[10px] transition-colors ${
                         isActive
-                          ? "text-blue-600"
-                          : "text-slate-400 group-hover:text-blue-500"
+                          ? "text-[#005FB1]"
+                          : "text-slate-400 group-hover:text-[#005FB1]"
                       }`}
                     >
                       {sec.number}
@@ -422,8 +422,8 @@ export function TentangPerusahaanPage({
                             <h3
                               className={`text-[13px] font-bold transition-colors ${
                                 isHighlighted
-                                  ? "text-blue-700"
-                                  : "text-[#0B132B] group-hover:text-blue-700"
+                                  ? "text-[#005FB1]"
+                                  : "text-[#0B132B] group-hover:text-[#004c91]"
                               }`}
                             >
                               {item.title}
@@ -455,15 +455,15 @@ export function TentangPerusahaanPage({
                     className={`${CARD_BASE} mt-6 flex items-start gap-3.5 p-4 sm:p-5 ${
                       isVisionHighlighted
                         ? CARD_SELECTED
-                        : "border-blue-200/70 bg-blue-50/40 hover:-translate-y-0.5 hover:border-blue-400 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] motion-reduce:hover:translate-y-0"
+                        : "border-[#005FB1]/25 bg-[#005FB1]/[0.04] hover:-translate-y-0.5 hover:border-[#005FB1]/50 hover:shadow-[0_16px_32px_-14px_rgba(0,95,177,0.3)] motion-reduce:hover:translate-y-0"
                     }`}
                   >
                     <CardTopLine active={isVisionHighlighted} />
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition-transform duration-300 group-hover:scale-105">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#005FB1] text-white transition-transform duration-300 group-hover:scale-105">
                       <Target className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#005FB1]">
                         {s1.vision.title}
                       </p>
                       <p className="mt-1.5 text-[13px] font-semibold leading-relaxed text-[#0B132B] sm:text-sm">
@@ -489,15 +489,15 @@ export function TentangPerusahaanPage({
                           <CardTopLine active={isHighlighted} />
                           <div className="flex items-center gap-2">
                             <CardMarker active={isHighlighted} />
-                            <span className="font-mono text-[10px] font-bold text-blue-600">
+                            <span className="font-mono text-[10px] font-bold text-[#005FB1]">
                               {uiText.missionPrefix} 0{idx + 1}
                             </span>
                           </div>
                           <h3
                             className={`mt-2 text-[13px] font-bold transition-colors ${
                               isHighlighted
-                                ? "text-blue-700"
-                                : "text-[#0B132B] group-hover:text-blue-700"
+                                ? "text-[#005FB1]"
+                                : "text-[#0B132B] group-hover:text-[#004c91]"
                             }`}
                           >
                             {mission.title}
@@ -531,8 +531,8 @@ export function TentangPerusahaanPage({
 
                       const itemClassName = `${CARD_BASE} flex items-center justify-between gap-2.5 px-3.5 py-3 text-xs font-semibold ${
                         isHighlighted
-                          ? "border-blue-600 bg-blue-50/85 text-blue-700 shadow-[0_0_0_1px_rgba(37,99,235,0.25)]"
-                          : "border-slate-200 bg-white text-slate-800 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 hover:shadow-[0_12px_24px_-12px_rgba(37,99,235,0.3)] motion-reduce:hover:translate-y-0"
+                          ? "border-[#005FB1] bg-[#005FB1]/[0.08] text-[#005FB1] shadow-[0_0_0_1px_rgba(0,95,177,0.25)]"
+                          : "border-slate-200 bg-white text-slate-800 hover:-translate-y-0.5 hover:border-[#005FB1]/40 hover:text-[#004c91] hover:shadow-[0_12px_24px_-12px_rgba(0,95,177,0.3)] motion-reduce:hover:translate-y-0"
                       }`;
 
                       if (modHref) {
@@ -551,8 +551,8 @@ export function TentangPerusahaanPage({
                               <CheckCircle2
                                 className={`h-4 w-4 shrink-0 transition-colors ${
                                   isHighlighted
-                                    ? "text-blue-600"
-                                    : "text-blue-600/80 group-hover:text-blue-600"
+                                    ? "text-[#005FB1]"
+                                    : "text-[#005FB1]/80 group-hover:text-[#005FB1]"
                                 }`}
                               />
                               <span className="truncate">{modName}</span>
@@ -560,8 +560,8 @@ export function TentangPerusahaanPage({
                             <ArrowUpRight
                               className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
                                 isHighlighted
-                                  ? "text-blue-600"
-                                  : "text-slate-400 group-hover:text-blue-600"
+                                  ? "text-[#005FB1]"
+                                  : "text-slate-400 group-hover:text-[#005FB1]"
                               }`}
                             />
                           </Link>
@@ -576,7 +576,7 @@ export function TentangPerusahaanPage({
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
                             <CardMarker active={isHighlighted} />
-                            <CheckCircle2 className="h-4 w-4 shrink-0 text-blue-600" />
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#005FB1]" />
                             <span className="truncate">{modName}</span>
                           </span>
                         </div>
@@ -586,12 +586,12 @@ export function TentangPerusahaanPage({
                 )}
 
                 {s2.customizationNote && (
-                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-blue-200/70 bg-blue-50/45 p-4 text-xs leading-relaxed text-slate-600">
+                  <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#005FB1]/25 bg-[#005FB1]/[0.05] p-4 text-xs leading-relaxed text-slate-600">
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 h-4 w-1 shrink-0 rounded-full bg-blue-600"
+                      className="mt-0.5 h-4 w-1 shrink-0 rounded-full bg-[#005FB1]"
                     />
-                    <Layers className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                    <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#005FB1]" />
                     <p>{s2.customizationNote}</p>
                   </div>
                 )}
@@ -604,7 +604,7 @@ export function TentangPerusahaanPage({
                 <SectionHeading number={s3.number} heading={s3.heading} />
 
                 <p className="mt-5 flex items-center gap-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  <Users className="h-4 w-4 shrink-0 text-blue-600" />
+                  <Users className="h-4 w-4 shrink-0 text-[#005FB1]" />
                   <span>{s3.lead}</span>
                 </p>
 
@@ -622,7 +622,7 @@ export function TentangPerusahaanPage({
                           )}`}
                         >
                           <CardTopLine active={isHighlighted} />
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-blue-100 bg-blue-50">
+                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#005FB1]/15 bg-[#005FB1]/[0.06]">
                             <Image
                               src={member.avatar}
                               alt={uiText.memberAvatarAlt(member.name)}
@@ -637,14 +637,14 @@ export function TentangPerusahaanPage({
                             <h3
                               className={`text-sm font-extrabold transition-colors ${
                                 isHighlighted
-                                  ? "text-blue-700"
-                                  : "text-[#0B132B] group-hover:text-blue-700"
+                                  ? "text-[#005FB1]"
+                                  : "text-[#0B132B] group-hover:text-[#004c91]"
                               }`}
                             >
                               {member.name}
                             </h3>
                           </div>
-                          <p className="mt-0.5 pl-3 text-[11px] font-semibold text-blue-600">
+                          <p className="mt-0.5 pl-3 text-[11px] font-semibold text-[#005FB1]">
                             {member.role}
                           </p>
                           <p className="mt-1.5 pl-3 text-[11px] leading-relaxed text-slate-500">

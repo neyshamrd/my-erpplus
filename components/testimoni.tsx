@@ -24,7 +24,7 @@ type TestimoniSectionProps = {
 // Class ditulis lengkap agar tidak dihapus Tailwind saat build
 const accentMap: Record<string, string> = {
   emerald: "text-emerald-400",
-  blue: "text-blue-400",
+  blue: "text-[#4ea3ef]",
   cyan: "text-cyan-400",
   amber: "text-amber-400",
   purple: "text-purple-400",
@@ -92,7 +92,7 @@ export function TestimoniSection({ locale = "id" }: TestimoniSectionProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-          <span data-reveal className="mb-4 inline-flex items-center rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-400 sm:text-[11px]">
+          <span data-reveal className="mb-4 inline-flex items-center rounded-full border border-[#005FB1]/30 bg-[#005FB1]/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#4ea3ef] sm:text-[11px]">
             {data.badge}
           </span>
           <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
@@ -118,7 +118,7 @@ export function TestimoniSection({ locale = "id" }: TestimoniSectionProps) {
                     "--myerp-delay": `${index * STAGGER_MS}ms`,
                   } as React.CSSProperties
                 }
-                className="myerp-impact-card group flex cursor-default flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 px-4 py-6 text-center transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out last:col-span-2 hover:-translate-y-1 hover:border-blue-400/40 hover:bg-white/10 hover:shadow-[0_14px_34px_rgba(37,99,235,0.2)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:last:col-span-1"
+                className="myerp-impact-card group flex cursor-default flex-col items-center justify-center rounded-3xl border border-white/10 bg-white/5 px-4 py-6 text-center transition-[transform,background-color,border-color,box-shadow] duration-300 ease-out last:col-span-2 hover:-translate-y-1 hover:border-[#4ea3ef]/40 hover:bg-white/10 hover:shadow-[0_14px_34px_rgba(0,95,177,0.2)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:last:col-span-1"
               >
                 <p
                   className={`text-3xl font-bold tracking-tight transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:text-4xl ${valueColor}`}

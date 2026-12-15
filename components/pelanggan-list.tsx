@@ -175,12 +175,12 @@ function PelangganCard({
       href={href}
       scroll={false}
       onClick={jumpToTop}
-      className="group relative flex h-full min-h-[272px] cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+      className="group relative flex h-full min-h-[272px] cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#005FB1]/40 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40"
     >
       {/* Garis biru di sisi atas: muncul saat hover */}
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-blue-600 transition-transform duration-300 group-hover:scale-x-100"
+        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-[#005FB1] transition-transform duration-300 group-hover:scale-x-100"
       />
 
       {/* Baris atas: logo + label industri */}
@@ -207,7 +207,7 @@ function PelangganCard({
       </div>
 
       {/* Nama perusahaan */}
-      <h3 className="mt-5 text-base font-extrabold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-blue-700 sm:text-[17px]">
+      <h3 className="mt-5 text-base font-extrabold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-[#004c91] sm:text-[17px]">
         {profile.companyName}
       </h3>
 
@@ -223,7 +223,7 @@ function PelangganCard({
       </p>
 
       {/* Tautan */}
-      <span className="mt-auto inline-flex items-center gap-1.5 border-t border-slate-100 pt-4 text-[13px] font-semibold text-blue-600 transition-colors group-hover:text-blue-700">
+      <span className="mt-auto inline-flex items-center gap-1.5 border-t border-slate-100 pt-4 text-[13px] font-semibold text-[#005FB1] transition-colors group-hover:text-[#004c91]">
         {detailButton}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
       </span>
@@ -353,7 +353,7 @@ export function PelangganList({ locale = "id" }: { locale?: Locale }) {
               onChange={(e) => changeQuery(e.target.value)}
               placeholder={labels.searchPlaceholder}
               aria-label={labels.searchAriaLabel}
-              className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-10 text-sm text-slate-800 placeholder:text-xs placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-4 focus:ring-blue-100"
+              className="h-10 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-10 text-sm text-slate-800 placeholder:text-xs placeholder:text-slate-400 focus:border-[#005FB1]/60 focus:outline-none focus:ring-4 focus:ring-[#005FB1]/15"
             />
             {query.length > 0 && (
               <button
@@ -381,15 +381,15 @@ export function PelangganList({ locale = "id" }: { locale?: Locale }) {
             onClick={() => changeIndustry(ALL_INDUSTRIES)}
             className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-colors ${
               activeIndustry === ALL_INDUSTRIES
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                ? "border-[#005FB1] bg-[#005FB1] text-white"
+                : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
             }`}
           >
             {labels.allIndustriesLabel}
             <span
               className={`ml-1.5 ${
                 activeIndustry === ALL_INDUSTRIES
-                  ? "text-blue-100"
+                  ? "text-[#d8ecfd]"
                   : "text-slate-400"
               }`}
             >
@@ -408,14 +408,14 @@ export function PelangganList({ locale = "id" }: { locale?: Locale }) {
                 onClick={() => changeIndustry(industry)}
                 className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-colors ${
                   isActive
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                    ? "border-[#005FB1] bg-[#005FB1] text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
                 }`}
               >
                 {industry}
                 <span
                   className={`ml-1.5 ${
-                    isActive ? "text-blue-100" : "text-slate-400"
+                    isActive ? "text-[#d8ecfd]" : "text-slate-400"
                   }`}
                 >
                   {countByIndustry(profiles, industry)}
@@ -458,7 +458,7 @@ export function PelangganList({ locale = "id" }: { locale?: Locale }) {
                       onClick={() => goToPage(currentPage - 1)}
                       disabled={currentPage === 1}
                       aria-label={pagination.prevLabel}
-                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-600"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#005FB1]/40 hover:text-[#004c91] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-600"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -485,10 +485,10 @@ export function PelangganList({ locale = "id" }: { locale?: Locale }) {
                           onClick={() => goToPage(item)}
                           aria-label={`${pagination.pageLabel} ${item}`}
                           aria-current={isCurrent ? "page" : undefined}
-                          className={`flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 ${
+                          className={`flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-lg border px-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40 ${
                             isCurrent
-                              ? "border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-600/25"
-                              : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                              ? "border-[#005FB1] bg-[#005FB1] text-white shadow-sm shadow-[#005FB1]/25"
+                              : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
                           }`}
                         >
                           {item}
@@ -503,7 +503,7 @@ export function PelangganList({ locale = "id" }: { locale?: Locale }) {
                       onClick={() => goToPage(currentPage + 1)}
                       disabled={currentPage === totalPages}
                       aria-label={pagination.nextLabel}
-                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-600"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#005FB1]/40 hover:text-[#004c91] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:text-slate-600"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
@@ -530,7 +530,7 @@ export function PelangganList({ locale = "id" }: { locale?: Locale }) {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-blue-700"
+              className="mt-5 cursor-pointer rounded-lg bg-[#005FB1] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#004c91]"
             >
               {labels.resetButton}
             </button>

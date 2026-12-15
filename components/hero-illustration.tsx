@@ -343,7 +343,7 @@ export function HeroIllustration({
         className="absolute inset-[2%] -z-20"
         style={{
           backgroundImage:
-            "radial-gradient(rgba(37, 99, 235, 0.18) 1px, transparent 1px)",
+            "radial-gradient(rgba(0, 95, 177, 0.18) 1px, transparent 1px)",
           backgroundSize: "22px 22px",
           WebkitMaskImage:
             "radial-gradient(closest-side, #000 35%, transparent 100%)",
@@ -358,17 +358,17 @@ export function HeroIllustration({
       />
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-[52%] -z-10 h-[62%] w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-400/20 blur-3xl"
+        className="absolute left-1/2 top-[52%] -z-10 h-[62%] w-[50%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#005FB1]/15 blur-3xl"
       />
 
       {/* Dua cincin orbit tipis sebagai penegas fokus di sekitar orang */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-200/50"
+        className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#005FB1]/20"
       />
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-100/70"
+        className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#005FB1]/15"
       />
 
       {/* Floating card: 4 gambar dari /public/hero/ (1 kiri atas, 2 kanan atas, 3 kiri bawah, 4 kanan bawah) */}
@@ -419,7 +419,7 @@ export function HeroIllustration({
             {personFailed ? (
               <div
                 aria-hidden="true"
-                className="absolute inset-0 flex items-end justify-center text-blue-200"
+                className="absolute inset-0 flex items-end justify-center text-[#b5d9fa]"
               >
                 <User className="h-4/5 w-4/5" strokeWidth={1} />
               </div>
@@ -447,11 +447,11 @@ export function HeroIllustration({
         className="group absolute left-1/2 z-40 -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none"
         style={{ top: PLAY_TOP }}
       >
-        <span className="flex items-center gap-2.5 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 backdrop-blur-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-2xl group-hover:shadow-blue-600/20 group-focus-visible:ring-2 group-focus-visible:ring-blue-500 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600">
+        <span className="flex items-center gap-2.5 rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 shadow-xl shadow-slate-900/15 ring-1 ring-slate-900/10 backdrop-blur-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-2xl group-hover:shadow-[#005FB1]/20 group-focus-visible:ring-2 group-focus-visible:ring-[#005FB1] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#005FB1]">
             <span
               aria-hidden="true"
-              className="myerp-hero-ring absolute inset-0 rounded-full bg-blue-600/35"
+              className="myerp-hero-ring absolute inset-0 rounded-full bg-[#005FB1]/35"
             />
             <Play className="relative ml-0.5 h-4 w-4 fill-white text-white" />
           </span>

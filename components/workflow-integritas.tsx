@@ -34,7 +34,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 // Class ditulis lengkap agar tidak dihapus Tailwind saat build
 const accentMap: Record<string, string> = {
-  blue: "bg-blue-600",
+  blue: "bg-[#005FB1]",
   indigo: "bg-indigo-600",
   emerald: "bg-emerald-600",
   amber: "bg-amber-600",
@@ -53,7 +53,7 @@ export function WorkflowIntegritas({ locale = "id" }: WorkflowIntegritasProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-          <span data-reveal className="mb-4 inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-blue-600 sm:text-[11px]">
+          <span data-reveal className="mb-4 inline-flex items-center rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.06] px-3.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#005FB1] sm:text-[11px]">
             {data.badge}
           </span>
           <h2 data-reveal data-reveal-delay="1" className="text-2xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-3xl lg:text-4xl">
@@ -79,15 +79,15 @@ export function WorkflowIntegritas({ locale = "id" }: WorkflowIntegritasProps) {
                 onClick={() =>
                   setActiveId((prev) => (prev === item.id ? null : item.id))
                 }
-                className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 ${
+                className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#005FB1]/40 hover:shadow-[0_16px_32px_-14px_rgba(0,95,177,0.3)] active:scale-[0.985] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 ${
                   isSelected
-                    ? "-translate-y-1 border-blue-300 shadow-[0_16px_32px_-14px_rgba(37,99,235,0.3)]"
+                    ? "-translate-y-1 border-[#005FB1]/35 shadow-[0_16px_32px_-14px_rgba(0,95,177,0.3)]"
                     : "border-slate-200 shadow-[0_4px_20px_rgba(15,23,42,0.05)]"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none ${
+                  className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-[#005FB1] to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none ${
                     isSelected ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -98,7 +98,7 @@ export function WorkflowIntegritas({ locale = "id" }: WorkflowIntegritasProps) {
                   <Icon className="h-5 w-5" />
                 </span>
 
-                <h3 className="mb-3 text-base font-bold leading-snug tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-blue-700 sm:text-[17px]">
+                <h3 className="mb-3 text-base font-bold leading-snug tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-[#004c91] sm:text-[17px]">
                   {item.title}
                 </h3>
 

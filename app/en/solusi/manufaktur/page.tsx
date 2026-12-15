@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function SolusiManufakturPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900 font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-[#005FB1]/15 selection:text-[#002d57] font-sans antialiased">
       <Navbar />
 
       <div className="flex-1">

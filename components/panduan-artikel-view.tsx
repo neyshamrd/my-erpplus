@@ -278,7 +278,7 @@ export default function PanduanArtikelView({
       {/* 1. Section Artikel Utama & Artikel Populer di Bagian Atas */}
       {showSpotlightSection && heroFeaturedArticle && heroLoc && (
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:border-blue-200 hover:shadow-md lg:col-span-8">
+          <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:border-[#005FB1]/25 hover:shadow-md lg:col-span-8">
             <Link
               href={`${localizedDetailBase}/${heroFeaturedArticle.slug}`}
               className="relative block aspect-16/9 w-full overflow-hidden bg-slate-100"
@@ -288,7 +288,7 @@ export default function PanduanArtikelView({
                 alt={heroLoc.title}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
-              <span className="absolute top-5 left-5 rounded-lg bg-blue-600/95 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs backdrop-blur-xs">
+              <span className="absolute top-5 left-5 rounded-lg bg-[#005FB1]/95 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs backdrop-blur-xs">
                 {heroLoc.categoryLabel}
               </span>
               <span className="absolute right-5 bottom-5 inline-flex items-center gap-1.5 rounded-lg bg-slate-900/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
@@ -311,7 +311,7 @@ export default function PanduanArtikelView({
                 <h2 className="mt-4 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">
                   <Link
                     href={`${localizedDetailBase}/${heroFeaturedArticle.slug}`}
-                    className="transition-colors group-hover:text-blue-600"
+                    className="transition-colors group-hover:text-[#005FB1]"
                   >
                     {heroLoc.title}
                   </Link>
@@ -336,7 +336,7 @@ export default function PanduanArtikelView({
 
                 <Link
                   href={`${localizedDetailBase}/${heroFeaturedArticle.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#005FB1] transition-colors hover:text-[#004c91]"
                 >
                   {ui.readMore}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -362,10 +362,10 @@ export default function PanduanArtikelView({
                   return (
                     <div key={pop.id} className="py-6 first:pt-1 last:pb-1">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-                        <span className="font-bold text-blue-600">
+                        <span className="font-bold text-[#005FB1]">
                           0{idx + 1}.
                         </span>
-                        <span className="text-blue-700">
+                        <span className="text-[#005FB1]">
                           {popLoc.categoryLabel}
                         </span>
                         <span>•</span>
@@ -374,7 +374,7 @@ export default function PanduanArtikelView({
 
                       <Link
                         href={`${localizedDetailBase}/${pop.slug}`}
-                        className="mt-2.5 block text-sm font-bold leading-snug text-slate-900 transition-colors hover:text-blue-600"
+                        className="mt-2.5 block text-sm font-bold leading-snug text-slate-900 transition-colors hover:text-[#005FB1]"
                       >
                         {popLoc.title}
                       </Link>
@@ -388,16 +388,16 @@ export default function PanduanArtikelView({
               </div>
             </div>
 
-            <div className="mt-9 rounded-xl border border-blue-100 bg-blue-50/60 p-5">
-              <p className="text-xs font-semibold text-blue-900">
+            <div className="mt-9 rounded-xl border border-[#005FB1]/15 bg-[#005FB1]/[0.06] p-5">
+              <p className="text-xs font-semibold text-[#002d57]">
                 {ui.pillarEyebrow}
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-blue-800/80">
+              <p className="mt-2 text-xs leading-relaxed text-[#003c73]/80">
                 {ui.pillarDesc}
               </p>
               <Link
                 href={localizePath("/mengapa-myerpplus", locale)}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#005FB1] hover:text-[#003c73]"
               >
                 {ui.pillarCta}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -443,7 +443,7 @@ export default function PanduanArtikelView({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={ui.searchPlaceholder}
                 aria-label={ui.searchPlaceholder}
-                className="h-12 w-full rounded-xl border border-slate-200 bg-white pr-11 pl-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+                className="h-12 w-full rounded-xl border border-slate-200 bg-white pr-11 pl-11 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#005FB1] focus:ring-2 focus:ring-[#005FB1]/15 focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -461,7 +461,7 @@ export default function PanduanArtikelView({
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value as SortOrder)}
               aria-label={ui.sortAria}
-              className="h-12 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none"
+              className="h-12 rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-slate-700 focus:border-[#005FB1] focus:ring-2 focus:ring-[#005FB1]/15 focus:outline-none"
             >
               <option value="newest">{ui.sortNewest}</option>
               <option value="shortest">{ui.sortShortest}</option>
@@ -486,8 +486,8 @@ export default function PanduanArtikelView({
                 onClick={() => setSelectedCategory(category)}
                 className={`cursor-pointer rounded-full px-4.5 py-2.5 text-sm font-medium transition-all ${
                   isActive
-                    ? "bg-blue-600 text-white shadow-sm shadow-blue-600/20"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700"
+                    ? "bg-[#005FB1] text-white shadow-sm shadow-[#005FB1]/20"
+                    : "border border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:bg-[#005FB1]/[0.05] hover:text-[#004c91]"
                 }`}
               >
                 {getCategoryLabel(category, locale)}
@@ -514,7 +514,7 @@ export default function PanduanArtikelView({
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+              className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#005FB1] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#004c91]"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               {ui.resetFilters}
@@ -527,7 +527,7 @@ export default function PanduanArtikelView({
               return (
                 <article
                   key={article.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#005FB1]/25 hover:shadow-md"
                 >
                   <div>
                     <Link
@@ -560,7 +560,7 @@ export default function PanduanArtikelView({
                       <h3 className="mt-4 line-clamp-2 text-lg font-bold leading-snug text-slate-900">
                         <Link
                           href={`${localizedDetailBase}/${article.slug}`}
-                          className="transition-colors group-hover:text-blue-600"
+                          className="transition-colors group-hover:text-[#005FB1]"
                         >
                           {itemLoc.title}
                         </Link>
@@ -574,7 +574,7 @@ export default function PanduanArtikelView({
 
                   <div className="flex items-center justify-between border-t border-slate-100 px-7 py-5 sm:px-8">
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-bold text-blue-700">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#005FB1]/[0.06] text-[10px] font-bold text-[#005FB1]">
                         ME
                       </span>
                       <span className="truncate text-xs font-medium text-slate-600">
@@ -584,7 +584,7 @@ export default function PanduanArtikelView({
 
                     <Link
                       href={`${localizedDetailBase}/${article.slug}`}
-                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700"
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#005FB1] transition-colors hover:text-[#004c91]"
                     >
                       {ui.readMore}
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

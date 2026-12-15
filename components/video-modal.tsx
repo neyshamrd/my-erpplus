@@ -161,7 +161,7 @@ function VideoModal({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className="mt-5 rounded-lg bg-blue-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-blue-700"
+              className="mt-5 rounded-lg bg-[#005FB1] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#004c91]"
             >
               {data.closeLabel}
             </button>

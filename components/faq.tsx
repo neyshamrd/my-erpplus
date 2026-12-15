@@ -107,8 +107,8 @@ function FaqRow({
     <div
       className={`group rounded-xl border bg-white transition-all duration-300 motion-reduce:transition-none ${
         isOpen
-          ? "border-blue-300 shadow-[0_14px_32px_-16px_rgba(37,99,235,0.35)]"
-          : "border-slate-200 shadow-[0_1px_4px_rgba(15,23,42,0.04)] hover:border-blue-200 hover:shadow-md"
+          ? "border-[#005FB1]/35 shadow-[0_14px_32px_-16px_rgba(0,95,177,0.35)]"
+          : "border-slate-200 shadow-[0_1px_4px_rgba(15,23,42,0.04)] hover:border-[#005FB1]/25 hover:shadow-md"
       }`}
     >
       <h3>
@@ -118,13 +118,13 @@ function FaqRow({
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex w-full cursor-pointer items-center gap-3.5 px-4 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 sm:gap-4 sm:px-5"
+          className="flex w-full cursor-pointer items-center gap-3.5 px-4 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40 sm:gap-4 sm:px-5"
         >
           <span
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border font-mono text-[11px] font-bold transition-colors duration-300 ${
               isOpen
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-slate-300 bg-white text-slate-500 group-hover:border-blue-300 group-hover:text-blue-600"
+                ? "border-[#005FB1] bg-[#005FB1] text-white"
+                : "border-slate-300 bg-white text-slate-500 group-hover:border-[#005FB1]/40 group-hover:text-[#005FB1]"
             }`}
           >
             {String(number).padStart(2, "0")}
@@ -133,8 +133,8 @@ function FaqRow({
           <span
             className={`min-w-0 flex-1 text-sm font-bold leading-snug transition-colors duration-300 ${
               isOpen
-                ? "text-blue-700"
-                : "text-slate-900 group-hover:text-blue-700"
+                ? "text-[#005FB1]"
+                : "text-slate-900 group-hover:text-[#004c91]"
             }`}
           >
             {item.question}
@@ -143,8 +143,8 @@ function FaqRow({
           <span
             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
               isOpen
-                ? "rotate-180 bg-blue-600 text-white"
-                : "bg-slate-100 text-slate-500 group-hover:bg-blue-50 group-hover:text-blue-600"
+                ? "rotate-180 bg-[#005FB1] text-white"
+                : "bg-slate-100 text-slate-500 group-hover:bg-[#005FB1]/10 group-hover:text-[#005FB1]"
             }`}
           >
             <ChevronDown className="h-4 w-4" />
@@ -258,7 +258,7 @@ export function FaqPage({ locale = "id" }: { locale?: Locale }) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={data.searchPlaceholder}
                 aria-label={data.searchAriaLabel}
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-10 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-400 focus:outline-none focus:ring-4 focus:ring-blue-100"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-10 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#005FB1]/60 focus:outline-none focus:ring-4 focus:ring-[#005FB1]/15"
               />
               {query.length > 0 && (
                 <button
@@ -285,15 +285,15 @@ export function FaqPage({ locale = "id" }: { locale?: Locale }) {
                 onClick={() => setActiveCategory(ALL_CATEGORIES)}
                 className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-colors ${
                   activeCategory === ALL_CATEGORIES
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                    ? "border-[#005FB1] bg-[#005FB1] text-white"
+                    : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
                 }`}
               >
                 {data.allCategoriesLabel}
                 <span
                   className={`ml-1.5 ${
                     activeCategory === ALL_CATEGORIES
-                      ? "text-blue-100"
+                      ? "text-[#d8ecfd]"
                       : "text-slate-400"
                   }`}
                 >
@@ -312,14 +312,14 @@ export function FaqPage({ locale = "id" }: { locale?: Locale }) {
                     onClick={() => setActiveCategory(category.id)}
                     className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-colors ${
                       isActive
-                        ? "border-blue-600 bg-blue-600 text-white"
-                        : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                        ? "border-[#005FB1] bg-[#005FB1] text-white"
+                        : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
                     }`}
                   >
                     {category.label}
                     <span
                       className={`ml-1.5 ${
-                        isActive ? "text-blue-100" : "text-slate-400"
+                        isActive ? "text-[#d8ecfd]" : "text-slate-400"
                       }`}
                     >
                       {countByCategory(items, category.id)}
@@ -341,7 +341,7 @@ export function FaqPage({ locale = "id" }: { locale?: Locale }) {
                 <button
                   type="button"
                   onClick={toggleAll}
-                  className="cursor-pointer text-[11px] font-bold text-blue-600 transition-colors hover:text-blue-700"
+                  className="cursor-pointer text-[11px] font-bold text-[#005FB1] transition-colors hover:text-[#004c91]"
                 >
                   {allOpen ? data.collapseAllLabel : data.expandAllLabel}
                 </button>
@@ -375,7 +375,7 @@ export function FaqPage({ locale = "id" }: { locale?: Locale }) {
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="mt-5 cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-blue-700"
+                  className="mt-5 cursor-pointer rounded-lg bg-[#005FB1] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#004c91]"
                 >
                   {data.resetButton}
                 </button>
@@ -400,21 +400,21 @@ export function FaqPage({ locale = "id" }: { locale?: Locale }) {
                     <Link
                       key={card.id}
                       href={toLocalizedHref(card.href, locale)}
-                      className="group relative flex cursor-pointer items-start gap-3.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-[0_14px_28px_-14px_rgba(37,99,235,0.3)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                      className="group relative flex cursor-pointer items-start gap-3.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#005FB1]/40 hover:shadow-[0_14px_28px_-14px_rgba(0,95,177,0.3)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                     >
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#005FB1] to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
                       />
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#005FB1]/[0.06] text-[#005FB1] transition-colors duration-300 group-hover:bg-[#005FB1] group-hover:text-white">
                         <HelpIcon className="h-[18px] w-[18px]" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-bold text-slate-900 transition-colors duration-300 group-hover:text-blue-700">
+                          <span className="text-sm font-bold text-slate-900 transition-colors duration-300 group-hover:text-[#004c91]">
                             {card.title}
                           </span>
-                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-blue-600" />
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-[#005FB1]" />
                         </span>
                         <span className="mt-1 block text-xs leading-relaxed text-slate-500">
                           {card.description}

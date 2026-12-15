@@ -211,7 +211,7 @@ export function FlowchartModal({ open, onClose }: FlowchartModalProps) {
                 onKeyDown={(event) => onTabKeyDown(event, index)}
                 className={`shrink-0 whitespace-nowrap rounded-lg border px-3.5 py-2 text-xs font-bold ${
                   selected
-                    ? "border-blue-600 bg-blue-600 text-white"
+                    ? "border-[#005FB1] bg-[#005FB1] text-white"
                     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                 }`}
               >
@@ -266,7 +266,7 @@ export function FlowchartModal({ open, onClose }: FlowchartModalProps) {
                   key={step.tag + step.title}
                   className="rounded-2xl border border-slate-200 bg-white p-4"
                 >
-                  <span className="inline-block rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-blue-700">
+                  <span className="inline-block rounded bg-[#005FB1]/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide text-[#005FB1]">
                     {step.tag}
                   </span>
                   <h4 className="mt-2 text-[13px] font-bold leading-snug text-slate-900">

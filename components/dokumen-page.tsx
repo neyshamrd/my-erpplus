@@ -291,7 +291,7 @@ function VideoModal({
         </div>
 
         <div className="mt-4 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-wide text-blue-300">
+          <p className="text-[10px] font-bold uppercase tracking-wide text-[#7cbcf5]">
             {video.module}
           </p>
           <p className="mt-1 text-sm font-semibold text-white sm:text-base">
@@ -321,7 +321,7 @@ function VideoCard({
       type="button"
       onClick={() => onPlay(video)}
       aria-label={`${playLabel}: ${video.title}`}
-      className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+      className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#005FB1]/40 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005FB1]/40"
     >
       <span
         className="relative block aspect-video w-full bg-slate-900"
@@ -332,7 +332,7 @@ function VideoCard({
         }}
       >
         <span className="absolute inset-0 bg-slate-950/25 transition-colors duration-200 group-hover:bg-slate-950/10" />
-        <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-transform duration-200 group-hover:scale-110">
+        <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#005FB1] text-white shadow-lg transition-transform duration-200 group-hover:scale-110">
           <Play className="ml-0.5 h-5 w-5 fill-current" />
         </span>
 
@@ -347,7 +347,7 @@ function VideoCard({
         <span className="inline-flex max-w-full items-center self-start rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
           <span className="truncate">{video.module}</span>
         </span>
-        <span className="mt-3 block text-base font-extrabold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-blue-700">
+        <span className="mt-3 block text-base font-extrabold leading-snug tracking-tight text-slate-900 transition-colors group-hover:text-[#004c91]">
           {video.title}
         </span>
         <span className="mt-1.5 line-clamp-2 block text-[13px] leading-relaxed text-slate-500">
@@ -463,8 +463,8 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
               onClick={() => setSectionFilter("all")}
               className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
                 sectionFilter === "all"
-                  ? "border-blue-600 bg-blue-600 text-white shadow-xs"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                  ? "border-[#005FB1] bg-[#005FB1] text-white shadow-xs"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
               }`}
             >
               {docsConfig.allResourcesLabel}
@@ -476,8 +476,8 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
               onClick={() => setSectionFilter("flowchart")}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
                 sectionFilter === "flowchart"
-                  ? "border-blue-600 bg-blue-600 text-white shadow-xs"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                  ? "border-[#005FB1] bg-[#005FB1] text-white shadow-xs"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
               }`}
             >
               <GitBranch className="h-3.5 w-3.5" />
@@ -490,8 +490,8 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
               onClick={() => setSectionFilter("video")}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
                 sectionFilter === "video"
-                  ? "border-blue-600 bg-blue-600 text-white shadow-xs"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                  ? "border-[#005FB1] bg-[#005FB1] text-white shadow-xs"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
               }`}
             >
               <Video className="h-3.5 w-3.5" />
@@ -508,7 +508,7 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
             {/* Kartu dokumen lengkap */}
             <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_1px_4px_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
               <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#005FB1]/[0.06] text-[#005FB1]">
                   <FileText className="h-6 w-6" />
                 </span>
                 <div className="min-w-0">
@@ -527,7 +527,7 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
               <a
                 href={flow.downloadHref}
                 download
-                className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-xs font-bold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.6)] transition-all duration-200 hover:bg-blue-700"
+                className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#005FB1] px-5 py-3 text-xs font-bold text-white shadow-[0_10px_24px_-8px_rgba(0,95,177,0.6)] transition-all duration-200 hover:bg-[#004c91]"
               >
                 <Download className="h-4 w-4" />
                 {flow.downloadLabel}
@@ -560,8 +560,8 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
                       onClick={() => setActiveFlowId(item.id)}
                       className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-1.5 text-[11px] font-semibold transition-colors ${
                         isActive
-                          ? "border-blue-600 bg-blue-600 text-white"
-                          : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                          ? "border-[#005FB1] bg-[#005FB1] text-white"
+                          : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
                       }`}
                     >
                       {item.tab}
@@ -591,7 +591,7 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
                   <a
                     href={activeFlow.image}
                     download
-                    className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-700"
+                    className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 self-start rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:border-[#005FB1]/40 hover:text-[#004c91]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     {docsConfig.diagramDownloadLabel}
@@ -634,13 +634,13 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
                   {activeFlow.steps.map((step, index) => (
                     <div
                       key={`${activeFlow.id}-${step.tag}-${index}`}
-                      className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+                      className="group flex flex-col rounded-xl border border-slate-200 bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#005FB1]/40 hover:shadow-md"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white font-mono text-[11px] font-bold text-slate-600 transition-colors group-hover:border-blue-300 group-hover:text-blue-600">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white font-mono text-[11px] font-bold text-slate-600 transition-colors group-hover:border-[#005FB1]/40 group-hover:text-[#005FB1]">
                           {index + 1}
                         </span>
-                        <span className="inline-flex max-w-[75%] items-center rounded-md bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-700">
+                        <span className="inline-flex max-w-[75%] items-center rounded-md bg-[#005FB1]/[0.06] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#005FB1]">
                           <span className="truncate">{step.tag}</span>
                         </span>
                       </div>
@@ -687,15 +687,15 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
                         onClick={() => setActiveVideoModule(ALL_MODULES)}
                         className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-colors ${
                           activeVideoModule === ALL_MODULES
-                            ? "border-blue-600 bg-blue-600 text-white"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                            ? "border-[#005FB1] bg-[#005FB1] text-white"
+                            : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
                         }`}
                       >
                         {videoConfig.allModulesLabel}
                         <span
                           className={`ml-1.5 ${
                             activeVideoModule === ALL_MODULES
-                              ? "text-blue-100"
+                              ? "text-[#d8ecfd]"
                               : "text-slate-400"
                           }`}
                         >
@@ -714,14 +714,14 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
                             onClick={() => setActiveVideoModule(moduleName)}
                             className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-1 text-[11px] font-semibold transition-colors ${
                               isActive
-                                ? "border-blue-600 bg-blue-600 text-white"
-                                : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:text-blue-700"
+                                ? "border-[#005FB1] bg-[#005FB1] text-white"
+                                : "border-slate-200 bg-white text-slate-600 hover:border-[#005FB1]/40 hover:text-[#004c91]"
                             }`}
                           >
                             {moduleName}
                             <span
                               className={`ml-1.5 ${
-                                isActive ? "text-blue-100" : "text-slate-400"
+                                isActive ? "text-[#d8ecfd]" : "text-slate-400"
                               }`}
                             >
                               {countByModule(videos, moduleName)}
