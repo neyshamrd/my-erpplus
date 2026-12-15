@@ -102,21 +102,21 @@ export const siteConfig = {
             href: "/dokumen",
             iconName: "Download",
             color: "emerald",
-            description: "Temukan Video tutorial, flowchart ERP.",
+            description: "Video tutorial & flowchart ERP",
           },
           {
             title: "Panduan & Artikel",
             href: "/panduan",
             iconName: "BookOpen",
             color: "amber",
-            description: "Artikel, tips operasional, dan wawasan implementasi ERP.",
+            description: "Tips operasional & wawasan ERP",
           },
           {
             title: "FAQ & Pusat Bantuan",
             href: "/faq",
             iconName: "HelpCircle",
             color: "cyan",
-            description: "Jawaban atas pertanyaan umum seputar penggunaan sistem.",
+            description: "Tanya jawab penggunaan sistem",
           },
           // --- Grup "Pelanggan": Daftar Pelanggan + Studi Kasus ---
           {
@@ -124,7 +124,7 @@ export const siteConfig = {
             href: "/pelanggan/",
             iconName: "Users",
             color: "blue",
-            description: "Kenali perusahaan yang sudah memakai MyERP Plus.",
+            description: "Perusahaan pengguna MyERP Plus",
           },
           {
             // Alamat mengarah ke studi kasus pertama. `activePrefix` membuat menu ini
@@ -134,7 +134,7 @@ export const siteConfig = {
             activePrefix: "/studi-kasus/",
             iconName: "FileText",
             color: "orange",
-            description: "Baca penerapan MyERP Plus untuk 11 sektor industri.",
+            description: "Penerapan di 11 sektor industri",
           },
           // --- Grup "Tentang MyERP Plus" ---
           {
@@ -142,21 +142,21 @@ export const siteConfig = {
             href: "/tentang-myerpplus",
             iconName: "Building2",
             color: "teal",
-            description: "Informasi profil perusahaan, visi, dan dukungan tim.",
+            description: "Profil, visi & dukungan tim",
           },
           {
             title: "Mengapa MyERP Plus",
             href: "/mengapa-myerpplus",
             iconName: "Lightbulb",
             color: "amber",
-            description: "Alasan memilih MyERP Plus untuk operasional bisnis.",
+            description: "Keunggulan untuk operasional bisnis",
           },
           {
             title: "Hubungi Kami",
             href: "/hubungi-kami",
             iconName: "Phone",
             color: "blue",
-            description: "Hubungi tim kami dan kunjungi kantor MyERP Plus.",
+            description: "Kontak tim & lokasi kantor",
           },
         ],
       },
