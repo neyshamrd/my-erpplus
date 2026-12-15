@@ -609,7 +609,7 @@ export function TentangPerusahaanPage({
                 </p>
 
                 {s3.members && s3.members.length > 0 && (
-                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {s3.members.map((member) => {
                       const memberKey = `member-${member.name}`;
                       const isHighlighted = selectedSubKey === memberKey;
@@ -617,23 +617,30 @@ export function TentangPerusahaanPage({
                         <article
                           key={member.name}
                           {...selectableProps(s3.id, memberKey)}
-                          className={`${CARD_BASE} flex flex-col p-3.5 ${cardState(
+                          className={`${CARD_BASE} flex flex-col items-center p-5 text-center sm:p-6 ${cardState(
                             isHighlighted
                           )}`}
                         >
                           <CardTopLine active={isHighlighted} />
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-[#005FB1]/15 bg-[#005FB1]/[0.06]">
+                          <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full border-2 border-[#005FB1]/20 bg-[#005FB1]/[0.06] shadow-sm">
                             <Image
                               src={member.avatar}
                               alt={uiText.memberAvatarAlt(member.name)}
                               fill
-                              sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw"
-                              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                              sizes="128px"
+                              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                             />
                           </div>
 
-                          <div className="mt-4 flex items-center gap-2">
-                            <CardMarker active={isHighlighted} />
+                          <div className="mt-5 flex flex-col items-center gap-2">
+                            <span
+                              aria-hidden="true"
+                              className={`h-1 w-6 rounded-full transition-colors ${
+                                isHighlighted
+                                  ? "bg-[#005FB1]"
+                                  : "bg-[#005FB1]/25 group-hover:bg-[#005FB1]"
+                              }`}
+                            />
                             <h3
                               className={`text-sm font-extrabold transition-colors ${
                                 isHighlighted
@@ -644,10 +651,10 @@ export function TentangPerusahaanPage({
                               {member.name}
                             </h3>
                           </div>
-                          <p className="mt-0.5 pl-3 text-[11px] font-semibold text-[#005FB1]">
+                          <p className="mt-1 text-[11px] font-semibold text-[#005FB1]">
                             {member.role}
                           </p>
-                          <p className="mt-1.5 pl-3 text-[11px] leading-relaxed text-slate-500">
+                          <p className="mt-2.5 max-w-xs text-[11px] leading-relaxed text-slate-500">
                             {member.bio}
                           </p>
                         </article>
