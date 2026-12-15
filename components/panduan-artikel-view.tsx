@@ -35,6 +35,14 @@ const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
   All: { id: "Semua", en: "All" },
   "Keuangan & Pajak": { id: "Keuangan & Pajak", en: "Finance & Tax" },
   "Finance & Tax": { id: "Keuangan & Pajak", en: "Finance & Tax" },
+  "Keuangan & Akuntansi": {
+    id: "Keuangan & Akuntansi",
+    en: "Finance & Accounting",
+  },
+  "Finance & Accounting": {
+    id: "Keuangan & Akuntansi",
+    en: "Finance & Accounting",
+  },
   Manufaktur: { id: "Manufaktur", en: "Manufacturing" },
   Manufacturing: { id: "Manufaktur", en: "Manufacturing" },
   "Inventaris & Gudang": {
@@ -44,6 +52,38 @@ const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
   "Inventory & Warehouse": {
     id: "Inventaris & Gudang",
     en: "Inventory & Warehouse",
+  },
+  "Inventori & Operasional": {
+    id: "Inventori & Operasional",
+    en: "Inventory & Operations",
+  },
+  "Inventory & Operations": {
+    id: "Inventori & Operasional",
+    en: "Inventory & Operations",
+  },
+  "Integritas Proses Bisnis": {
+    id: "Integritas Proses Bisnis",
+    en: "Business Process Integrity",
+  },
+  "Business Process Integrity": {
+    id: "Integritas Proses Bisnis",
+    en: "Business Process Integrity",
+  },
+  "Strategi & Skalabilitas": {
+    id: "Strategi & Skalabilitas",
+    en: "Strategy & Scalability",
+  },
+  "Strategy & Scalability": {
+    id: "Strategi & Skalabilitas",
+    en: "Strategy & Scalability",
+  },
+  "Manajemen Operasional": {
+    id: "Manajemen Operasional",
+    en: "Operational Management",
+  },
+  "Operational Management": {
+    id: "Manajemen Operasional",
+    en: "Operational Management",
   },
   "Penjualan & Distribusi": {
     id: "Penjualan & Distribusi",
@@ -59,6 +99,19 @@ const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
 
 function getCategoryLabel(category: string, locale: Locale): string {
   return CATEGORY_LABELS[category]?.[locale] ?? category;
+}
+
+function getLocalizedAuthor(article: ArticleItem, locale: Locale): string {
+  const loc = getLocalizedArticle(article, locale) as {
+    author?: string;
+    authorEn?: string;
+  };
+  const raw = article as ArticleItem & { authorEn?: string };
+
+  if (locale === "en") {
+    return loc.authorEn || loc.author || raw.authorEn || article.author;
+  }
+  return loc.author || article.author;
 }
 
 function formatArticleDate(isoDate: string, locale: Locale): string {
@@ -165,6 +218,7 @@ export default function PanduanArtikelView({
 
     const list = articles.filter((item) => {
       const loc = getLocalizedArticle(item, locale);
+      const authorName = getLocalizedAuthor(item, locale);
       const matchesCategory =
         isAllCategory ||
         item.category === selectedCategory ||
@@ -182,6 +236,7 @@ export default function PanduanArtikelView({
         item.excerpt,
         loc.categoryLabel,
         item.category,
+        authorName,
         item.author,
         ...loc.tags,
         ...item.tags,
@@ -250,7 +305,7 @@ export default function PanduanArtikelView({
                     {formatArticleDate(heroFeaturedArticle.publishedAt, locale)}
                   </span>
                   <span>•</span>
-                  <span>{heroFeaturedArticle.author}</span>
+                  <span>{getLocalizedAuthor(heroFeaturedArticle, locale)}</span>
                 </div>
 
                 <h2 className="mt-4 text-xl font-bold leading-snug text-slate-900 sm:text-2xl">
@@ -523,7 +578,7 @@ export default function PanduanArtikelView({
                         ME
                       </span>
                       <span className="truncate text-xs font-medium text-slate-600">
-                        {article.author}
+                        {getLocalizedAuthor(article, locale)}
                       </span>
                     </div>
 

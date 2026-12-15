@@ -34,6 +34,20 @@ function formatArticleDate(isoDate: string, locale: Locale): string {
   }).format(parsed);
 }
 
+function toLocalizedHref(href: string, locale: Locale): string {
+  if (!href) return localizePath("/", locale);
+  if (
+    href.startsWith("http://") ||
+    href.startsWith("https://") ||
+    href.startsWith("mailto:") ||
+    href.startsWith("tel:") ||
+    href.startsWith("#")
+  ) {
+    return href;
+  }
+  return localizePath(href, locale);
+}
+
 export function ArticleDetailView({
   slug,
   locale = "id",
@@ -47,6 +61,7 @@ export function ArticleDetailView({
 
   const isEn = locale === "en";
   const loc = getLocalizedArticle(article, locale);
+  const localizedDetailBase = toLocalizedHref(baseDetailPath, locale);
   const { prev, next } = getAdjacentArtikel(article.slug);
   const prevLoc = prev ? getLocalizedArticle(prev, locale) : null;
   const nextLoc = next ? getLocalizedArticle(next, locale) : null;
@@ -75,14 +90,17 @@ export function ArticleDetailView({
     <article className="mx-auto w-full max-w-4xl px-5 sm:px-8 lg:px-10">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
-          href={baseDetailPath}
+          href={localizedDetailBase}
           className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition-colors hover:text-blue-600"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {ui.backLabel}
         </Link>
 
-        <CopyArticleLinkButton locale={locale} path={`${baseDetailPath}/${article.slug}`} />
+        <CopyArticleLinkButton
+          locale={locale}
+          path={`${localizedDetailBase}/${article.slug}`}
+        />
       </div>
 
       <header className="mt-8">
@@ -115,7 +133,7 @@ export function ArticleDetailView({
               ME
             </span>
             <span className="text-sm font-medium text-slate-700">
-              {article.author}
+              {loc.author}
             </span>
           </div>
 
@@ -240,7 +258,7 @@ export function ArticleDetailView({
       >
         {prev && prevLoc ? (
           <Link
-            href={`${baseDetailPath}/${prev.slug}`}
+            href={`${localizedDetailBase}/${prev.slug}`}
             className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-blue-300 hover:shadow-xs"
           >
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 group-hover:text-blue-600">
@@ -257,7 +275,7 @@ export function ArticleDetailView({
 
         {next && nextLoc ? (
           <Link
-            href={`${baseDetailPath}/${next.slug}`}
+            href={`${localizedDetailBase}/${next.slug}`}
             className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 text-left transition-all hover:border-blue-300 hover:shadow-xs sm:text-right"
           >
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 group-hover:text-blue-600 sm:justify-end">
@@ -285,7 +303,7 @@ export function ArticleDetailView({
             return (
               <Link
                 key={item.id}
-                href={`${baseDetailPath}/${item.slug}`}
+                href={`${localizedDetailBase}/${item.slug}`}
                 className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-all hover:border-blue-200 hover:shadow-xs"
               >
                 <div>

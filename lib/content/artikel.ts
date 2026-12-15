@@ -33,6 +33,8 @@ export interface ArticleItem {
   readingTimeEn?: string;
   publishedAt: string;
   author: string;
+  authorEn?: string;
+  authoren?: string;
   coverImage: string;
   coverAlt: string;
   coverAltEn?: string;
@@ -49,6 +51,7 @@ export interface ArticleItem {
 }
 
 const TEAM_AUTHOR = 'Tim Riset & Operasional MyERP PLus';
+const TEAM_AUTHOREN = "MyERP Plus Research and Operations Team";
 
 export const ARTIKEL_DATA: ArticleItem[] = [
   {
@@ -70,6 +73,8 @@ export const ARTIKEL_DATA: ArticleItem[] = [
     readingTimeEn: '4 min read',
     publishedAt: '2026-12-01',
     author: TEAM_AUTHOR,
+    authorEn: TEAM_AUTHOREN,
+    authoren: TEAM_AUTHOREN,
     coverImage: '/images/artikel/stok-gudang.jpg',
     coverAlt: 'Staf gudang memeriksa stok barang di rak',
     coverAltEn: 'Warehouse staff checking inventory on shelves',
@@ -217,6 +222,8 @@ export const ARTIKEL_DATA: ArticleItem[] = [
     readingTimeEn: '4 min read',
     publishedAt: '2026-12-03',
     author: TEAM_AUTHOR,
+    authorEn: TEAM_AUTHOREN,
+    authoren: TEAM_AUTHOREN,
     coverImage: '/images/artikel/data-tersebar.jpg',
     coverAlt: 'Staf administrasi bekerja dengan banyak spreadsheet di layar',
     coverAltEn: 'Administrative staff working with multiple spreadsheets on screen',
@@ -352,6 +359,8 @@ export const ARTIKEL_DATA: ArticleItem[] = [
     readingTimeEn: '4 min read',
     publishedAt: '2026-12-06',
     author: TEAM_AUTHOR,
+    authorEn: TEAM_AUTHOREN,
+    authoren: TEAM_AUTHOREN,
     coverImage: '/images/artikel/alur-integrasi.jpg',
     coverAlt: 'Tim manajemen berdiskusi strategi pertumbuhan bisnis',
     coverAltEn: 'Management team discussing business growth strategy',
@@ -483,6 +492,8 @@ export const ARTIKEL_DATA: ArticleItem[] = [
     readingTimeEn: '4 min read',
     publishedAt: '2026-12-09',
     author: TEAM_AUTHOR,
+    authorEn: TEAM_AUTHOREN,
+    authoren: TEAM_AUTHOREN,
     coverImage: '/images/artikel/sop-harian.jpg',
     coverAlt: 'Karyawan mencatat prosedur kerja harian di kantor',
     coverAltEn: 'Staff recording daily operational procedures in the office',
@@ -618,6 +629,8 @@ export const ARTIKEL_DATA: ArticleItem[] = [
     readingTimeEn: '5 min read',
     publishedAt: '2026-12-11',
     author: TEAM_AUTHOR,
+    authorEn: TEAM_AUTHOREN,
+    authoren: TEAM_AUTHOREN,
     coverImage: '/images/artikel/arus-kas-piutang.jpg',
     coverAlt: 'Laporan keuangan dan kalkulator di atas meja kerja',
     coverAltEn: 'Financial report and calculator on an office desk',
@@ -762,6 +775,7 @@ export function getLocalizedArticle(
   excerpt: string;
   categoryLabel: string;
   readingTime: string;
+  author: string;
   coverAlt: string;
   tags: string[];
   keyTakeaways: string[];
@@ -779,6 +793,9 @@ export function getLocalizedArticle(
         : getCategoryLabel(article.category, locale),
     readingTime:
       isEn && article.readingTimeEn ? article.readingTimeEn : article.readingTime,
+    author: isEn
+      ? article.authorEn || article.authoren || TEAM_AUTHOREN
+      : article.author,
     coverAlt: isEn && article.coverAltEn ? article.coverAltEn : article.coverAlt,
     tags:
       isEn && article.tagsEn && article.tagsEn.length > 0
