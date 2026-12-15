@@ -46,7 +46,7 @@ export default function Home() {
       <Footer locale="id" />
 
       {/* 11. Persistent Floating WhatsApp Conversion Trigger */}
-      <FloatingWhatsApp />
+      <FloatingWhatsApp locale="id"/>
     </div>
   );
 }

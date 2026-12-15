@@ -2,8 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 
-// Ikon WhatsApp (SVG langsung, tanpa impor dari brand-logos)
+interface FloatingWhatsAppProps {
+  locale?: Locale;
+}
+
 function WhatsAppGlyph({ className }: { className?: string }) {
   return (
     <svg
@@ -18,17 +22,40 @@ function WhatsAppGlyph({ className }: { className?: string }) {
   );
 }
 
-// Link WhatsApp langsung ke konsultan
-const WA_LINK =
-  "https://wa.me/6281192838899?text=Halo%20MyERP%20Plus%2C%20saya%20ingin%20berkonsultasi%20mengenai%20implementasi%20sistem%20ERP%20untuk%20perusahaan%20saya";
+const WA_PHONE = "6281192838899";
 
-export function FloatingWhatsApp() {
-  // Tombol back to top muncul setelah halaman digulir
+const UI_TEXT: Record<
+  Locale,
+  {
+    backToTopAria: string;
+    ctaLabel: string;
+    waAria: string;
+    waMessage: string;
+  }
+> = {
+  id: {
+    backToTopAria: "Kembali ke atas",
+    ctaLabel: "Hubungi Kami",
+    waAria: "Hubungi konsultan MyERP Plus lewat WhatsApp",
+    waMessage:
+      "Halo MyERP Plus, saya ingin berkonsultasi mengenai implementasi sistem ERP untuk perusahaan saya",
+  },
+  en: {
+    backToTopAria: "Back to top",
+    ctaLabel: "Contact Us",
+    waAria: "Contact a MyERP Plus consultant via WhatsApp",
+    waMessage:
+      "Hello MyERP Plus, I would like to consult about implementing an ERP system for my company",
+  },
+};
+
+export function FloatingWhatsApp({ locale = "id" }: FloatingWhatsAppProps) {
   const [showTop, setShowTop] = useState(false);
-  // Label "Hubungi Kami" terbuka saat kursor menyentuh atau tombol difokus
   const [expanded, setExpanded] = useState(false);
 
-  // Pantau posisi scroll
+  const t = UI_TEXT[locale];
+  const waLink = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(t.waMessage)}`;
+
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 300);
     onScroll();
@@ -36,7 +63,6 @@ export function FloatingWhatsApp() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Gulir halus ke atas (mengikuti pengaturan reduce motion pengguna)
   const scrollToTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
@@ -44,14 +70,13 @@ export function FloatingWhatsApp() {
 
   return (
     <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
-      {/* Tombol back to top: fade dan naik saat muncul */}
       <button
         type="button"
         onClick={scrollToTop}
-        aria-label="Kembali ke atas"
+        aria-label={t.backToTopAria}
         aria-hidden={!showTop}
         tabIndex={showTop ? 0 : -1}
-        className={`flex h-12 w-12 items-center justify-center rounded-full bg-[#0B132B] text-white shadow-lg shadow-slate-900/25 transition-all duration-300 motion-reduce:transition-none ${
+        className={`flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#0B132B] text-white shadow-lg shadow-slate-900/25 transition-all duration-300 motion-reduce:transition-none ${
           showTop
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-3 opacity-0"
@@ -60,31 +85,30 @@ export function FloatingWhatsApp() {
         <ArrowUp className="h-5 w-5" />
       </button>
 
-      {/* Tombol WhatsApp: ikon bulat + pill ramping "Hubungi Kami" yang slide keluar dari belakang ikon */}
       <a
-        href={WA_LINK}
+        href={waLink}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Hubungi konsultan MyERP Plus lewat WhatsApp"
+        aria-label={t.waAria}
         onMouseEnter={() => setExpanded(true)}
         onMouseLeave={() => setExpanded(false)}
         onFocus={() => setExpanded(true)}
         onBlur={() => setExpanded(false)}
         className="relative flex items-center"
       >
-        {/* Ikon bulat dengan cincin putih */}
         <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_18px_rgba(37,211,102,0.4)] ring-4 ring-white">
           <WhatsAppGlyph className="h-6 w-6 text-white" />
         </span>
 
-        {/* Pill ramping: menyelip di belakang ikon, slide terbuka ke kanan */}
         <span
           className={`relative z-0 overflow-hidden transition-all duration-500 ease-out motion-reduce:transition-none ${
-            expanded ? "-ml-6 max-w-[180px] opacity-100" : "ml-0 max-w-0 opacity-0"
+            expanded
+              ? "-ml-6 max-w-[180px] opacity-100"
+              : "ml-0 max-w-0 opacity-0"
           }`}
         >
           <span className="flex h-9 items-center whitespace-nowrap rounded-full bg-[#25D366] pl-8 pr-5 text-[13px] font-bold text-white shadow-md shadow-emerald-500/20">
-            Hubungi Kami
+            {t.ctaLabel}
           </span>
         </span>
       </a>
