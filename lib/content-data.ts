@@ -2232,6 +2232,22 @@ export const siteConfig = {
           "Memantau dan memindahkan stok antar gudang secara real time.",
         module: "Inventori",
       },
+            {
+        id: "tutorial-distribusi-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Mengelola Distribusi Barang",
+        description:
+          "Memantau dan memindahkan stok antar gudang secara real time.",
+        module: "Distribusi",
+      },
+            {
+        id: "tutorial-aset-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Manajemen Aset Tetap",
+        description:
+          "Pengelolaan Aset Perusahaan",
+        module: "Aset",
+      },
     ],
   },
 tentangPerusahaan: {
