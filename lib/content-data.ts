@@ -767,6 +767,7 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "fD_Q1zazW_E",
+          comingSoon: false,
         },
       },
       manufaktur: { 
@@ -839,7 +840,8 @@ export const siteConfig = {
           },
         ],
         video: {
-          youtubeId: "YNyfInLWsnc",
+          youtubeId: "mcRrpAWcxv0",
+          comingSoon: false,
         },
       },
       pembelian: {
@@ -916,6 +918,7 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
+          comingSoon: true,
         },
       },
       penjualan: {
@@ -992,6 +995,7 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
+          comingSoon: true,
         },
       },
       inventaris: {
@@ -1069,6 +1073,7 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
+          coomingSoon: false,
         },
       },
       aset: {
@@ -1139,6 +1144,7 @@ export const siteConfig = {
         ],
         video: {
           youtubeId: "YNyfInLWsnc",
+          comingSoon:true,
         },
       },
     },
@@ -2184,72 +2190,6 @@ export const siteConfig = {
     stepsTitle: "Tahapan Alur",
     stepsDescription: "Ringkasan setiap tahap pada diagram di atas.",
   },
-  videoTutorial: {
-    title: "Video Tutorial MyERP",
-    description:
-      "Pelajari cara menggunakan setiap modul MyERP lewat video panduan yang singkat dan mudah diikuti.",
-    allModulesLabel: "Semua Modul",
-    filterAriaLabel: "Filter video berdasarkan modul",
-    countText: "{shown} dari {total} video",
-    playLabel: "Putar video",
-    emptyTitle: "Video belum tersedia",
-    emptyText:
-      "Video tutorial sedang kami siapkan. Silakan kembali lagi nanti.",
-    ctaTitle: "Butuh pendampingan menggunakan modul ERP?",
-    ctaText:
-      "Tim kami siap membantu menjelaskan modul yang sesuai dengan alur bisnis Anda.",
-    ctaButton: "Jadwalkan Demo",
-    items: [
-      {
-        id: "tutorial-penjualan-dasar",
-        url: "https://youtu.be/fD_Q1zazW_E",
-        title: "Membuat Pesanan dan Faktur Penjualan",
-        description:
-          "Langkah membuat pesanan penjualan hingga faktur dalam satu alur.",
-        module: "Penjualan",
-      },
-      {
-        id: "tutorial-penjualan-laporan",
-        url: "https://youtu.be/fD_Q1zazW_E",
-        title: "Membaca Laporan Penjualan",
-        description:
-          "Cara melihat ringkasan dan detail penjualan per periode.",
-        module: "Penjualan",
-      },
-      {
-        id: "tutorial-pembelian-dasar",
-        url: "https://youtu.be/fD_Q1zazW_E",
-        title: "Proses Pengadaan Barang",
-        description:
-          "Dari permintaan pembelian sampai penerimaan barang di gudang.",
-        module: "Pembelian",
-      },
-      {
-        id: "tutorial-inventori-dasar",
-        url: "https://youtu.be/fD_Q1zazW_E",
-        title: "Mengelola Stok Multi-Lokasi",
-        description:
-          "Memantau dan memindahkan stok antar gudang secara real time.",
-        module: "Inventori",
-      },
-            {
-        id: "tutorial-distribusi-dasar",
-        url: "https://youtu.be/fD_Q1zazW_E",
-        title: "Mengelola Distribusi Barang",
-        description:
-          "Memantau dan memindahkan stok antar gudang secara real time.",
-        module: "Distribusi",
-      },
-            {
-        id: "tutorial-aset-dasar",
-        url: "https://youtu.be/fD_Q1zazW_E",
-        title: "Manajemen Aset Tetap",
-        description:
-          "Pengelolaan Aset Perusahaan",
-        module: "Aset",
-      },
-    ],
-  },
 tentangPerusahaan: {
     badge: "TENTANG MYERP PLUS",
     title: "Solusi ERP Berbasis Cloud yang Menciptakan Keunggulan Bisnis",
@@ -2374,6 +2314,78 @@ tentangPerusahaan: {
       secondaryLabel: "Hubungi Kami",
       secondaryHref: "/kontak",
     },
+  },
+  videoTutorial: {
+    title: "Video Tutorial MyERP",
+    description:
+      "Pelajari cara menggunakan setiap modul MyERP lewat video panduan yang singkat dan mudah diikuti.",
+    allModulesLabel: "Semua Modul",
+    filterAriaLabel: "Filter video berdasarkan modul",
+    countText: "{shown} dari {total} video",
+    playLabel: "Putar video",
+    emptyTitle: "Video belum tersedia",
+    emptyText:
+      "Video tutorial sedang kami siapkan. Silakan kembali lagi nanti.",
+    ctaTitle: "Butuh pendampingan menggunakan modul ERP?",
+    ctaText:
+      "Tim kami siap membantu menjelaskan modul yang sesuai dengan alur bisnis Anda.",
+    ctaButton: "Jadwalkan Demo",
+    items: [
+      {
+        id: "tutorial-penjualan-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Membuat Pesanan dan Faktur Penjualan",
+        description:
+          "Langkah membuat pesanan penjualan hingga faktur dalam satu alur.",
+        module: "Penjualan",
+        comingSoon: true,
+      },
+      {
+        id: "tutorial-penjualan-laporan",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Membaca Laporan Penjualan",
+        description:
+          "Cara melihat ringkasan dan detail penjualan per periode.",
+        module: "Penjualan",
+        comingSoon: true,
+      },
+      {
+        id: "tutorial-pembelian-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Proses Pengadaan Barang",
+        description:
+          "Dari permintaan pembelian sampai penerimaan barang di gudang.",
+        module: "Pembelian",
+        comingSoon: true,
+      },
+      {
+        id: "tutorial-inventori-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Mengelola Stok Multi-Lokasi",
+        description:
+          "Memantau dan memindahkan stok antar gudang secara real time.",
+        module: "Inventori",
+        comingSoon: true,
+      },
+      {
+        id: "tutorial-distribusi-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Mengelola Pengiriman dan Distribusi",
+        description:
+          "Mengatur jadwal pengiriman, surat jalan, hingga status penerimaan barang.",
+        module: "Distribusi",
+        comingSoon: true,
+      },
+      {
+        id: "tutorial-aset-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Mengelola Aset Tetap dan Penyusutan",
+        description:
+          "Mencatat aset perusahaan, pemindahan lokasi, dan perhitungan penyusutan.",
+        module: "Aset",
+        comingSoon: true,
+      },
+    ],
   },
   mengapaMyerpPlus: {
     badge: "MENGAPA MYERP PLUS",

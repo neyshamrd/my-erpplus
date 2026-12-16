@@ -710,8 +710,8 @@ export const siteConfigEn = {
     workflowTitle: "Workflow & Document Lifecycle",
     ctaTitle: "Discuss Module Requirements",
     ctaText:
-      "Schedule a live demonstration with the PT You profit Indonesia consulting team.",
-    demoButton: "30 Day Free Trial",
+      "Schedule a live demonstration with the PT You Profit Indonesia consulting team.",
+    demoButton: "30-Day Free Trial",
     backButton: "Back to Home",
     items: {
       finansial: {
@@ -719,11 +719,11 @@ export const siteConfigEn = {
         eyebrow: "01 • Accounting & Finance",
         title: "Finance & Accounting",
         description:
-          "Automated General Ledger without double entry. Centralized financial statements (P&L, Balance Sheet, Cash Flow) in real time & Indonesian tax compliance.",
+          "Automated General Ledger without double entry. Centralized financial statements (P&L, Balance Sheet, Cash Flow) in real time with Indonesian tax compliance.",
         image: "/modul/finansial-mockup.jpg",
         imageCaption:
           "General ledger reconciliation, profit & loss statements, and corporate tax compliance in one system.",
-        integrationLabel: "Cross Module Integration:",
+        integrationLabel: "Cross-Module Integration:",
         integration: [
           { text: "Automatically connected to " },
           { text: "Purchasing", highlight: true },
@@ -740,7 +740,7 @@ export const siteConfigEn = {
               "Every operational transaction from warehouse, purchasing, and sales posts accounting journals instantaneously.",
           },
           {
-            title: "Real Time Financial Statements",
+            title: "Real-Time Financial Statements",
             description:
               "Balance Sheet, Profit & Loss, Cash Flow, and General Ledger can be generated anytime without waiting for month-end posting.",
           },
@@ -755,7 +755,7 @@ export const siteConfigEn = {
               "Monitor aging schedules, multi-invoice settlements, and automated due-date payment reminders.",
           },
           {
-            title: "Multi Currency & FX Gain/Loss",
+            title: "Multi-Currency & FX Gain/Loss",
             description:
               "Foreign currency transaction tracking with automatic realized and unrealized exchange rate difference calculation.",
           },
@@ -768,8 +768,8 @@ export const siteConfigEn = {
         workflow: [
           "Operational Transaction (GRN / DO / Invoice)",
           "Automated Account Mapping Validation",
-          "Real Time General Ledger Posting",
-          "Audit Ready Financial & Tax Reports",
+          "Real-Time General Ledger Posting",
+          "Audit-Ready Financial & Tax Reports",
         ],
         previews: [
           {
@@ -784,18 +784,21 @@ export const siteConfigEn = {
           },
           { src: "/modul/preview/finance3.png" },
         ],
-        video: { youtubeId: "fD_Q1zazW_E" },
+        video: {
+          youtubeId: "fD_Q1zazW_E",
+          comingSoon: false,
+        },
       },
       manufaktur: {
         number: 2,
         eyebrow: "02 • Production & Manufacturing",
         title: "Manufacturing & Production",
         description:
-          "Manage production from Multi level BOM and Work in Progress (WIP) to Finished Goods (FG) with accurate actual COGS calculation.",
+          "Manage production from Multi-Level BOM and Work in Progress (WIP) to Finished Goods (FG) with accurate actual COGS calculation.",
         image: "/modul/production1-mockup.png",
         imageCaption:
           "From raw material planning to finished goods output with measurable actual production costs.",
-        integrationLabel: "Cross Module Integration:",
+        integrationLabel: "Cross-Module Integration:",
         integration: [
           { text: "Automatically connected to " },
           { text: "Raw Material Inventory", highlight: true },
@@ -804,14 +807,14 @@ export const siteConfigEn = {
         ],
         features: [
           {
-            title: "Multi Level BOM",
+            title: "Multi-Level BOM",
             description:
-              "Hierarchical bill of materials from finished goods and sub assemblies down to base components in one unified structure.",
+              "Hierarchical bill of materials from finished goods and sub-assemblies down to base components in one unified structure.",
           },
           {
             title: "Work Order & Routing",
             description:
-              "Production work orders with clear process sequences, work centers, and stage by stage completion status.",
+              "Production work orders with clear process sequences, work centers, and stage-by-stage completion status.",
           },
           {
             title: "Work in Progress (WIP) Monitoring",
@@ -853,7 +856,10 @@ export const siteConfigEn = {
           },
           { src: "/modul/preview/production3.png" },
         ],
-        video: { youtubeId: "YNyfInLWsnc" },
+        video: {
+          youtubeId: "mcRrpAWcxv0",
+          comingSoon: false,
+        },
       },
       pembelian: {
         number: 3,
@@ -864,7 +870,7 @@ export const siteConfigEn = {
         image: "/modul/purchasing-mockup.png",
         imageCaption:
           "Documented procurement from internal requisition through supplier invoice settlement.",
-        integrationLabel: "Cross Module Integration:",
+        integrationLabel: "Cross-Module Integration:",
         integration: [
           { text: "Automatically connected to " },
           { text: "Accounts Payable (AP)", highlight: true },
@@ -893,14 +899,14 @@ export const siteConfigEn = {
               "Supplier invoices automatically generate accounts payable entries with due-date schedules.",
           },
           {
-            title: "3 Way Matching",
+            title: "3-Way Matching",
             description:
               "Automated validation matching PO, GRN, and supplier invoice before payables are recognized.",
           },
           {
             title: "Tiered Approvals",
             description:
-              "Multi level procurement approvals aligned with your company’s authorization matrix.",
+              "Multi-level procurement approvals aligned with your company’s authorization matrix.",
           },
         ],
         workflow: [
@@ -915,7 +921,10 @@ export const siteConfigEn = {
           { src: "/modul/preview/purchasing3.png" },
           { src: "/modul/preview/purchasing4.png" },
         ],
-        video: { youtubeId: "YNyfInLWsnc" },
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          comingSoon: true,
+        },
       },
       penjualan: {
         number: 4,
@@ -926,7 +935,7 @@ export const siteConfigEn = {
         image: "/modul/sales-mockup.png",
         imageCaption:
           "From quotation to collection, everything stays synced with stock and receivables in real time.",
-        integrationLabel: "Cross Module Integration:",
+        integrationLabel: "Cross-Module Integration:",
         integration: [
           { text: "Automatically connected to " },
           { text: "Accounts Receivable (AR)", highlight: true },
@@ -952,7 +961,7 @@ export const siteConfigEn = {
           {
             title: "Sales Invoice (SI)",
             description:
-              "Invoices generated directly from Delivery Orders to record receivables without re keying.",
+              "Invoices generated directly from Delivery Orders to record receivables without re-keying.",
           },
           {
             title: "Receivables & Aging (AR)",
@@ -972,33 +981,44 @@ export const siteConfigEn = {
           "Sales Invoice (SI) & Receivables",
         ],
         previews: [
-          { src: "/modul/preview/sales1.png", alt: "Sales order list", caption: "" },
-          { src: "/modul/preview/sales2.png", alt: "Customer AR aging", caption: "" },
+          {
+            src: "/modul/preview/sales1.png",
+            alt: "Sales order list",
+            caption: "",
+          },
+          {
+            src: "/modul/preview/sales2.png",
+            alt: "Customer AR aging",
+            caption: "",
+          },
           { src: "/modul/preview/sales3.png" },
           { src: "/modul/preview/sales4.png" },
         ],
-        video: { youtubeId: "YNyfInLWsnc" },
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          comingSoon: true,
+        },
       },
       inventaris: {
         number: 5,
         eyebrow: "05 • Inventory & Warehouse",
         title: "Inventory & Warehouse",
         description:
-          "Multi-warehouse stock tracking, production lot/batch management, inter branch transfers, and physical stock opname for full accuracy.",
+          "Multi-warehouse stock tracking, production lot/batch management, inter-branch transfers, and physical stock opname for full accuracy.",
         image: "/modul/inventory-mockup.jpg",
         imageCaption:
           "Accurate stock balances across every warehouse and branch, updated on every transaction.",
-        integrationLabel: "Cross Module Integration:",
+        integrationLabel: "Cross-Module Integration:",
         integration: [
           { text: "Automatically connected to " },
           { text: "Manufacturing", highlight: true },
           { text: " & " },
           { text: "Procurement", highlight: true },
-          { text: " (Real Time Stock Balance Updates)" },
+          { text: " (Real-Time Stock Balance Updates)" },
         ],
         features: [
           {
-            title: "Multi Warehouse Stock",
+            title: "Multi-Warehouse Stock",
             description:
               "Track separate stock balances per warehouse and branch, viewable centrally or per location.",
           },
@@ -1008,9 +1028,9 @@ export const siteConfigEn = {
               "Full lot and production batch traceability from goods receipt through customer delivery.",
           },
           {
-            title: "Inter Warehouse Transfer",
+            title: "Inter-Warehouse Transfer",
             description:
-              "Inter branch and inter warehouse stock movements tracked with in transit status.",
+              "Inter-branch and inter-warehouse stock movements tracked with in-transit status.",
           },
           {
             title: "Stock Opname",
@@ -1023,7 +1043,7 @@ export const siteConfigEn = {
               "Value inventory using FIFO or Average costing aligned with your accounting policy.",
           },
           {
-            title: "Real Time Stock Cards",
+            title: "Real-Time Stock Cards",
             description:
               "Inbound/outbound history and live balances available anytime without manual spreadsheets.",
           },
@@ -1031,16 +1051,27 @@ export const siteConfigEn = {
         workflow: [
           "Goods Receipt (GRN) & Production Output",
           "Lot/Batch Recording per Warehouse",
-          "Inter Warehouse Transfer & Delivery (DO)",
+          "Inter-Warehouse Transfer & Delivery (DO)",
           "Stock Opname & Balance Reconciliation",
         ],
         previews: [
-          { src: "/modul/preview/inventory1.png", alt: "Stock balance per warehouse", caption: "" },
-          { src: "/modul/preview/inventory2.png", alt: "Stock card", caption: "" },
+          {
+            src: "/modul/preview/inventory1.png",
+            alt: "Stock balance per warehouse",
+            caption: "",
+          },
+          {
+            src: "/modul/preview/inventory2.png",
+            alt: "Stock card",
+            caption: "",
+          },
           { src: "/modul/preview/inventory3.png" },
           { src: "/modul/preview/inventory4.png" },
         ],
-        video: { youtubeId: "YNyfInLWsnc" },
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          comingSoon: false,
+        },
       },
       aset: {
         number: 6,
@@ -1051,7 +1082,7 @@ export const siteConfigEn = {
         image: "/modul/aset-mockup.jpg",
         imageCaption:
           "Every company asset registered, automatically depreciated, and continuously valued.",
-        integrationLabel: "Cross Module Integration:",
+        integrationLabel: "Cross-Module Integration:",
         integration: [
           { text: "Automatically connected to " },
           { text: "Depreciation Accounting Journals", highlight: true },
@@ -1087,7 +1118,7 @@ export const siteConfigEn = {
           {
             title: "Asset Transfer & Disposal",
             description:
-              "Location transfers, sales, or write offs recorded complete with accounting journal impact.",
+              "Location transfers, sales, or write-offs recorded complete with accounting journal impact.",
           },
         ],
         workflow: [
@@ -1097,10 +1128,21 @@ export const siteConfigEn = {
           "Maintenance & Asset Valuation",
         ],
         previews: [
-          { src: "/modul/preview/aset1.png", alt: "Asset register list", caption: "" },
-          { src: "/modul/preview/aset2.png", alt: "Depreciation schedule", caption: "" },
+          {
+            src: "/modul/preview/aset1.png",
+            alt: "Asset register list",
+            caption: "",
+          },
+          {
+            src: "/modul/preview/aset2.png",
+            alt: "Depreciation schedule",
+            caption: "",
+          },
         ],
-        video: { youtubeId: "YNyfInLWsnc" },
+        video: {
+          youtubeId: "YNyfInLWsnc",
+          comingSoon: true,
+        },
       },
     },
   },
@@ -2153,6 +2195,7 @@ export const siteConfigEn = {
         description:
           "Step-by-step flow from creating a sales order to issuing an invoice.",
         module: "Sales",
+        comingSoon: true,
       },
       {
         id: "tutorial-penjualan-laporan",
@@ -2161,6 +2204,7 @@ export const siteConfigEn = {
         description:
           "How to review sales summaries and detailed breakdowns per period.",
         module: "Sales",
+        comingSoon: true,
       },
       {
         id: "tutorial-pembelian-dasar",
@@ -2169,6 +2213,7 @@ export const siteConfigEn = {
         description:
           "From purchase request through warehouse goods receipt.",
         module: "Purchasing",
+        comingSoon: true,
       },
       {
         id: "tutorial-inventori-dasar",
@@ -2177,6 +2222,25 @@ export const siteConfigEn = {
         description:
           "Monitor and transfer stock across warehouses in real time.",
         module: "Inventory",
+        comingSoon: true,
+      },
+      {
+        id: "tutorial-distribusi-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Managing Shipments and Distribution",
+        description:
+          "Coordinate delivery schedules, delivery notes, and goods receipt status.",
+        module: "Distribution",
+        comingSoon: true,
+      },
+      {
+        id: "tutorial-aset-dasar",
+        url: "https://youtu.be/fD_Q1zazW_E",
+        title: "Managing Fixed Assets and Depreciation",
+        description:
+          "Record company assets, track location transfers, and calculate depreciation.",
+        module: "Assets",
+        comingSoon: true,
       },
     ],
   },

@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
+  Clock,
   Download,
   FileText,
   GitBranch,
@@ -60,6 +61,8 @@ type TutorialVideoInput = {
   module: string;
   /** Opsional, contoh: "5:30" */
   duration?: string;
+  /** Jika true, video belum aktif diputar dan menampilkan label "Segera" / "Coming Soon" */
+  comingSoon?: boolean;
 };
 
 type TutorialVideo = {
@@ -69,6 +72,7 @@ type TutorialVideo = {
   description: string;
   module: string;
   duration?: string;
+  comingSoon: boolean;
 };
 
 type VideoTutorialConfig = {
@@ -167,6 +171,7 @@ function buildVideos(videoConfig: VideoTutorialConfig): TutorialVideo[] {
         description: item.description,
         module: item.module,
         duration: item.duration,
+        comingSoon: Boolean(item.comingSoon),
       },
     ];
   });
@@ -309,13 +314,61 @@ function VideoModal({
 
 function VideoCard({
   video,
+  locale,
   playLabel,
   onPlay,
 }: {
   video: TutorialVideo;
+  locale: Locale;
   playLabel: string;
   onPlay: (video: TutorialVideo) => void;
 }) {
+  const comingSoonLabel = locale === "en" ? "Coming Soon" : "Segera";
+  const thumbnailUrl = `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`;
+
+  if (video.comingSoon) {
+    return (
+      <div
+        aria-disabled="true"
+        className="flex h-full w-full cursor-not-allowed select-none flex-col overflow-hidden rounded-xl border border-slate-200 bg-white text-left opacity-95"
+      >
+        <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
+          <div
+            className="absolute inset-0 scale-105 bg-cover bg-center blur-sm brightness-75"
+            style={{ backgroundImage: `url(${thumbnailUrl})` }}
+          />
+          <div className="absolute inset-0 bg-slate-950/35" />
+
+          <div className="relative z-10 flex h-full w-full items-center justify-center px-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-slate-950/75 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm backdrop-blur-xs">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#7cbcf5]" />
+              <span>{comingSoonLabel}</span>
+            </span>
+          </div>
+
+          {video.duration && (
+            <span className="absolute bottom-2.5 right-2.5 z-10 rounded-md bg-black/70 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white/90">
+              {video.duration}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-1 flex-col p-5">
+          <span className="inline-flex max-w-full items-center self-start rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+            <span className="truncate">{video.module}</span>
+          </span>
+
+          <h3 className="mt-3 text-base font-extrabold leading-snug tracking-tight text-slate-800">
+            {video.title}
+          </h3>
+          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-slate-500">
+            {video.description}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <button
       type="button"
@@ -326,7 +379,7 @@ function VideoCard({
       <span
         className="relative block aspect-video w-full bg-slate-900"
         style={{
-          backgroundImage: `url(https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg)`,
+          backgroundImage: `url(${thumbnailUrl})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -751,8 +804,11 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
                     <VideoCard
                       key={video.id}
                       video={video}
+                      locale={locale}
                       playLabel={videoConfig.playLabel}
-                      onPlay={setPlaying}
+                      onPlay={(selected) => {
+                        if (!selected.comingSoon) setPlaying(selected);
+                      }}
                     />
                   ))}
                 </div>
@@ -792,7 +848,7 @@ export function DokumenPage({ locale = "id" }: DokumenPageProps) {
         />
       )}
 
-      {playing && (
+      {playing && !playing.comingSoon && (
         <VideoModal
           video={playing}
           closeLabel={flow.closeLabel}

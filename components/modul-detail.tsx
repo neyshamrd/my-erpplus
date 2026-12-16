@@ -13,6 +13,7 @@ import Image from "next/image";
 import {
   ChevronLeft,
   ChevronRight,
+  Clock,
   Download,
   Maximize2,
   Play,
@@ -35,6 +36,8 @@ type ModulVideo = {
   youtubeId: string;
   /** Opsional: hanya dipakai untuk aksesibilitas (tidak ditampilkan di layar) */
   title?: string;
+  /** Jika true, video belum tersedia dan ditampilkan dengan status Coming Soon / Segera */
+  comingSoon?: boolean;
 };
 
 type ModulDetailData = {
@@ -53,8 +56,8 @@ type ModulDetailData = {
   /** Opsional: video presentasi/tutorial */
   video?: ModulVideo;
   /**
-   * Opsional: ID flowchart (lihat `flowchart.modules[].id` di content-data.ts).
-   * Isi hanya jika flowchart tidak otomatis cocok dengan modul ini.
+- Opsional: ID flowchart (lihat `flowchart.modules[].id` di content-data.ts).
+- Isi hanya jika flowchart tidak otomatis cocok dengan modul ini.
    */
   flowchartId?: string;
 };
@@ -90,6 +93,8 @@ type UiText = {
   zoomImageAria: string;
   videoTitle: string;
   clickToPlay: string;
+  comingSoonLabel: string;
+  comingSoonHint: string;
   playVideoAria: (title: string) => string;
   videoFallbackTitle: (moduleTitle: string) => string;
   zoomDiagramAria: string;
@@ -108,6 +113,8 @@ const UI_TEXT: Record<Locale, UiText> = {
     zoomImageAria: "Perbesar gambar",
     videoTitle: "Video Presentasi",
     clickToPlay: "Klik untuk memutar video",
+    comingSoonLabel: "Segera",
+    comingSoonHint: "Video presentasi modul sedang disiapkan",
     playVideoAria: (title) => `Putar ${title}`,
     videoFallbackTitle: (moduleTitle) => `Video presentasi ${moduleTitle}`,
     zoomDiagramAria: "Perbesar diagram flowchart",
@@ -124,6 +131,8 @@ const UI_TEXT: Record<Locale, UiText> = {
     zoomImageAria: "Enlarge image",
     videoTitle: "Presentation Video",
     clickToPlay: "Click to play video",
+    comingSoonLabel: "Coming Soon",
+    comingSoonHint: "Module presentation video is being prepared",
     playVideoAria: (title) => `Play ${title}`,
     videoFallbackTitle: (moduleTitle) => `${moduleTitle} presentation video`,
     zoomDiagramAria: "Enlarge flowchart diagram",
@@ -188,11 +197,11 @@ const FLOWCHART_KEYWORDS: Record<string, string[]> = {
 };
 
 /**
- * Mencari flowchart yang sesuai dengan modul yang sedang dibuka.
- * Urutan pencocokan:
- * 1. Field opsional `flowchartId` pada data modul
- * 2. ID flowchart sama dengan slug modul
- * 3. Kata kunci pada slug dan judul modul
+- Mencari flowchart yang sesuai dengan modul yang sedang dibuka.
+- Urutan pencocokan:
+- 1. Field opsional `flowchartId` pada data modul
+- 2. ID flowchart sama dengan slug modul
+- 3. Kata kunci pada slug dan judul modul
  */
 function findFlowchart(
   slug: string,
@@ -528,6 +537,7 @@ function ModulMedia({
   const total = previews.length;
   const hasPreview = total > 0;
   const hasVideo = Boolean(video && video.youtubeId);
+  const isComingSoon = Boolean(video?.comingSoon);
   const safeIndex = hasPreview ? Math.min(index, total - 1) : 0;
   const current = hasPreview ? previews[safeIndex] : null;
 
@@ -542,6 +552,10 @@ function ModulMedia({
     hasPreview && hasVideo
       ? "grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2"
       : "grid max-w-3xl grid-cols-1 gap-6";
+
+  const thumbnailUrl = video
+    ? `https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`
+    : "";
 
   return (
     <section className={gridClass}>
@@ -643,32 +657,60 @@ function ModulMedia({
             {t.videoTitle}
           </h2>
 
-          <div className="group/video mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#005FB1]/25 hover:shadow-[0_18px_40px_-16px_rgba(0,95,177,0.35)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
-            <button
-              type="button"
-              onClick={() => setVideoOpen(true)}
-              aria-label={t.playVideoAria(
-                video.title ?? t.videoFallbackTitle(moduleTitle)
-              )}
-              className="group relative aspect-video w-full cursor-pointer bg-slate-900"
-              style={{
-                backgroundImage: `url(https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg)`,
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
+          {isComingSoon ? (
+            <div
+              aria-disabled="true"
+              className="mt-5 flex flex-1 cursor-not-allowed select-none flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white opacity-95"
             >
-              <span className="absolute inset-0 bg-slate-950/30 transition-colors group-hover:bg-slate-950/15" />
-              <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#005FB1] text-white shadow-xl transition-all duration-200 group-hover:scale-110 group-hover:shadow-[0_0_0_10px_rgba(0,95,177,0.22)]">
-                <Play className="ml-0.5 h-6 w-6 fill-current" />
-              </span>
-            </button>
+              <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
+                <div
+                  className="absolute inset-0 scale-105 bg-cover bg-center blur-sm brightness-75"
+                  style={{ backgroundImage: `url(${thumbnailUrl})` }}
+                />
+                <div className="absolute inset-0 bg-slate-950/35" />
 
-            <div className="flex flex-1 items-center justify-center px-4 py-3">
-              <p className="text-center text-[11px] text-slate-400 transition-colors duration-200 group-hover/video:text-[#005FB1]">
-                {t.clickToPlay}
-              </p>
+                <div className="relative z-10 flex h-full w-full items-center justify-center px-4">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-slate-950/75 px-3.5 py-1.5 text-[11px] font-bold text-white shadow-sm backdrop-blur-xs">
+                    <Clock className="h-3.5 w-3.5 shrink-0 text-[#7cbcf5]" />
+                    <span>{t.comingSoonLabel}</span>
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-1 items-center justify-center px-4 py-3">
+                <p className="text-center text-[11px] text-slate-400">
+                  {t.comingSoonHint}
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="group/video mt-5 flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#005FB1]/25 hover:shadow-[0_18px_40px_-16px_rgba(0,95,177,0.35)] active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100">
+              <button
+                type="button"
+                onClick={() => setVideoOpen(true)}
+                aria-label={t.playVideoAria(
+                  video.title ?? t.videoFallbackTitle(moduleTitle)
+                )}
+                className="group relative aspect-video w-full cursor-pointer bg-slate-900"
+                style={{
+                  backgroundImage: `url(${thumbnailUrl})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
+                <span className="absolute inset-0 bg-slate-950/30 transition-colors group-hover:bg-slate-950/15" />
+                <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#005FB1] text-white shadow-xl transition-all duration-200 group-hover:scale-110 group-hover:shadow-[0_0_0_10px_rgba(0,95,177,0.22)]">
+                  <Play className="ml-0.5 h-6 w-6 fill-current" />
+                </span>
+              </button>
+
+              <div className="flex flex-1 items-center justify-center px-4 py-3">
+                <p className="text-center text-[11px] text-slate-400 transition-colors duration-200 group-hover/video:text-[#005FB1]">
+                  {t.clickToPlay}
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -683,7 +725,7 @@ function ModulMedia({
         />
       )}
 
-      {videoOpen && hasVideo && video && (
+      {videoOpen && hasVideo && video && !isComingSoon && (
         <VideoModal
           video={video}
           fallbackTitle={t.videoFallbackTitle(moduleTitle)}
