@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -150,11 +151,14 @@ export function ArticleDetailView({
         </div>
       </header>
 
-      <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
-        <img
+      <div className="relative mt-8 aspect-16/9 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+        <Image
           src={article.coverImage}
-          alt={loc.title}
-          className="aspect-16/9 w-full object-cover"
+          alt={loc.coverAlt || loc.title}
+          fill
+          priority
+          sizes="(min-width: 1024px) 896px, 100vw"
+          className="object-cover"
         />
       </div>
 
@@ -307,11 +311,15 @@ export function ArticleDetailView({
                 className="group flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-all hover:border-[#005FB1]/25 hover:shadow-xs"
               >
                 <div>
-                  <img
-                    src={item.coverImage}
-                    alt={itemLoc.title}
-                    className="aspect-16/9 w-full object-cover"
-                  />
+                  <div className="relative aspect-16/9 w-full overflow-hidden">
+                    <Image
+                      src={item.coverImage}
+                      alt={itemLoc.coverAlt || itemLoc.title}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="p-5">
                     <span className="text-[11px] font-semibold text-[#005FB1]">
                       {itemLoc.categoryLabel}

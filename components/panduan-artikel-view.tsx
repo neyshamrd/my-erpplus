@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Search,
@@ -283,10 +284,13 @@ export default function PanduanArtikelView({
               href={`${localizedDetailBase}/${heroFeaturedArticle.slug}`}
               className="relative block aspect-16/9 w-full overflow-hidden bg-slate-100"
             >
-              <img
+              <Image
                 src={heroFeaturedArticle.coverImage}
-                alt={heroLoc.title}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                alt={heroLoc.coverAlt || heroLoc.title}
+                fill
+                priority
+                sizes="(min-width: 1024px) 66vw, 100vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
               <span className="absolute top-5 left-5 rounded-lg bg-[#005FB1]/95 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs backdrop-blur-xs">
                 {heroLoc.categoryLabel}
@@ -534,10 +538,12 @@ export default function PanduanArtikelView({
                       href={`${localizedDetailBase}/${article.slug}`}
                       className="relative block aspect-16/10 w-full overflow-hidden bg-slate-100"
                     >
-                      <img
+                      <Image
                         src={article.coverImage}
-                        alt={itemLoc.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        alt={itemLoc.coverAlt || itemLoc.title}
+                        fill
+                        sizes="(min-width: 768px) 33vw, 100vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute top-4 left-4 rounded-lg bg-slate-900/75 px-3.5 py-1 text-xs font-medium text-white backdrop-blur-xs">
                         {itemLoc.categoryLabel}

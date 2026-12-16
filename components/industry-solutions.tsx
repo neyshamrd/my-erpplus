@@ -157,7 +157,7 @@ export function IndustrySolutions({ locale = "id" }: IndustrySolutionsProps) {
                 >
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={item.title}
                     fill
                     sizes="(min-width: 1024px) 80vw, 100vw"
                     className="object-cover"

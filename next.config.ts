@@ -3,6 +3,7 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   images: {
+    contentDispositionType: "inline",
     remotePatterns: [
       {
         protocol: "https",
@@ -25,6 +26,38 @@ const nextConfig: NextConfig = {
   //   },
   // },
   partialPrefetching: true,
+  async headers() {
+    return [
+      {
+        source: "/:path*.webp",
+        headers: [
+          { key: "Content-Disposition", value: "inline" },
+          { key: "Content-Type", value: "image/webp" },
+        ],
+      },
+      {
+        source: "/:path*.png",
+        headers: [
+          { key: "Content-Disposition", value: "inline" },
+          { key: "Content-Type", value: "image/png" },
+        ],
+      },
+      {
+        source: "/:path*.jpg",
+        headers: [
+          { key: "Content-Disposition", value: "inline" },
+          { key: "Content-Type", value: "image/jpeg" },
+        ],
+      },
+      {
+        source: "/:path*.jpeg",
+        headers: [
+          { key: "Content-Disposition", value: "inline" },
+          { key: "Content-Type", value: "image/jpeg" },
+        ],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

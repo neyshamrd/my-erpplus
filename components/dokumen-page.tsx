@@ -254,7 +254,7 @@ function DiagramLightbox({
             alt={mod.alt}
             width={mod.width}
             height={mod.height}
-            unoptimized
+            sizes="(min-width: 1024px) 1100px, 100vw"
             className="h-auto w-[1100px] max-w-none sm:w-full sm:min-w-[900px]"
           />
         </div>

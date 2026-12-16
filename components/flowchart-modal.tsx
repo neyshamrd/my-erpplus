@@ -254,7 +254,7 @@ export function FlowchartModal({ open, onClose }: FlowchartModalProps) {
                 alt={active.alt}
                 width={active.width}
                 height={active.height}
-                unoptimized
+                sizes="(min-width: 1024px) 1100px, 100vw"
                 className="h-auto w-full min-w-[760px] md:min-w-0"
               />
             </div>

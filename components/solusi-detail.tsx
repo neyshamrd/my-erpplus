@@ -280,7 +280,7 @@ export function SolusiDetail({ slug, locale = "id" }: SolusiDetailProps) {
             <div className="relative min-h-[220px] overflow-hidden bg-slate-100">
               <Image
                 src={detail.image}
-                alt=""
+                alt={detail.imageCaption || detail.title}
                 fill
                 priority
                 sizes="(min-width: 1024px) 42vw, 100vw"
