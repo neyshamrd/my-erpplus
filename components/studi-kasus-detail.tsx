@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   Activity,
   AlertCircle,
+  ArrowRight,
   ArrowUpRight,
   Building2,
   Check,
@@ -92,9 +93,59 @@ const SECONDS_PER_CARD = 5;
 // meluncur dari posisi lama ke posisi baru saat berpindah halaman
 let lastActiveSlug: string | null = null;
 
+// Pemetaan kata kunci nama modul (ID & EN) ke slug rute modul (/modul/<slug>)
+const MODULE_ROUTE_MAP: { slug: string; keywords: string[] }[] = [
+  {
+    slug: "manufaktur",
+    keywords: ["manufaktur", "produksi", "manufacturing", "production", "bom"],
+  },
+  {
+    slug: "inventaris",
+    keywords: [
+      "inventaris",
+      "inventori",
+      "persediaan",
+      "gudang",
+      "inventory",
+      "warehouse",
+      "stock",
+      "stok",
+    ],
+  },
+  {
+    slug: "pembelian",
+    keywords: ["pembelian", "pengadaan", "purchasing", "purchase", "procurement"],
+  },
+  {
+    slug: "penjualan",
+    keywords: ["penjualan", "distribusi", "sales", "distribution"],
+  },
+  {
+    slug: "finansial",
+    keywords: ["finansial", "keuangan", "akuntansi", "finance", "accounting"],
+  },
+  {
+    slug: "aset",
+    keywords: ["aset", "asset", "fixed asset"],
+  },
+];
+
+function resolveModuleHref(moduleName: string, locale: Locale): string {
+  const normalized = moduleName.toLowerCase();
+
+  for (const entry of MODULE_ROUTE_MAP) {
+    const matched = entry.keywords.some((kw) => normalized.includes(kw));
+    if (matched) {
+      return localizePath(`/modul/${entry.slug}`, locale);
+    }
+  }
+
+  return localizePath("/#modul", locale);
+}
+
 /**
- * Menyesuaikan data klien dengan `locale` aktif (mengambil `industry` & `name`
- * dari `clientProfilesEn.items` bila `locale === "en"`).
+- Menyesuaikan data klien dengan `locale` aktif (mengambil `industry` & `name`
+- dari `clientProfilesEn.items` bila `locale === "en"`).
  */
 function resolveLocalizedClients(
   clients: TrustClientItem[],
@@ -645,19 +696,27 @@ export function StudiKasusDetail({ slug, locale = "id" }: StudiKasusDetailProps)
 
         {/* Modul inti dan ajakan diskusi */}
         <Reveal delay={hasClients ? 240 : 180}>
-          <section className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:border-[#005FB1]/25 hover:shadow-[0_18px_40px_-20px_rgba(0,95,177,0.3)] motion-reduce:transition-none sm:p-7 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <section className="relative flex flex-col gap-6 overflow-hidden rounded-2xl border border-[#005FB1]/20 bg-gradient-to-r from-white via-[#f3f8fe] to-[#e6f1fc] p-6 shadow-[0_18px_40px_-24px_rgba(0,95,177,0.35)] transition-all duration-300 hover:border-[#005FB1]/35 hover:shadow-[0_22px_46px_-22px_rgba(0,95,177,0.4)] motion-reduce:transition-none sm:p-8 md:flex-row md:items-center md:justify-between">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#005FB1]/[0.08] blur-2xl"
+            />
+
+            <div className="relative z-10">
+              <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[#005FB1]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#005FB1]" />
                 {labels.modulesLabel}
               </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {detail.modules.map((mod) => (
-                  <span
+                  <Link
                     key={mod}
-                    className="rounded-full border border-[#005FB1]/25 bg-[#005FB1]/[0.06] px-3 py-1 text-[11px] font-semibold text-[#005FB1]"
+                    href={resolveModuleHref(mod, locale)}
+                    className="group/chip inline-flex items-center gap-1 rounded-full border border-[#005FB1]/20 bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#0B132B] shadow-2xs transition-colors duration-200 hover:border-[#005FB1]/50 hover:bg-[#005FB1] hover:text-white"
                   >
-                    {mod}
-                  </span>
+                    <span>{mod}</span>
+                    <ArrowUpRight className="h-3 w-3 text-[#005FB1] transition-transform duration-200 group-hover/chip:-translate-y-0.5 group-hover/chip:translate-x-0.5 group-hover/chip:text-white" />
+                  </Link>
                 ))}
               </div>
             </div>
@@ -666,9 +725,10 @@ export function StudiKasusDetail({ slug, locale = "id" }: StudiKasusDetailProps)
               href={config.trial.formUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#005FB1] px-5 py-3 text-xs font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#004c91] hover:shadow-[0_10px_20px_-8px_rgba(0,95,177,0.6)] active:translate-y-0 active:scale-95 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+              className="group relative z-10 inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#005FB1] px-5 py-3 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#004c91] hover:shadow-[0_12px_24px_-8px_rgba(0,95,177,0.55)] active:translate-y-0 active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
             >
-              {labels.ctaButton}
+              <span>{labels.ctaButton}</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
           </section>
         </Reveal>
