@@ -3,11 +3,16 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { Metadata } from "next";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-    title: "Tentang MyERP Plus",
-    description: 
-     "Kenali MyERP Plus: visi, misi, keunggulan, cakupan modul, dan tim di balik sistem ERP terintegrasi untuk bisnis Anda.",
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/tentang-myerpplus",
+    locale: "en",
+    title: "About MyERP Plus",
+    description:
+      "Get to know MyERP Plus: our vision, mission, advantages, module coverage, and the team behind the integrated ERP system for your business.",
+  });
 }
 
 export default function Page() {

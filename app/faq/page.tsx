@@ -4,11 +4,16 @@ import { Footer } from "@/components/footer";
 import { FaqPage } from "@/components/faq";
 import { siteConfig } from "@/lib/content-data";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: siteConfig.faq.metaTitle,
-  description: siteConfig.faq.metaDescription,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/faq",
+    locale: "id",
+    title: siteConfig.faq.metaTitle,
+    description: siteConfig.faq.metaDescription,
+  });
+}
 
 // Data terstruktur FAQ agar pertanyaan dapat tampil sebagai rich result di Google
 const faqJsonLd = {

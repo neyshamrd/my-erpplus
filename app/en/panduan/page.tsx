@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig, siteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 import { ARTIKEL_DATA, ARTIKEL_CATEGORIES } from "@/lib/content/artikel";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -14,18 +15,18 @@ const articlesConfig = (
   }
 ).articles;
 
-export const metadata: Metadata = {
-  title: "Guides & Articles — MyERP Plus",
-  description:
-    "Operational insights, business process integrity, inventory control, and integrated financial management with MyERP Plus.",
-  alternates: {
-    canonical: "/en/panduan",
-    languages: {
-      id: "/panduan",
-      en: "/en/panduan",
-    },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const enArticles = getSiteConfig("en").articles;
+  return buildPageMetadata({
+    path: "/panduan",
+    locale: "en",
+    title: enArticles?.metaTitle ?? "Guides & Articles — MyERP Plus",
+    description:
+      enArticles?.metaDescription ??
+      "Operational insights, business process integrity, inventory control, and integrated financial management with MyERP Plus.",
+    absoluteTitle: true,
+  });
+}
 
 export default function EnglishPanduanPage() {
   const items = articlesConfig?.items ?? ARTIKEL_DATA;

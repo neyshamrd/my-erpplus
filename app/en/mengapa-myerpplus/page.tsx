@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 import { MengapaMyerpPlusPage } from "@/components/mengapa-myerp-plus";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Why MyERP Plus",
-  description:
-    "Why businesses choose MyERP Plus: real-time cloud access, user-friendly interface, and tailored customization.",
-  alternates: {
-    canonical: "/en/mengapa-myerpplus",
-    languages: {
-      id: "/mengapa-myerpplus",
-      en: "/en/mengapa-myerpplus",
-    },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/mengapa-myerpplus",
+    locale: "en",
+    title: "Why MyERP Plus",
+    description:
+      "Why businesses choose MyERP Plus: real-time cloud access, user-friendly interface, and tailored customization.",
+  });
+}
 
 export default function EnglishMengapaPage() {
   return (

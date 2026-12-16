@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StudiKasusDetail } from "@/components/studi-kasus-detail";
 import { siteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -25,11 +26,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!detail) return {};
 
-  return {
-    // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-    title: { absolute: `${detail.sectorName} - MyERP Plus` },
+  return buildPageMetadata({
+    path: `/studi-kasus/${slug}`,
+    locale: "id",
+    title: `${detail.sectorName} - MyERP Plus`,
     description: detail.description,
-  };
+    absoluteTitle: true,
+  });
 }
 
 // Komponen anak: satu-satunya bagian yang membaca params, dibungkus Suspense di bawah

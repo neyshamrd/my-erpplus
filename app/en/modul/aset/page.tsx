@@ -5,14 +5,20 @@ import { ModulDetail } from "@/components/modul-detail";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { CtaBanner } from "@/components/cta-banner";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 
-const detail = siteConfig.modulDetail.items.aset;
+const detail = getSiteConfig("en").modulDetail.items.aset;
 
-export const metadata: Metadata = {
-  title: `${detail.title} - MyERP Plus`,
-  description: detail.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/modul/aset",
+    locale: "en",
+    title: `${detail.title} - MyERP Plus`,
+    description: detail.description,
+    absoluteTitle: true,
+  });
+}
 
 export default function AsetPage() {
   return (

@@ -3,11 +3,18 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { getSiteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dokumen",
-  description: "Pelajari MyERP Plus Lebih mudah dalam satu halaman",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const enDokumen = getSiteConfig("en").dokumen;
+  return buildPageMetadata({
+    path: "/dokumen",
+    locale: "en",
+    title: enDokumen.title || "Documents",
+    description: enDokumen.description,
+  });
+}
 
 export default function Page() {
   return (

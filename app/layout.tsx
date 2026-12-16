@@ -34,15 +34,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
+    alternateLocale: ["en_US"],
     siteName: "MyERP Plus",
     title: siteTitle,
     description: siteDescription,
-    url: "/",
+    images: [
+      {
+        url: "/og/default.jpg",
+        width: 1200,
+        height: 630,
+        alt: siteTitle,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
+    images: ["/og/default.jpg"],
   },
 };
 

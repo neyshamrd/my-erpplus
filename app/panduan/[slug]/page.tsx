@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { ARTIKEL_DATA, getArtikelBySlug } from "@/lib/content/artikel";
+import { buildPageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import ScrollReadingProgress from "@/components/scroll-reading-progress";
@@ -28,17 +29,16 @@ export async function generateMetadata({
     };
   }
 
-  return {
+  return buildPageMetadata({
+    path: `/panduan/${article.slug}`,
+    locale: "id",
     title: `${article.title} — MyERP Plus`,
     description: article.excerpt,
-    alternates: {
-      canonical: `/panduan/${article.slug}`,
-      languages: {
-        id: `/panduan/${article.slug}`,
-        en: `/en/panduan/${article.slug}`,
-      },
-    },
-  };
+    absoluteTitle: true,
+    ogType: "article",
+    image: article.coverImage,
+    imageAlt: article.coverAlt || article.title,
+  });
 }
 
 async function ArticleDetailContent({ params }: ArticleDetailPageProps) {

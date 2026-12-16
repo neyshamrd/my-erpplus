@@ -4,13 +4,18 @@ import { Navbar } from "@/components/navbar";
 import { HargaKalkulator } from "@/components/harga-kalkulator";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-  title: { absolute: "Lisensi & Harga" },
-  description:
-    "Hitung estimasi biaya lisensi ERP MyERP Plus: pilih edisi paket, siklus berlangganan, serta tambahan pengguna, gudang, dan ekstensi modul.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/harga",
+    locale: "id",
+    title: "Lisensi & Harga",
+    description:
+      "Hitung estimasi biaya lisensi ERP MyERP Plus: pilih edisi paket, siklus berlangganan, serta tambahan pengguna, gudang, dan ekstensi modul.",
+    absoluteTitle: true,
+  });
+}
 
 export default function HargaPage() {
   return (

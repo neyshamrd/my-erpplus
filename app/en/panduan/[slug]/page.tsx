@@ -9,6 +9,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import ScrollReadingProgress from "@/components/scroll-reading-progress";
 import { ArticleDetailView } from "@/components/article-detail-view";
+import { buildPageMetadata } from "@/lib/seo";
 
 interface EnglishArticleDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -34,17 +35,16 @@ export async function generateMetadata({
 
   const loc = getLocalizedArticle(article, "en");
 
-  return {
+  return buildPageMetadata({
+    path: `/panduan/${article.slug}`,
+    locale: "en",
     title: `${loc.title} — MyERP Plus`,
     description: loc.excerpt,
-    alternates: {
-      canonical: `/en/panduan/${article.slug}`,
-      languages: {
-        id: `/panduan/${article.slug}`,
-        en: `/en/panduan/${article.slug}`,
-      },
-    },
-  };
+    absoluteTitle: true,
+    ogType: "article",
+    image: article.coverImage,
+    imageAlt: loc.coverAlt || loc.title,
+  });
 }
 
 async function EnglishArticleDetailContent({

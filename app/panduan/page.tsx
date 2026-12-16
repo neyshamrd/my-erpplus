@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   ARTIKEL_DATA,
   ARTIKEL_CATEGORIES,
@@ -21,19 +22,17 @@ const articlesConfig = (
   }
 ).articles;
 
-export const metadata: Metadata = {
-  title: articlesConfig?.metaTitle ?? "Panduan & Artikel — MyERP Plus",
-  description:
-    articlesConfig?.metaDescription ??
-    "Wawasan operasional bisnis, integritas proses, manajemen stok, dan keuangan terintegrasi bersama MyERP Plus.",
-  alternates: {
-    canonical: "/panduan",
-    languages: {
-      id: "/panduan",
-      en: "/en/panduan",
-    },
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/panduan",
+    locale: "id",
+    title: articlesConfig?.metaTitle ?? "Panduan & Artikel — MyERP Plus",
+    description:
+      articlesConfig?.metaDescription ??
+      "Wawasan operasional bisnis, integritas proses, manajemen stok, dan keuangan terintegrasi bersama MyERP Plus.",
+    absoluteTitle: true,
+  });
+}
 
 export default function PanduanPage() {
   const items = articlesConfig?.items ?? ARTIKEL_DATA;

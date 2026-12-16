@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { HeroSection } from "@/components/hero-section";
 import { TrustSection } from "@/components/trust-section";
@@ -9,6 +10,18 @@ import { TestimoniSection } from "@/components/testimoni";
 import { CtaBanner } from "@/components/cta-banner";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { buildPageMetadata } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/",
+    locale: "en",
+    title: "MyERP Plus - Complete Business Operational Control in One ERP",
+    description:
+      "Cloud ERP solution for businesses, manufacturers, and distributors in Indonesia.",
+    absoluteTitle: true,
+  });
+}
 
 
 export default function Home() {

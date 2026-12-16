@@ -2,14 +2,15 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StudiKasusDetail } from "@/components/studi-kasus-detail";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
 // Ringkasan data untuk judul dan deskripsi tab browser
-const detailItems = siteConfig.studiKasusDetail.items as Record<
+const detailItems = getSiteConfig("en").studiKasusDetail.items as Record<
   string,
   { sectorName: string; description: string } | undefined
 >;
@@ -25,11 +26,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!detail) return {};
 
-  return {
-    // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-    title: { absolute: `${detail.sectorName} - MyERP Plus` },
+  return buildPageMetadata({
+    path: `/studi-kasus/${slug}`,
+    locale: "en",
+    title: `${detail.sectorName} - MyERP Plus`,
     description: detail.description,
-  };
+    absoluteTitle: true,
+  });
 }
 
 // Komponen anak: satu-satunya bagian yang membaca params, dibungkus Suspense di bawah

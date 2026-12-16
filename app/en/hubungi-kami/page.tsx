@@ -4,13 +4,19 @@ import { Navbar } from "@/components/navbar";
 import { KontakSection } from "@/components/kontak-section";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-  title: { absolute: "Hubungi Kami & Kunjungi Kantor" },
-  description: siteConfig.kontak.subtitle,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const enKontak = getSiteConfig("en").kontak;
+  return buildPageMetadata({
+    path: "/hubungi-kami",
+    locale: "en",
+    title: "Contact Us & Visit Our Office",
+    description: enKontak.subtitle,
+    absoluteTitle: true,
+  });
+}
 
 export default function KontakPage() {
   return (

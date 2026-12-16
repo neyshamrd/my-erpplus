@@ -4,11 +4,16 @@ import { Footer } from "@/components/footer";
 import { PelangganList } from "@/components/pelanggan-list";
 import { siteConfig } from "@/lib/content-data";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: siteConfig.pelangganList.metaTitle,
-  description: siteConfig.pelangganList.metaDescription,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/pelanggan",
+    locale: "id",
+    title: siteConfig.pelangganList.metaTitle,
+    description: siteConfig.pelangganList.metaDescription,
+  });
+}
 
 export default function PelangganPage() {
   return (

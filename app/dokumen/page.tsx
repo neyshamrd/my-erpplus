@@ -4,11 +4,16 @@ import { Footer } from "@/components/footer";
 import type { Metadata } from "next";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import type { Locale } from "@/lib/i18n";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dokumen",
-  description: "Pelajari MyERP Plus Lebih mudah dalam satu halaman",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/dokumen",
+    locale: "id",
+    title: "Dokumen",
+    description: "Pelajari MyERP Plus Lebih mudah dalam satu halaman",
+  });
+}
 
 type PageProps = {
   locale?: Locale;

@@ -5,12 +5,20 @@ import { ModulDetail } from "@/components/modul-detail";
 import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { CtaBanner } from "@/components/cta-banner";
+import { getSiteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Finansial & Akuntansi - MyERP Plus",
-  description:
-    "General Ledger otomatis, laporan keuangan real-time, dan kepatuhan pajak Indonesia dalam satu modul MyERP Plus.",
-};
+const detail = getSiteConfig("en").modulDetail.items.finansial;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/modul/finansial",
+    locale: "en",
+    title: `${detail.title} - MyERP Plus`,
+    description: detail.description,
+    absoluteTitle: true,
+  });
+}
 
 export default function FinansialPage() {
   return (

@@ -6,14 +6,19 @@ import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { siteConfig } from "@/lib/content-data";
 import { CtaBanner } from "@/components/cta-banner";
+import { buildPageMetadata } from "@/lib/seo";
 
 const detail = siteConfig.solusiDetail.items.jasa;
 
-export const metadata: Metadata = {
-  // "absolute" mengabaikan template di layout.tsx, jadi judul tidak pernah dobel
-  title: { absolute: `${detail.title} - MyERP Plus` },
-  description: detail.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/solusi/jasa",
+    locale: "id",
+    title: `${detail.title} - MyERP Plus`,
+    description: detail.description,
+    absoluteTitle: true,
+  });
+}
 
 export default function SolusiJasaPage() {
   return (

@@ -6,13 +6,19 @@ import { Footer } from "@/components/footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { siteConfig } from "@/lib/content-data";
 import { CtaBanner } from "@/components/cta-banner";
+import { buildPageMetadata } from "@/lib/seo";
 
 const detail = siteConfig.modulDetail.items.penjualan;
 
-export const metadata: Metadata = {
-  title: `${detail.title} - MyERP Plus`,
-  description: detail.description,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/modul/penjualan",
+    locale: "id",
+    title: `${detail.title} - MyERP Plus`,
+    description: detail.description,
+    absoluteTitle: true,
+  });
+}
 
 export default function PenjualanPage() {
   return (

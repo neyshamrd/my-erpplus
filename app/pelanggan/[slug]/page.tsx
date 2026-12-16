@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProfilKlienDetail } from "@/components/profil-klien-detail";
 import { siteConfig } from "@/lib/content-data";
+import { buildPageMetadata } from "@/lib/seo";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
@@ -33,12 +34,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!item) return {};
 
-  return {
-    title: {
-      absolute: `${item.companyName} (${item.industry}) - MyERP Plus`,
-    },
-    description: item.aboutCompany?.[0] ?? item.headline,
-  };
+  return buildPageMetadata({
+    path: `/pelanggan/${slug}`,
+    locale: "id",
+    title: `${item.companyName} (${item.industry}) - MyERP Plus`,
+    description: item.aboutCompany?.[0] ?? item.headline ?? item.companyName,
+    absoluteTitle: true,
+  });
 }
 
 async function ProfilKlienContent({ params }: PageProps) {

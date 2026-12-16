@@ -2,19 +2,26 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { FaqPage } from "@/components/faq";
-import { siteConfig } from "@/lib/content-data";
+import { getSiteConfig } from "@/lib/content-data";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: siteConfig.faq.metaTitle,
-  description: siteConfig.faq.metaDescription,
-};
+const enFaq = getSiteConfig("en").faq;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata({
+    path: "/faq",
+    locale: "en",
+    title: enFaq.metaTitle,
+    description: enFaq.metaDescription,
+  });
+}
 
 // Data terstruktur FAQ agar pertanyaan dapat tampil sebagai rich result di Google
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: siteConfig.faq.items.map((item) => ({
+  mainEntity: enFaq.items.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: {
