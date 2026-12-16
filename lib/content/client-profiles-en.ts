@@ -142,7 +142,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Mojosari, Mojokerto Regency",
       companyName: "PT Motasa Indonesia",
       shortName: "Motasa",
-      industry: "Manufacturing",
+      industry: "Spice Manufacturer",
       location:
         "Jl. A. Yani, Wonosari, Sumbertanggul, Mojosari District, Mojokerto Regency, East Java.",
       logoSrc: "/logos/motasa.png",
@@ -491,7 +491,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Tanah Bumbu Regency, South Kalimantan",
       companyName: "PT Cahaya Mitra Perkasa",
       shortName: "Cahaya Mitra Perkasa",
-      industry: "Spare Parts Distributor & Automotive Workshop",
+      industry: "Spare Parts Distributor",
       location:
         "Jl. Kodeco, RT 003, Gunung Antasari Village, Tanah Bumbu Regency (Batulicin), South Kalimantan.",
       logoSrc: "/logos/cahaya_mitra_perkasa.jpg",
@@ -532,7 +532,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Bekasi Regency, West Java",
       companyName: "PT. Enshu Indonesia",
       shortName: "Enshu Indonesia",
-      industry: "Production Machinery Manufacturing",
+      industry: "Production Machinery",
       location:
         "Ruko Festive Garden Grand Wisata Block AA16 No.1, Lambangsari, South Tambun, Bekasi, West Java 17510.",
       logoSrc: "/logos/enshu_indonesia.png",
@@ -579,7 +579,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Perum Griya Shanta H-416, Malang City",
       companyName: "KAP Hari Purnomo & Jaswadi",
       shortName: "KAP HJA Malang",
-      industry: "Audit, Assurance & Accounting Consulting Services",
+      industry: "Accounting Advisory Services",
       location:
         "Perum Griya Shanta H-416, Malang City 65142, East Java, Indonesia.",
       logoSrc: "/logos/kap_hja.jpg",
@@ -626,7 +626,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Parit Tokaya, West Kalimantan",
       companyName: "PT. Gloper Prima Mandiri",
       shortName: "Gloper Prima Mandiri",
-      industry: "Medical & Laboratory Equipment Distributor",
+      industry: "Medical Distributor",
       location:
         "Jl. Purnama Agung VII No. A32, Parit Tokaya, South Pontianak, West Kalimantan (operational network in Pontianak, Banjarmasin, Samarinda, and Makassar).",
       logoSrc: "/logos/gloper_prima_mandiri.jpg",
@@ -679,7 +679,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Serang, West Java",
       companyName: "PT. High Ace Industries",
       shortName: "High Ace Industries",
-      industry: "Kitchen & Household Appliance Manufacturing",
+      industry: "Household Appliance Manufacturing",
       location:
         "Newton Techno Park Industrial Estate, Jl. Jati 5 Block J4 No. 1A, Serang, West Cikarang, Bekasi Regency, West Java 17550.",
       logoSrc: "/logos/high_ace.png",
@@ -726,7 +726,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Jatiuwung, Tangerang",
       companyName: "PT. Nusantara Andalan Indo Kencana",
       shortName: "Nusantara Andalan Indo Kencana",
-      industry: "Heavy Equipment Components & Spare Parts Manufacturing",
+      industry: "Spare Parts Manufacturing",
       location:
         "Jl. Industri Raya II Block E2, Pasir Jaya, Jatiuwung District, Tangerang City, Banten 15135.",
       logoSrc: "/logos/nusantara_andalan_indo.jpg",
@@ -773,7 +773,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Bantargebang, Bekasi",
       companyName: "PT. Ono Kreasi Gasindo",
       shortName: "Ono Kreasi Gasindo",
-      industry: "Industrial Gas Distribution & Gas System Equipment",
+      industry: "Industrial Gas Distribution",
       location:
         "Jl. Raya Narogong KM. 12.5 Pangkalan IV, Cikiwul, Bantargebang, Bekasi City, West Java 17152.",
       logoSrc: "/logos/ono_kreasi_gasindo.jpg",
@@ -820,7 +820,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Batulicin, Tanah Bumbu",
       companyName: "PT. Ono Teknologi Indonesia",
       shortName: "Ono Teknologi Indonesia",
-      industry: "IT Solutions, Digital Devices & Multimedia Services",
+      industry: "IT & Digital Solutions",
       location:
         "Jl. Sei Kecil RT 10 RW 03, Simpang Empat, Batulicin, Tanah Bumbu, South Kalimantan.",
       logoSrc: "/logos/ono-tech.jpg",
@@ -867,7 +867,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Central Cikarang, Bekasi",
       companyName: "PT. O Well Indonesia",
       shortName: "O Well Indonesia",
-      industry: "Paint, Chemicals, Painting Equipment & LED Trading",
+      industry: "Painting Equipment",
       location:
         "Japanese SME'S Center, Jl. Kenari Raya Block G6-01 Kav. 17A, Delta Silicon VI, Jayamukti Village, Central Cikarang District, Bekasi Regency, West Java 17530.",
       logoSrc: "/logos/owell.png",
@@ -914,7 +914,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Gedangan, Sidoarjo",
       companyName: "PT. Supa Surya Niaga",
       shortName: "Supa Surya Niaga",
-      industry: "Spice & Food Ingredient Manufacturer and Supplier",
+      industry: "Spice Manufacturer",
       location:
         "Sinar Gedangan Warehousing Block C8–C9, Gedangan District, Sidoarjo Regency, East Java 61254.",
       logoSrc: "/logos/supa_surya.jpg",
@@ -961,7 +961,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Bululawang, Malang",
       companyName: "PR. UD. Putra Bintang Timur",
       shortName: "PR UD Putra Bintang Timur",
-      industry: "Tobacco Product Manufacturing (Cigarettes)",
+      industry: "Tobacco Manufacturing",
       location:
         "Jl. Raya Krebet Senggrong, Bululawang District, Malang Regency, East Java 65171.",
       logoSrc: "/logos/putra_bintang_timur.png",
@@ -1008,7 +1008,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Jakarta & Tangerang, Banten",
       companyName: "PT. Putra Cananda Mandiri",
       shortName: "Putra Cananda Mandiri",
-      industry: "Industrial Plastic Products Manufacturer & Distributor",
+      industry: "Industrial Plastic Products Manufacturerr",
       location: "Jakarta & Tangerang Industrial Areas, Banten.",
       logoSrc: "/logos/putra_cananda_mandiri.jpg",
       headline:
@@ -1054,7 +1054,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Bogor, West Java",
       companyName: "PT Satwa Medika Utama",
       shortName: "Satwa Medika Utama",
-      industry: "Veterinary Pharmaceuticals Manufacturer & Distributor",
+      industry: "Veterinary Pharmaceuticals",
       location: "Bogor & West Java.",
       logoSrc: "/logos/satwa_medika_utama.jpg",
       headline:
@@ -1100,7 +1100,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "South Tangerang, Banten",
       companyName: "PT Sehati Bangunan Abadi",
       shortName: "Sehati Bangunan Abadi",
-      industry: "Modern Building Materials Retail & Supermarket",
+      industry: "Building Materials Retail",
       location: "Pondok Aren, South Tangerang, Banten.",
       logoSrc: "/logos/sehati_bangun_abadi.jpg",
       headline:
@@ -1146,7 +1146,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Surabaya, East Java",
       companyName: "PT. Semeru Teknik",
       shortName: "Semeru Teknik",
-      industry: "Diesel Engines, Pumps & Industrial Spare Parts Distributor",
+      industry: "Spare Parts Distributor",
       location: "Surabaya, East Java & Branches Across Indonesia.",
       logoSrc: "/logos/semeru_teknik.png",
       headline:
@@ -1195,7 +1195,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "South Jakarta & Tangerang, Banten",
       companyName: "PT Truewear Asa Link",
       shortName: "Truewear Asa Link",
-      industry: "Modest Fashion & Muslim Apparel Manufacturing and Retail",
+      industry: "Fashion Manufacturing",
       location: "South Jakarta & Tangerang, Banten.",
       logoSrc: "/logos/truewear_asa.jpg",
       headline:
@@ -1241,7 +1241,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Tangerang City, Banten",
       companyName: "PT Yonasindo Intra Pratama",
       shortName: "Yonasindo Intra Pratama",
-      industry: "Vocational Training Institution (LPK) & Workforce Placement",
+      industry: "Vocational Training Institution",
       location: "Tangerang City, Banten.",
       logoSrc: "/logos/yonasindo_intra_pratama.png",
       headline:
@@ -1293,7 +1293,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Surabaya, East Java",
       companyName: "PT Sembilan Mitra Abadi",
       shortName: "Sembilan Mitra Abadi",
-      industry: "Medical Devices Distributor (Alkes)",
+      industry: "Medical Devices Distributor",
       location: "Surabaya, East Java.",
       logoSrc: "/logos/mitra_sembilan_abadi.jpeg",
       headline:
@@ -1342,8 +1342,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Banjar Regency, South Kalimantan",
       companyName: "PT Mega Bintang Santoso",
       shortName: "Mega Bintang Santoso",
-      industry:
-        "General Distributor of Spare Parts, Technical Tools & Installation Services",
+      industry:"Distributor Spare Parts",
       location: "Banjar Regency / Banjarmasin Area, South Kalimantan.",
       logoSrc: "/logos/MBS.jpeg",
       headline:
@@ -1392,8 +1391,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Tanah Bumbu Regency, South Kalimantan",
       companyName: "PT Sinar Bintang Mulia",
       shortName: "Sinar Bintang Mulia",
-      industry:
-        "General Distributor of Spare Parts, Equipment & Irrigation Pumps",
+      industry:"Distributor Spare Part",
       location: "Batulicin, Tanah Bumbu Regency, South Kalimantan.",
       logoSrc: "/logos/SBM.png",
       headline:
@@ -1442,7 +1440,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Jakarta & Sidoarjo, East Java",
       companyName: "PT Pamitra Jaya Konstruksi",
       shortName: "Pamitra Jaya Konstruksi",
-      industry: "Energy, Oil & Gas EPCC Contractor",
+      industry: "Energy EPCC Contractor",
       location: "Jakarta & Sidoarjo / Surabaya Operations, East Java.",
       logoSrc: "/logos/Pamitra.jpg",
       headline:
@@ -1494,7 +1492,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Banjarmasin City, South Kalimantan",
       companyName: "CV. Gunung Satria Abadi",
       shortName: "Gunung Satria Abadi",
-      industry: "Tea Product Manufacturing & Packaging",
+      industry: "Tea Manufacturing",
       location: "Central Banjarmasin, Banjarmasin City, South Kalimantan.",
       logoSrc: "/logos/gunung_satria.jpg",
       headline:
@@ -1592,7 +1590,7 @@ export const clientProfilesEn: typeof clientProfiles = {
       shortLocation: "Tangerang City, Banten",
       companyName: "PT Prima Harmoni Industri",
       shortName: "Prima Harmoni Industri",
-      industry: "Copper & Industrial Products Manufacturing",
+      industry: "Industrial Products Manufacturing",
       location: "Batuceper, Tangerang City, Banten.",
       logoSrc: "/logos/PHI.png",
       headline:

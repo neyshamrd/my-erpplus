@@ -171,7 +171,7 @@ export const siteConfigEn = {
     titleHighlight: "Your Entire Business Chain",
     titleLine3: "in One ERP Screen",
     description:
-      "Unify manufacturing, multi-location inventory, procurement cycles, and real-time general ledger accounting in one integrated architecture without manual reconciliation.",
+      "Unify manufacturing, multi location inventory, procurement cycles, and real time general ledger accounting in one integrated architecture without manual reconciliation.",
     form: {
       title: "Get a Free Workflow Assessment & Live System Demo",
       placeholder: "Enter your corporate email...",
@@ -2030,8 +2030,8 @@ export const siteConfigEn = {
   },
   kontak: {
     badge: "CONTACT OUR CONSULTANTS",
-    titleLine1: "Visit Our Office or",
-    titleLine2: "Consult Online",
+    titleLine1: "Visit Our Office or Consult Online",
+    titleLine2:"",
     subtitle:
       "Our ERP solution specialists are ready to help analyze your workflows and plan your system implementation.",
     company: {
@@ -2279,18 +2279,18 @@ export const siteConfigEn = {
             name: "Fatkul Amri",
             role: "Founder & CEO",
             bio: "Leads product vision and cloud ERP development to help enterprises achieve operational efficiency.",
-            avatar: "/images/team-dummy.png",
+            avatar: "/images/amri-small-1-min.jpg",
           },
           {
             name: "Kundini Suparno",
             role: "Chief Finance Officer",
             bio: "Experienced in managing finance, accounting, and tax operations across multiple companies.",
-            avatar: "/images/team-dummy.png",
+            avatar: "/images/dini-small-1-min.jpg",
           },
           {
-            name: "Rosa Kurniawan",
-            role: "MyERP Plus Team",
-            bio: "Supports solution engineering, client coordination, and smooth system implementation.",
+            name: "Adi Prasetiyo",
+            role: "Chief Marketing Officer",
+            bio: "Supporting solution development, aligning client needs, and driving smooth system implementation.",
             avatar: "/images/team-dummy.png",
           },
         ],

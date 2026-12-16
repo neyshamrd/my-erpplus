@@ -22,7 +22,7 @@ export const siteConfig = {
         items: [
           {
             title: "1. Finansial & Akuntansi",
-            description: "General Ledger, Laporan Keuangan Real-Time & Pajak.",
+            description: "General Ledger, Laporan Keuangan Real Time & Pajak.",
             href: "/modul/finansial",
             iconName: "Calculator",
             color: "emerald",
@@ -926,7 +926,7 @@ export const siteConfig = {
           "Alur Sales Quotation (SQ), Sales Order (SO), Delivery Order (DO), dan Sales Invoice (SI). Terhubung langsung dengan persediaan barang dan piutang usaha (AR).",
         image: "/modul/sales-mockup.png",
         imageCaption:
-          "Dari penawaran hingga penagihan, semua terhubung ke stok dan piutang secara real-time.",
+          "Dari penawaran hingga penagihan, semua terhubung ke stok dan piutang secara real time.",
         integrationLabel: "Integrasi Lintas Modul:",
         integration: [
           { text: "Terhubung otomatis ke " },
@@ -1009,7 +1009,7 @@ export const siteConfig = {
           { text: "Manufaktur", highlight: true },
           { text: " & " },
           { text: "Pengadaan", highlight: true },
-          { text: " (Update Saldo Stok Real-Time)" },
+          { text: " (Update Saldo Stok Real Time)" },
         ],
         features: [
           {
@@ -1038,7 +1038,7 @@ export const siteConfig = {
               "Valuasi persediaan dengan metode FIFO atau rata-rata sesuai kebijakan akuntansi perusahaan.",
           },
           {
-            title: "Kartu Stok & Saldo Real-Time",
+            title: "Kartu Stok & Saldo Real Time",
             description:
               "Riwayat keluar masuk barang dan saldo terkini tersedia kapan saja tanpa rekap manual.",
           },
@@ -1196,7 +1196,7 @@ export const siteConfig = {
           {
             title: "Material Slip",
             description:
-              "Pencatatan pengeluaran bahan baku dari gudang menuju lantai produksi secara akurat sehingga mutasi dan pemakaian material terpantau real-time.",
+              "Pencatatan pengeluaran bahan baku dari gudang menuju lantai produksi secara akurat sehingga mutasi dan pemakaian material terpantau real time.",
           },
           {
             title: "Material Return",
@@ -1219,7 +1219,7 @@ export const siteConfig = {
         configText: "Konfigurasi alur operasional siap pakai untuk sektor",
         image: "/industri/distribusi.jpg",
         imageCaption:
-          "Manajemen multi-gudang antar cabang, penerbitan surat jalan cepat, hingga pemantauan penagihan piutang dagang terintegrasi.",
+          "Manajemen multi gudang antar cabang, penerbitan surat jalan cepat, hingga pemantauan penagihan piutang dagang terintegrasi.",
         challenges: [
           "Selisih stok antara gudang pusat, gudang cabang, dan barang dalam perjalanan pengiriman.",
           "Kebocoran piutang tak tertagih akibat pesanan tetap diproses meski pelanggan melewati batas kredit.",
@@ -1342,7 +1342,7 @@ export const siteConfig = {
         ],
         challenges: [
           "Fluktuasi harga komoditas logam (LME & bursa lokal) harian menyulitkan penetapan harga jual dan valuasi stok.",
-          "Rendemen peleburan scrap serta susut pembakaran (melting loss) tidak terpantau real-time per batch.",
+          "Rendemen peleburan scrap serta susut pembakaran (melting loss) tidak terpantau real time per batch.",
           "Konsumsi energi tungku peleburan (furnace) dan biaya cetakan (dies) belum teralokasi akurat ke HPP.",
         ],
         solutions: [
@@ -1489,7 +1489,7 @@ export const siteConfig = {
       },
             "general-dist": {
         sectorName: "General Distributor",
-        badge: "Distribusi Multi-Cabang",
+        badge: "Distribusi Multi Cabang",
         title: "General Distributor",
         description:
           "Distribusi multi-cabang untuk mitra ritel dengan jaringan hub regional.",
@@ -1498,7 +1498,7 @@ export const siteConfig = {
           { value: "-35%", label: "Durasi Billing Cycle Penagihan" },
           { value: "Nol", label: "Selisih Stok Mutasi Antar Cabang/Kanvas" },
           { value: "99.6%", label: "Ketepatan Pemenuhan DO Tepat Waktu" },
-          { value: "Real-Time", label: "Aging Piutang Sinkron ke Neraca" },
+          { value: "Real Time", label: "Aging Piutang Sinkron ke Neraca" },
         ],
         challenges: [
           "Stok gantung antar cabang & transit kanvas tidak terlacak.",
@@ -1624,7 +1624,7 @@ export const siteConfig = {
           "Fabrikasi mesin industri ETO & MTO dengan komponen mekanikal, elektrikal, dan subkontraktor.",
         capacityText: "Mengelola lebih dari 2.500 komponen mekanikal, elektrikal, dan subkon.",
         stats: [
-          { value: "100%", label: "Visibilitas Biaya Proyek & Margin Laba Real-Time" },
+          { value: "100%", label: "Visibilitas Biaya Proyek & Margin Laba Real Time" },
           { value: "-38%", label: "Rework Perakitan" },
           { value: "+30%", label: "Ketepatan Pengiriman Mesin (OTD)" },
           { value: "Presisi", label: "Toleransi Sesuai Standar Gambar Teknik" },
@@ -1639,7 +1639,7 @@ export const siteConfig = {
           "Multi-level BOM ETO bertingkat & kontrol revisi desain.",
           "Sinkronisasi PO komponen impor dengan perakitan.",
           "Reservasi stok material per nomor proyek/SPK.",
-          "Akumulasi biaya WIP real-time (bahan, subkon, tenaga kerja).",
+          "Akumulasi biaya WIP real time (bahan, subkon, tenaga kerja).",
         ],
         modules: [
           "Manufaktur & Produksi",
@@ -2229,7 +2229,7 @@ export const siteConfig = {
         url: "https://youtu.be/fD_Q1zazW_E",
         title: "Mengelola Stok Multi-Lokasi",
         description:
-          "Memantau dan memindahkan stok antar gudang secara real-time.",
+          "Memantau dan memindahkan stok antar gudang secara real time.",
         module: "Inventori",
       },
     ],
@@ -2240,7 +2240,7 @@ tentangPerusahaan: {
     subtitle:
       "Mengelola operasional perusahaan menjadi lebih mudah, cepat, dan akurat agar tim dapat fokus pada pertumbuhan bisnis.",
     metaItems: [
-      { label: "PLATFORM", value: "Cloud & Web-Based" },
+      { label: "PLATFORM", value: "Cloud & Web Based" },
       {
         label: "FOKUS UTAMA",
         value: "Keuangan, Stok, Pembelian, Penjualan, Produksi & Aset",
@@ -2291,7 +2291,7 @@ tentangPerusahaan: {
               "Menyediakan sistem terpusat yang membuat pengelolaan keuangan, inventori, pembelian, penjualan, dan produksi lebih cepat serta akurat.",
           },
           {
-            title: "Menghadirkan Akses Informasi Real-Time",
+            title: "Menghadirkan Akses Informasi Real Time",
             description:
               "Memastikan data operasional tersedia tepat waktu tanpa konsolidasi manual untuk mendukung pengambilan keputusan.",
           },
@@ -2345,7 +2345,7 @@ tentangPerusahaan: {
             name: "Adi Prasetiyo",
             role: "Chief Marketing Officer",
             bio: "Mendukung pengembangan solusi, koordinasi kebutuhan klien, serta kelancaran implementasi sistem.",
-            avatar: "/images/wawan-small-1-min.jpg",
+            avatar: "/images/team-dummy.png",
           },
         ],
       },
@@ -2368,12 +2368,12 @@ tentangPerusahaan: {
     reasons: [
       {
         id: "real-time-cloud",
-        tag: "REAL-TIME CLOUD",
+        tag: "REAL TIME CLOUD",
         title: "Selalu Tepat Waktu dengan Akses Berbasis Cloud",
         description:
           "Dalam dunia bisnis yang dinamis, keterlambatan informasi menghambat keputusan. Dengan teknologi berbasis cloud, data tersedia secara real-time tanpa proses sinkronisasi atau konsolidasi manual.",
         imageSrc: "/images/mengapa-cloud.png",
-        imageAlt: "Ilustrasi akses data real-time berbasis cloud MyERP Plus",
+        imageAlt: "Ilustrasi akses data real time berbasis cloud MyERP Plus",
       },
       {
         id: "user-friendly",

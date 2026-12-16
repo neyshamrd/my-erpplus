@@ -66,7 +66,7 @@ export const ARTIKEL_DATA: ArticleItem[] = [
     excerpt:
       'Ketika frekuensi pesanan naik, selisih antara barang di gudang dan angka di laporan umumnya bukan karena kelalaian semata, melainkan jeda pencatatan antar divisi yang berjalan terpisah.',
     excerptEn:
-      'When order frequency rises, discrepancies between warehouse stock and reports are rarely due to negligence alone—they stem from recording delays across disconnected departments.',
+      'When order frequency rises, discrepancies between warehouse stock and reports are rarely due to negligence alone they stem from recording delays across disconnected departments.',
     category: 'Inventori & Operasional',
     categoryEn: 'Inventory & Operations',
     readingTime: '4 mnt baca',
@@ -196,11 +196,11 @@ export const ARTIKEL_DATA: ArticleItem[] = [
         callout: {
           title: 'Core Inventory Management Principle',
           content:
-            'Accurate stock is not the result of month-end recounts—it is the result of connected daily transaction recording from the moment goods first move.',
+            'Accurate stock is not the result of month-end recounts it is the result of connected daily transaction recording from the moment goods first move.',
         },
       },
     ],
-    relatedSolutionPillar: 'Keterpaduan Transaksi & Stok Real-Time',
+    relatedSolutionPillar: 'Keterpaduan Transaksi & Stok Real Time',
     relatedSolutionPillarEn: 'Real-Time Transaction & Inventory Integration',
   },
   {
@@ -232,12 +232,12 @@ export const ARTIKEL_DATA: ArticleItem[] = [
     tags: ['#IntegritasData', '#Spreadsheet', '#ERP'],
     tagsEn: ['#DataIntegrity', '#Spreadsheets', '#ERP'],
     keyTakeaways: [
-      'Spreadsheet sangat baik untuk analisis ad-hoc, tetapi tidak dirancang untuk menjaga integritas alur kerja lintas departemen secara real-time.',
+      'Spreadsheet sangat baik untuk analisis ad-hoc, tetapi tidak dirancang untuk menjaga integritas alur kerja lintas departemen secara real time.',
       'Input ulang data yang sama dari penawaran, surat jalan, hingga faktur memperbesar risiko salah ketik dan selisih angka.',
       'Menyatukan alur dokumen membuat data mengalir otomatis dari hulu ke hilir tanpa perlu dicocokkan manual.',
     ],
     keyTakeawaysEn: [
-      'Spreadsheets are great for ad-hoc analysis, but they are not built to enforce real-time cross-department workflow integrity.',
+      'Spreadsheets are great for ad-hoc analysis, but they are not built to enforce real time cross-department workflow integrity.',
       'Re-entering the same data from quotations to delivery notes and invoices multiplies typo risks and numeric variances.',
       'Unifying document flows lets data move seamlessly end-to-end without manual matching.',
     ],
@@ -305,7 +305,7 @@ export const ARTIKEL_DATA: ArticleItem[] = [
           {
             title: 'Double Entry Across Every Department',
             description:
-              'Customer names, item details, quantities, and prices are retyped repeatedly by sales, warehouse, and billing teams—increasing human error every time data is copied manually.',
+              'Customer names, item details, quantities, and prices are retyped repeatedly by sales, warehouse, and billing teams increasing human error every time data is copied manually.',
           },
           {
             title: 'Time-Consuming Month-End Reconciliation',
@@ -465,7 +465,7 @@ export const ARTIKEL_DATA: ArticleItem[] = [
       {
         heading: 'Starting a Measured Transition',
         paragraphs: [
-          'Moving to an integrated ERP does not require an abrupt big-bang rollout across every line at once. The most effective approach is mapping core flows—purchasing, inventory, sales, and accounting—and connecting each stage seamlessly.',
+          'Moving to an integrated ERP does not require an abrupt big-bang rollout across every line at once. The most effective approach is mapping core flows purchasing, inventory, sales, and accounting and connecting each stage seamlessly.',
           'With clean process integrity from the start, companies can open new branches or launch new product lines without losing operational control.',
         ],
       },
@@ -485,7 +485,7 @@ export const ARTIKEL_DATA: ArticleItem[] = [
     excerpt:
       'SOP yang efektif bukanlah dokumen tebal yang sulit diikuti saat jam sibuk, melainkan aturan alur kerja ringkas yang menjaga akurasi data sejak transaksi pertama dibuat.',
     excerptEn:
-      'Effective SOPs are not thick binders ignored during peak hours—they are concise workflow rules that protect data accuracy from the first transaction.',
+      'Effective SOPs are not thick binders ignored during peak hours they are concise workflow rules that protect data accuracy from the first transaction.',
     category: 'Manajemen Operasional',
     categoryEn: 'Operational Management',
     readingTime: '4 mnt baca',
@@ -569,7 +569,7 @@ export const ARTIKEL_DATA: ArticleItem[] = [
       {
         heading: 'Four Practical Operational SOP Principles',
         paragraphs: [
-          'When establishing daily cross-department recording discipline, focus on these four foundational rules:',
+          'When establishing daily cross department recording discipline, focus on these four foundational rules:',
         ],
         bullets: [
           {
@@ -597,7 +597,7 @@ export const ARTIKEL_DATA: ArticleItem[] = [
       {
         heading: 'Letting the System Guard SOP Consistency',
         paragraphs: [
-          'SOPs become far lighter to follow when the system enforces sequence automatically—for instance, blocking delivery notes until orders are approved, or requiring three-way matching between PO, goods receipt, and supplier invoice before payment.',
+          'SOPs become far lighter to follow when the system enforces sequence automatically for instance, blocking delivery notes until orders are approved, or requiring three-way matching between PO, goods receipt, and supplier invoice before payment.',
           'This is the core of MyERP Plus business process integrity: the workflow guides users naturally along the right steps, keeping compliance intact without slowing down execution.',
         ],
         callout: {
@@ -725,7 +725,7 @@ export const ARTIKEL_DATA: ArticleItem[] = [
         heading: 'When Operations and Bookkeeping Run in One Flow',
         paragraphs: [
           'The biggest obstacle to tracking these indicators is the recording gap between operations and accounting. If invoices are entered days after delivery or customer payments are not immediately updated on receivable cards, management figures lose accuracy.',
-          'With integrated transactions in MyERP Plus, every delivery, invoice issuance, and payment receipt immediately updates receivables, cash balances, and the general ledger automatically—giving management calm, precise visibility at any time.',
+          'With integrated transactions in MyERP Plus, every delivery, invoice issuance, and payment receipt immediately updates receivables, cash balances, and the general ledger automatically giving management calm, precise visibility at any time.',
         ],
         callout: {
           title: 'Practical Finance Note',

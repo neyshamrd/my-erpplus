@@ -199,9 +199,11 @@ export function KontakSection({ locale = "id" }: KontakSectionProps) {
             className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#0B132B] sm:text-4xl lg:text-[44px]"
           >
             {data.titleLine1} <br className="hidden sm:inline" />
+            {/* Jika ada line 2
             <span className="bg-gradient-to-r from-[#005FB1] to-emerald-500 bg-clip-text text-transparent">
               {data.titleLine2}
             </span>
+            */}
           </h1>
           <p
             data-reveal
